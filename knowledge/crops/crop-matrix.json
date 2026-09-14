@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Validated Crop Agronomic Matrix (6 Target Crops: Tomato, Chilli, Rice, Cotton, Maize, Groundnut)",
+  "crops": [
+    {
+      "cropId": "CROP_TOMATO",
+      "commonName": "Tomato",
+      "botanicalName": "Solanum lycopersicum",
+      "vernacularNames": {
+        "te": "టమాటా (Tomato)",
+        "hi": "टमाटर (Tamatar)",
+        "ta": "தக்காளி (Thakkali)",
+        "kn": "ಟೊಮೆಟೊ (Tomato)",
+        "mr": "टोमॅटो (Tomato)"
+      },
+      "growthStages": [
+        { "stageId": "NURSERY", "name": "Nursery & Seedling", "durationDays": "0-25 DAT", "waterSensitivity": "HIGH", "keyVulnerabilities": ["Damping off (Pythium)", "Whitefly vector infestation"] },
+        { "stageId": "VEGETATIVE", "name": "Vegetative & Branching", "durationDays": "25-45 DAT", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Early blight", "Leafminer mines", "Stem borer"] },
+        { "stageId": "FLOWERING", "name": "Flowering & Early Fruit Set", "durationDays": "45-65 DAT", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Flower drop due to moisture stress or extreme heat", "Fruit borer oviposition"] },
+        { "stageId": "FRUIT_DEVELOPMENT", "name": "Fruit Bulking & Green Mature", "durationDays": "65-90 DAT", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Blossom End Rot (Calcium deficit / water fluctuation)", "Fruit borer damage", "Late blight under cold fog"] },
+        { "stageId": "HARVESTING", "name": "Maturity & Multiple Pickings", "durationDays": "90-140 DAT", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Fruit cracking upon sudden heavy irrigation", "Post-harvest rot"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Flowering", "Fruit Setting", "Fruit Enlargement"],
+        "droughtVulnerability": "Severe yield loss and flower abortion if soil moisture drops below 40% depletion at flowering.",
+        "excessWaterRisk": "Root suffocation, bacterial wilt (Ralstonia) outbreak, and fruit cracking."
+      },
+      "soilPreferences": {
+        "idealType": "Well-drained sandy loam to red loam rich in organic matter",
+        "phRange": "6.0 - 7.0",
+        "drainageRequirement": "Cannot tolerate standing water for >12 hours."
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Tomato Fruit Borer (Helicoverpa armigera)",
+          "symptoms": "Bored circular holes in green/ripe fruits, internal larval feeding, premature rotting.",
+          "culturalIPM": "Install pheromone traps (5-6/acre), plant African marigold as trap crop (1:16 ratio).",
+          "cibrcApprovedSpray": "Chlorantraniliprole 18.5% SC @ 60ml/acre in 200L water (PHI: 3 days) or Emamectin Benzoate 5% SG @ 80g/acre."
+        },
+        {
+          "pest": "Serpentine Leafminer (Liriomyza trifolii)",
+          "symptoms": "Winding silvery/white mines on upper leaf surface, drying of leaves under severe attack.",
+          "culturalIPM": "Collect and destroy mined leaves; install yellow sticky traps.",
+          "cibrcApprovedSpray": "Neem seed kernel extract (NSKE 5%) or Abamectin 1.9% EC @ 150ml/acre in 200L water."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Early Blight (Alternaria solani)",
+          "symptoms": "Concentric target-board rings on lower leaves, progressing upwards with yellow halos.",
+          "cibrcApprovedTreatment": "Mancozeb 75% WP @ 600g/acre or Copper Oxychloride 50% WP @ 500g/acre in 200L water."
+        },
+        {
+          "disease": "Tomato Leaf Curl Virus (ToLCV)",
+          "symptoms": "Upward curling, puckering, reduction of leaf size, bushy stunted plant, reduced fruit set.",
+          "vector": "Whitefly (Bemisia tabaci)",
+          "guidance": "Viral infection cannot be cured once contracted; rogue out infected plants early. Control whitefly vector using yellow sticky traps and spray Diafenthiuron 50% WP @ 250g/acre."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "Breaker stage (10% pink) for distant transport; Pink/Light Red stage for local APMC mandi within 24 hours.",
+        "shelfLifeAmbient": "3-5 days under shade; 14-21 days in cold storage at 10-12°C, 85-90% RH."
+      }
+    },
+    {
+      "cropId": "CROP_CHILLI",
+      "commonName": "Chilli",
+      "botanicalName": "Capsicum annuum",
+      "vernacularNames": {
+        "te": "మిరప (Mirapa)",
+        "hi": "मिर्च (Mirch)",
+        "ta": "மிளகாய் (Milagai)",
+        "kn": "ಮೆಣಸಿನಕಾಯಿ (Menasinakayi)",
+        "mr": "मिरची (Mirchi)"
+      },
+      "growthStages": [
+        { "stageId": "NURSERY", "name": "Nursery", "durationDays": "0-35 DAT", "waterSensitivity": "HIGH", "keyVulnerabilities": ["Thrips vector infestation", "Damping off"] },
+        { "stageId": "VEGETATIVE", "name": "Vegetative & Early Branching", "durationDays": "35-60 DAT", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Thrips and mite attacks causing leaf curling"] },
+        { "stageId": "FLOWERING_FRUITING", "name": "Flowering & Pod Formation", "durationDays": "60-100 DAT", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Anthracnose / Dieback / Fruit rot", "Flower shedding"] },
+        { "stageId": "HARVESTING", "name": "Ripening & Pod Drying", "durationDays": "100-180 DAT", "waterSensitivity": "LOW_TO_MODERATE", "keyVulnerabilities": ["Post-harvest drying yard mold if rain occurs"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Flowering", "Pod Development"],
+        "droughtVulnerability": "Flower and small pod drop occurs quickly under water stress.",
+        "excessWaterRisk": "Highly susceptible to root rot and Phytophthora foot rot if standing water persists for >8 hours."
+      },
+      "soilPreferences": {
+        "idealType": "Black soils for rainfed dry chilli; deep fertile sandy loams for irrigated green chilli.",
+        "phRange": "6.5 - 7.5",
+        "drainageRequirement": "Raised beds or ridges essential for heavy soils."
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Chilli Thrips (Scirtothrips dorsalis)",
+          "symptoms": "Upward curling of leaf margins, brownish streaks on fruit, stunted growth (Murda).",
+          "cibrcApprovedSpray": "Fipronil 5% SC @ 400ml/acre in 200L water or Spinetoram 11.7% SC @ 160ml/acre."
+        },
+        {
+          "pest": "Yellow Mites (Polyphagotarsonemus latus)",
+          "symptoms": "Downward curling of leaves (inverted boat), elongated petiole, thickening and coppery appearance.",
+          "cibrcApprovedSpray": "Diafenthiuron 50% WP @ 250g/acre or Fenpyroximate 5% EC @ 200ml/acre."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Anthracnose / Fruit Rot / Dieback (Colletotrichum capsici)",
+          "symptoms": "Circular sunken spots on ripe pods with concentric rings of black dots; twig dieback from tip down.",
+          "cibrcApprovedTreatment": "Azoxystrobin 23% SC @ 200ml/acre or Propiconazole 25% EC @ 200ml/acre in 200L water."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "Green chilli picked when fully firm; Red chilli picked when completely deep red before sun drying.",
+        "shelfLifeAmbient": "Red dried chilli stored in cool dry godown up to 6 months; Green chilli 2-4 days."
+      }
+    },
+    {
+      "cropId": "CROP_RICE",
+      "commonName": "Rice / Paddy",
+      "botanicalName": "Oryza sativa",
+      "vernacularNames": {
+        "te": "వరి (Vari / Paddy)",
+        "hi": "धान / चावल (Dhaan / Chawal)",
+        "ta": "நெல் (Nel)",
+        "kn": "ಭತ್ತ (Bhatta)",
+        "mr": "भात / धान (Bhat / Dhaan)"
+      },
+      "growthStages": [
+        { "stageId": "NURSERY", "name": "Nursery", "durationDays": "0-25 DAT", "waterSensitivity": "HIGH", "keyVulnerabilities": ["Thrips", "Blast in nursery"] },
+        { "stageId": "TILLERING", "name": "Active Tillering", "durationDays": "25-50 DAT", "waterSensitivity": "HIGH", "keyVulnerabilities": ["Stem borer (Dead heart)", "Weed competition"] },
+        { "stageId": "PANICLE_INITIATION", "name": "Panicle Initiation & Booting", "durationDays": "50-75 DAT", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Stem borer", "Sheath blight", "Bacterial leaf blight"] },
+        { "stageId": "FLOWERING_HEADING", "name": "Flowering & Anthesis", "durationDays": "75-90 DAT", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Moisture stress causes chaffy grains (empty panicles)"] },
+        { "stageId": "GRAIN_FILLING", "name": "Milking, Dough & Maturity", "durationDays": "90-125 DAT", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Brown Planthopper (BPH - Hopper burn)", "Neck blast"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Panicle Initiation", "Flowering / Heading", "Milking"],
+        "irrigationRegime": "Alternate Wetting and Drying (AWD) saves 25% water during tillering, but continuous 2-3 cm standing water required at flowering.",
+        "drainageTiming": "Drain field completely 7-10 days before final harvest to ensure uniform ripening and combine harvester movement."
+      },
+      "soilPreferences": {
+        "idealType": "Heavy clay or clay loam with high water holding capacity and impervious subsoil.",
+        "phRange": "5.5 - 7.5"
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Yellow Stem Borer (Scirpophaga incertulas)",
+          "symptoms": "Dead heart during vegetative phase (dry central shoot); White earhead during grain filling.",
+          "cibrcApprovedSpray": "Cartap Hydrochloride 50% SP @ 400g/acre or Chlorantraniliprole 0.4% G @ 4kg/acre broadcast."
+        },
+        {
+          "pest": "Brown Planthopper - BPH (Nilaparvata lugens)",
+          "symptoms": "Circular patches of dried, burnt plants in field (Hopper burn) at plant base.",
+          "cibrcApprovedSpray": "Triflumezopyrim 10% SC @ 95ml/acre or Pymetrozine 50% WG @ 120g/acre directed at base."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Rice Blast (Pyricularia oryzae)",
+          "symptoms": "Spindle-shaped spots with ash-grey centers on leaves; black lesion at neck node causing panicle breakage.",
+          "cibrcApprovedTreatment": "Tricyclazole 75% WP @ 120-150g/acre in 200L water."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "80-85% of grains in panicles turn straw yellow; grain moisture around 20-22%.",
+        "shelfLifeAmbient": "Dry grain down to 14% moisture for safe bag storage without mold."
+      }
+    },
+    {
+      "cropId": "CROP_COTTON",
+      "commonName": "Cotton",
+      "botanicalName": "Gossypium hirsutum",
+      "vernacularNames": {
+        "te": "ప్రత్తి (Pratti)",
+        "hi": "कपास (Kapas)",
+        "ta": "பருத்தி (Paruthi)",
+        "kn": "ಹತ್ತಿ (Hatti)",
+        "mr": "कापूस (Kapus)"
+      },
+      "growthStages": [
+        { "stageId": "SEEDLING", "name": "Germination & Seedling", "durationDays": "0-30 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Sucking pests (Jassids, Thrips, Aphids)"] },
+        { "stageId": "SQUARE_FORMATION", "name": "Squaring (Floral Bud)", "durationDays": "30-60 DAS", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Square drop due to water stress or Mirid bug"] },
+        { "stageId": "BOLL_DEVELOPMENT", "name": "Flowering & Boll Development", "durationDays": "60-120 DAS", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Pink Bollworm (PBW)", "Boll rot", "Moisture stress causes boll abortion"] },
+        { "stageId": "BOLL_BURSTING", "name": "Boll Bursting & Picking", "durationDays": "120-180 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Rain during bursting discolors lint and rots seed"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Flowering", "Boll Development"],
+        "droughtVulnerability": "Tolerant during early stage, highly vulnerable to square and small boll drop if dry during boll formation.",
+        "excessWaterRisk": "Cotton roots are highly sensitive to waterlogging (>24 hours causes yellowing and shedding)."
+      },
+      "soilPreferences": {
+        "idealType": "Deep black soils (Vertisols) with good moisture retention or deep fertile red loams.",
+        "phRange": "6.5 - 8.0"
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Pink Bollworm (Pectinophora gossypiella)",
+          "symptoms": "Rosetted flowers, exit holes in green bolls, stained lint, damaged seeds inside unopened bolls.",
+          "cibrcApprovedSpray": "Install pheromone traps @ 8/acre. If ETL crossed (>8 moths/trap/night), spray Profenophos 50% EC @ 400ml/acre or Emamectin Benzoate 5% SG @ 88g/acre."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Bacterial Blight / Angular Leaf Spot (Xanthomonas citri pv. malvacearum)",
+          "symptoms": "Angular water-soaked spots on leaves bounded by veinlets, turning reddish-brown.",
+          "cibrcApprovedTreatment": "Copper Oxychloride 50% WP @ 500g + Streptocycline @ 20g/acre in 200L water."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "Pick clean open bolls during bright sunshine after morning dew has dried.",
+        "shelfLifeAmbient": "Store clean raw seed cotton (Kapas) in dry moisture-free room."
+      }
+    },
+    {
+      "cropId": "CROP_MAIZE",
+      "commonName": "Maize / Corn",
+      "botanicalName": "Zea mays",
+      "vernacularNames": {
+        "te": "మొక్కజొన్న (Mokkajonna)",
+        "hi": "मक्का (Makka)",
+        "ta": "மக்காச்சோளம் (Makkacholam)",
+        "kn": "ಮೆಕ್ಕೆಜೋಳ (Mekkejola)",
+        "mr": "मका (Maka)"
+      },
+      "growthStages": [
+        { "stageId": "EMERGENCE", "name": "Germination & Seedling", "durationDays": "0-20 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Fall Armyworm early whorl feeding"] },
+        { "stageId": "KNEE_HIGH", "name": "Knee-High Vegetative", "durationDays": "20-40 DAS", "waterSensitivity": "MODERATE", "keyVulnerabilities": ["Severe Fall Armyworm window-paning damage"] },
+        { "stageId": "TASSELING_SILKING", "name": "Tasseling & Silking", "durationDays": "45-65 DAS", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Moisture stress delays silking, causing poor pollination and barren cobs"] },
+        { "stageId": "GRAIN_FILLING", "name": "Milking to Dent Stage", "durationDays": "65-90 DAS", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Turcicum leaf blight, ear rot"] },
+        { "stageId": "MATURITY", "name": "Black Layer Maturity", "durationDays": "90-115 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Pre-harvest sprouting if rain occurs"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Tasseling", "Silking", "Early Grain Filling"],
+        "droughtVulnerability": "48 hours of wilting at silking reduces grain yield by up to 50% due to pollen-silk asynchrony."
+      },
+      "soilPreferences": {
+        "idealType": "Deep, fertile, well-drained loamy soils rich in organic matter.",
+        "phRange": "6.0 - 7.5"
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Fall Armyworm (Spodoptera frugiperda)",
+          "symptoms": "Ragged holes and severe scraping in whorl leaves, extensive saw-dust like fecal frass inside central whorl.",
+          "cibrcApprovedSpray": "Early whorl: Neem formulation or Bacillus thuringiensis @ 400g/acre. Severe: Chlorantraniliprole 18.5% SC @ 80ml/acre or Spinetoram 11.7% SC @ 100ml/acre directed deep into whorl."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Maydis / Turcicum Leaf Blight (Exserohilum turcicum)",
+          "symptoms": "Long elliptical greyish-green or tan lesions on leaves, drying of entire foliage.",
+          "cibrcApprovedTreatment": "Mancozeb 75% WP @ 600g/acre or Azoxystrobin + Difenoconazole @ 200ml/acre in 200L water."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "Husks turn completely pale brown and dry; black abscission layer forms at base of kernel.",
+        "shelfLifeAmbient": "Dry grain down to 12% moisture before bagging."
+      }
+    },
+    {
+      "cropId": "CROP_GROUNDNUT",
+      "commonName": "Groundnut / Peanut",
+      "botanicalName": "Arachis hypogaea",
+      "vernacularNames": {
+        "te": "వేరుశనగ (Verusanaga)",
+        "hi": "मूंगफली (Moongphali)",
+        "ta": "வேர்க்கடலை (Verkadalai)",
+        "kn": "ಕಡಲೆಕಾಯಿ (Kadale kaayi)",
+        "mr": "भुईमूग (Bhuimug)"
+      },
+      "growthStages": [
+        { "stageId": "SEEDLING", "name": "Germination & Vegetative", "durationDays": "0-25 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Collar rot (Aspergillus niger)"] },
+        { "stageId": "FLOWERING_PEGGING", "name": "Flowering & Pegging (Gyration)", "durationDays": "25-50 DAS", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Hard dry topsoil prevents peg penetration into soil"] },
+        { "stageId": "POD_FORMATION", "name": "Pod Development", "durationDays": "50-80 DAS", "waterSensitivity": "CRITICAL", "keyVulnerabilities": ["Tikka leaf spot, Rust, Calcium deficiency (Pops/empty shells)"] },
+        { "stageId": "MATURITY", "name": "Pod Maturity & Harvesting", "durationDays": "80-110 DAS", "waterSensitivity": "LOW", "keyVulnerabilities": ["Pods detach in soil if harvested in bone-dry compacted ground"] }
+      ],
+      "waterRequirements": {
+        "criticalMoistureStages": ["Flowering", "Pegging", "Pod Development"],
+        "soilMoistureRequirementAtPegging": "Top 5 cm soil must be loose and moist for pegs to penetrate freely."
+      },
+      "soilPreferences": {
+        "idealType": "Well-drained light-textured sandy loam or red sandy soil with good calcium content.",
+        "phRange": "6.0 - 7.0",
+        "calciumNeed": "Apply Gypsum @ 200kg/acre at flowering (40-45 DAS) for kernel filling."
+      },
+      "majorPestsAndCIBRCInterventions": [
+        {
+          "pest": "Spodoptera litura (Tobacco Caterpillar)",
+          "symptoms": "Skeletonized leaves, severe defoliation during night hours.",
+          "cibrcApprovedSpray": "Novaluon 10% EC @ 300ml/acre or Chlorantraniliprole 18.5% SC @ 60ml/acre in 200L water."
+        }
+      ],
+      "majorDiseases": [
+        {
+          "disease": "Tikka Leaf Spot (Cercospora arachidicola)",
+          "symptoms": "Dark brown circular spots on leaves with bright yellow halos, leading to premature leaf shedding.",
+          "cibrcApprovedTreatment": "Tebuconazole 25.9% EC @ 250ml/acre or Mancozeb 75% WP @ 500g/acre in 200L water."
+        }
+      ],
+      "harvestAndMarket": {
+        "pickingStages": "Inner shell wall turns dark brown/black; leaves begin turning yellow and shedding.",
+        "shelfLifeAmbient": "Dry pods in sun for 4-5 days to reduce moisture <9% to prevent aflatoxin mold (Aspergillus flavus)."
+      }
+    }
+  ]
+}

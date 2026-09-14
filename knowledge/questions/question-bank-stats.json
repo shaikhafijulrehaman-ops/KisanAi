@@ -1,0 +1,61 @@
+{
+  "totalQuestions": 1200,
+  "questionsByDomain": {
+    "WATER": 275,
+    "WEATHER_BASED_DECISIONS": 149,
+    "CROP_HEALTH": 142,
+    "PEST_DISEASE": 158,
+    "NUTRIENTS_FERTILITY": 99,
+    "FARMING_PRACTICES": 1,
+    "MARKET_SELLING": 81,
+    "FARM_STORE_SALES": 54,
+    "HARVEST_POST_HARVEST": 54,
+    "SOIL": 63,
+    "WEED_MANAGEMENT": 54,
+    "FARM_DECISION_MAKING": 70
+  },
+  "questionsByLanguage": {
+    "te": 168,
+    "te-EN": 170,
+    "hi": 160,
+    "hi-EN": 112,
+    "en": 275,
+    "ta": 91,
+    "kn": 91,
+    "mr": 91,
+    "ta-EN": 14,
+    "kn-EN": 14,
+    "mr-EN": 14
+  },
+  "questionsByCrop": {
+    "Tomato": 182,
+    "UNKNOWN": 193,
+    "Rice/Paddy": 173,
+    "Chilli": 175,
+    "Cotton": 159,
+    "Maize": 159,
+    "Groundnut": 159
+  },
+  "questionsByQuestionType": {
+    "SHOULD_I_DO_IT": 327,
+    "WHEN": 89,
+    "WHAT_SHOULD_I_DO": 275,
+    "WHAT_CAUSED_IT": 97,
+    "WHAT_TO_CHECK": 64,
+    "IDENTIFICATION": 1,
+    "IS_THIS_A_PROBLEM": 1,
+    "SELL_OR_WAIT": 49,
+    "PRICE": 14,
+    "STATUS": 45,
+    "HOW_OFTEN": 21,
+    "RISK": 54,
+    "HOW_MUCH": 70,
+    "HOW": 27,
+    "STORAGE": 18,
+    "HARVEST_READINESS": 48
+  },
+  "multiTopicCount": 614,
+  "ambiguousCount": 48,
+  "liveDataCount": 230,
+  "contextRequiredCount": 1200
+}

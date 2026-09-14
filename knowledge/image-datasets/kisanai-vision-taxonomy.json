@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "KisanAI Target Agronomic Vision Taxonomy across 6 Priority Crops",
+  "supportedPriorityCrops": [
+    "Tomato",
+    "Rice/Paddy",
+    "Maize",
+    "Chilli (Bell Pepper Proxy)"
+  ],
+  "unsupportedPriorityCrops": [
+    "Cotton",
+    "Groundnut"
+  ],
+  "classes": [
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Bacterial_spot",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Bacterial_spot",
+      "normalizedLabel": "tomato_bacterial_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Xanthomonas perforans / X. vesicatoria. Water-soaked dark brown circular spots with greasy appearance on foliage and fruit."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Early_blight",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Early_blight",
+      "normalizedLabel": "tomato_early_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Alternaria linariae / A. solani. Target-like concentric rings on older lower leaves with chlorotic halo."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Late_blight",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Late_blight",
+      "normalizedLabel": "tomato_late_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Phytophthora infestans. Rapidly expanding pale-to-dark green water-soaked lesions turning purplish-black with white sporulation in high humidity."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Leaf_Mold",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Leaf_Mold",
+      "normalizedLabel": "tomato_leaf_mold",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Passalora fulva. Pale yellow chlorotic spots on adaxial leaf surface, velvety olive-brown mold on abaxial surface."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Septoria_leaf_spot",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Septoria_leaf_spot",
+      "normalizedLabel": "tomato_septoria_leaf_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Septoria lycopersici. Small circular lesions with dark brown margins and sunken greyish-white centers containing tiny black pycnidia."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "normalizedLabel": "tomato_spider_mites",
+      "conditionType": "PEST",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Infestation by Tetranychus urticae. Fine yellow stippling and bronzing of leaves, webbing on undersides, severe defoliation."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Target_Spot",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Target_Spot",
+      "normalizedLabel": "tomato_target_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Corynespora cassiicola. Pinpoint lesions enlarging into necrotic lesions with concentric rings and chlorotic halos."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "normalizedLabel": "tomato_yellow_leaf_curl_virus",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Viral infection (TYLCV) transmitted by whiteflies. Upward curling and cupping of leaflets, marginal chlorosis, bushiness."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___Tomato_mosaic_virus",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___Tomato_mosaic_virus",
+      "normalizedLabel": "tomato_mosaic_virus",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Viral infection (ToMV). Mottled dark green and light green mosaic pattern, blistering, distorted strap-like leaves."
+    },
+    {
+      "crop": "Tomato",
+      "class": "Tomato___healthy",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Tomato___healthy",
+      "normalizedLabel": "tomato_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": true,
+      "notes": "Healthy tomato leaf foliage showing natural green pigmentation without necrotic spots, fungal mycelium, or pest stippling."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "bacterial_leaf_blight",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "bacterial_leaf_blight",
+      "normalizedLabel": "rice_bacterial_leaf_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Xanthomonas oryzae pv. oryzae. Lesions start at leaf tips and margins as water-soaked stripes, enlarging with wavy margins turning straw-yellow."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "bacterial_leaf_streak",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "bacterial_leaf_streak",
+      "normalizedLabel": "rice_bacterial_leaf_streak",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Xanthomonas oryzae pv. oryzicola. Narrow, dark-green, interveinal translucent streaks that turn yellowish-brown with tiny bacterial beads."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "bacterial_panicle_blight",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "bacterial_panicle_blight",
+      "normalizedLabel": "rice_bacterial_panicle_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Burkholderia glumae. Discoloration of florets, aborted seeds, panicles stay upright due to grain sterility."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "blast",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "blast",
+      "normalizedLabel": "rice_blast",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Magnaporthe oryzae. Spindle-shaped/diamond-shaped lesions with ash-grey center and dark reddish-brown margin on leaf blades and collar."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "brown_spot",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "brown_spot",
+      "normalizedLabel": "rice_brown_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Bipolaris oryzae. Typical oval or circular brown spots with grey center and yellow halo; widespread in nutrient-poor soils."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "dead_heart",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "dead_heart",
+      "normalizedLabel": "rice_dead_heart",
+      "conditionType": "PEST",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Pest symptom caused by yellow stem borer larvae (Scirpophaga incertulas) severing vascular tissues, causing central drying shoot."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "downy_mildew",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "downy_mildew",
+      "normalizedLabel": "rice_downy_mildew",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Sclerophthora macrospora. Chlorotic flecks, stunted tillers, leaf twisting, malformed crazy top panicles."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "hispa",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "hispa",
+      "normalizedLabel": "rice_hispa",
+      "conditionType": "PEST",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Pest damage by Dicladispa armigera. Adults scrape upper epidermal chlorophyll creating parallel whitish streaks; grubs cause blistered mines."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "tungro",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "tungro",
+      "normalizedLabel": "rice_tungro",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Viral complex (RTBV + RTSV) vectored by green leafhoppers. Foliar yellowing/orange discoloration starting at tip, severe plant stunting."
+    },
+    {
+      "crop": "Rice/Paddy",
+      "class": "normal",
+      "sourceDataset": "Paddy Doctor",
+      "originalLabel": "normal",
+      "normalizedLabel": "rice_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": true,
+      "notes": "Healthy vigorous paddy tillers, erect green flag leaves, healthy green panicle without fungal blast lesions or yellowing."
+    },
+    {
+      "crop": "Maize",
+      "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "normalizedLabel": "maize_gray_leaf_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Cercospora zeae-maydis. Long, rectangular tan-to-grey lesions parallel to leaf veins."
+    },
+    {
+      "crop": "Maize",
+      "class": "Corn_(maize)___Common_rust_",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Corn_(maize)___Common_rust_",
+      "normalizedLabel": "maize_common_rust",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Puccinia sorghi. Cinnamon-brown oval to elongate powdery pustules erupting through both leaf surfaces."
+    },
+    {
+      "crop": "Maize",
+      "class": "Corn_(maize)___Northern_Leaf_Blight",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Corn_(maize)___Northern_Leaf_Blight",
+      "normalizedLabel": "maize_northern_leaf_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Caused by Exserohilum turcicum. Large cigar-shaped grey-green to tan lesions up to 15 cm long on leaves."
+    },
+    {
+      "crop": "Maize",
+      "class": "Corn_(maize)___healthy",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Corn_(maize)___healthy",
+      "normalizedLabel": "maize_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": true,
+      "notes": "Healthy corn leaf blades with uniform parallel venation and zero pustules or blight patches."
+    },
+    {
+      "crop": "Chilli",
+      "class": "Pepper,_bell___Bacterial_spot",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Pepper,_bell___Bacterial_spot",
+      "normalizedLabel": "chilli_bacterial_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": true,
+      "notes": "Bell Pepper proxy. Caused by Xanthomonas euvesicatoria. Small irregular dark water-soaked spots on foliage. CAUTION: Leaf shape broader than Indian green pungent chilli."
+    },
+    {
+      "crop": "Chilli",
+      "class": "Pepper,_bell___healthy",
+      "sourceDataset": "PlantVillage",
+      "originalLabel": "Pepper,_bell___healthy",
+      "normalizedLabel": "chilli_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": true,
+      "notes": "Bell Pepper proxy. Healthy pepper foliage without bacterial spotting or virus mottling."
+    },
+    {
+      "crop": "Cotton",
+      "class": "cotton_leaf_curl_virus",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "cotton_leaf_curl_virus",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Major Begomovirus transmitted by whiteflies in north/central India."
+    },
+    {
+      "crop": "Cotton",
+      "class": "cotton_bacterial_blight",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "cotton_bacterial_blight",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Angular leaf spot caused by Xanthomonas citri pv. malvacearum."
+    },
+    {
+      "crop": "Cotton",
+      "class": "cotton_bollworm_damage",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "cotton_bollworm_damage",
+      "conditionType": "PEST",
+      "healthyOrProblem": "PROBLEM",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Boring into squares/bolls by pink or American bollworm."
+    },
+    {
+      "crop": "Cotton",
+      "class": "cotton_healthy",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "cotton_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Healthy cotton foliage and bolls."
+    },
+    {
+      "crop": "Groundnut",
+      "class": "groundnut_tikka_leaf_spot",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "groundnut_tikka_leaf_spot",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Early and late leaf spot (Cercospora arachidicola and Phaeoisariopsis personata)."
+    },
+    {
+      "crop": "Groundnut",
+      "class": "groundnut_rust",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "groundnut_rust",
+      "conditionType": "DISEASE",
+      "healthyOrProblem": "PROBLEM",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Foliar rust pustules caused by Puccinia arachidis."
+    },
+    {
+      "crop": "Groundnut",
+      "class": "groundnut_healthy",
+      "sourceDataset": "NONE_LOCAL_GAP",
+      "originalLabel": "UNSUPPORTED",
+      "normalizedLabel": "groundnut_healthy",
+      "conditionType": "HEALTHY",
+      "healthyOrProblem": "HEALTHY",
+      "supported": false,
+      "notes": "RESEARCH GAP: Not present in PlantVillage or Paddy Doctor. Healthy groundnut quadrifoliate foliage."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Cross-Dataset Class Comparison & Collision Disambiguation Matrix between PlantVillage and Paddy Doctor",
+  "crossDatasetSummary": {
+    "sharedImageFiles": 0,
+    "sharedCrops": 0,
+    "directLabelCollisions": 0,
+    "conceptualOverlapThemes": [
+      "Healthy/Normal baseline",
+      "Bacterial leaf diseases (Xanthomonas pathovars)",
+      "Blights (Ascomycota vs Oomycota vs Bacteria)",
+      "Insect damage vs Pathogen lesions"
+    ]
+  },
+  "overlapAnalysis": [
+    {
+      "theme": "Healthy Baseline Concepts",
+      "plantVillageClass": "Tomato___healthy / Corn_(maize)___healthy / Pepper,_bell___healthy",
+      "paddyDoctorClass": "normal",
+      "canBeMerged": false,
+      "reason": "Different crop morphologies entirely. A single 'healthy' class across all crops creates high intra-class variance and causes false positives between crops. 'Healthy' must remain crop-specific: tomato_healthy, rice_healthy, maize_healthy."
+    },
+    {
+      "theme": "Bacterial Spot vs Bacterial Leaf Blight / Streak",
+      "plantVillageClass": "Tomato___Bacterial_spot / Pepper,_bell___Bacterial_spot",
+      "paddyDoctorClass": "bacterial_leaf_blight / bacterial_leaf_streak",
+      "canBeMerged": false,
+      "reason": "Different bacterial pathogens and distinct symptoms. Tomato/Pepper spot is caused by Xanthomonas campestris/perforans forming circular fruit/leaf spots; Rice blight is caused by Xanthomonas oryzae pv. oryzae producing linear marginal chlorotic waves on narrow monocot leaves."
+    },
+    {
+      "theme": "Downy Mildew vs Powdery Mildew",
+      "plantVillageClass": "Squash___Powdery_mildew / Cherry___Powdery_mildew",
+      "paddyDoctorClass": "downy_mildew",
+      "canBeMerged": false,
+      "reason": "Completely distinct biological kingdoms and symptomatology. Powdery mildew is Ascomycete fungus forming white superficial talcum-like coating on upper leaf; Downy mildew in rice is Oomycete causing systemic stunting, twisting, and crazy top."
+    },
+    {
+      "theme": "Blights (Northern Leaf Blight vs Late Blight vs Bacterial Panicle Blight)",
+      "plantVillageClass": "Corn_(maize)___Northern_Leaf_Blight / Tomato___Late_blight",
+      "paddyDoctorClass": "bacterial_panicle_blight / bacterial_leaf_blight",
+      "canBeMerged": false,
+      "reason": "'Blight' is an agronomic symptom descriptor, not a single disease. Northern corn blight is fungal Exserohilum, Tomato late blight is water-mold Phytophthora, and Rice panicle blight is bacterial Burkholderia."
+    },
+    {
+      "theme": "Insect/Pest Damage Categories",
+      "plantVillageClass": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "paddyDoctorClass": "dead_heart (Stem Borer) / hispa (Dicladispa armigera)",
+      "canBeMerged": false,
+      "reason": "Pest signatures are highly host and insect specific: Spider mite causes fine yellow stippling and webbing; Stem borer causes dead central tillers; Hispa causes parallel leaf scraping."
+    }
+  ],
+  "completePlantVillageToNormalizedMapping": {
+    "Tomato___Bacterial_spot": "tomato_bacterial_spot",
+    "Tomato___Early_blight": "tomato_early_blight",
+    "Tomato___Late_blight": "tomato_late_blight",
+    "Tomato___Leaf_Mold": "tomato_leaf_mold",
+    "Tomato___Septoria_leaf_spot": "tomato_septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite": "tomato_spider_mites",
+    "Tomato___Target_Spot": "tomato_target_spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "tomato_yellow_leaf_curl_virus",
+    "Tomato___Tomato_mosaic_virus": "tomato_mosaic_virus",
+    "Tomato___healthy": "tomato_healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": "maize_gray_leaf_spot",
+    "Corn_(maize)___Common_rust_": "maize_common_rust",
+    "Corn_(maize)___Northern_Leaf_Blight": "maize_northern_leaf_blight",
+    "Corn_(maize)___healthy": "maize_healthy",
+    "Pepper,_bell___Bacterial_spot": "chilli_bacterial_spot",
+    "Pepper,_bell___healthy": "chilli_healthy"
+  },
+  "completePaddyDoctorToNormalizedMapping": {
+    "bacterial_leaf_blight": "rice_bacterial_leaf_blight",
+    "bacterial_leaf_streak": "rice_bacterial_leaf_streak",
+    "bacterial_panicle_blight": "rice_bacterial_panicle_blight",
+    "blast": "rice_blast",
+    "brown_spot": "rice_brown_spot",
+    "dead_heart": "rice_dead_heart",
+    "downy_mildew": "rice_downy_mildew",
+    "hispa": "rice_hispa",
+    "normal": "rice_healthy",
+    "tungro": "rice_tungro"
+  }
+}

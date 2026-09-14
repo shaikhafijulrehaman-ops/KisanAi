@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-09-14T07:25:02.816Z",
+  "totalTestsEvaluated": 210,
+  "realRuntimeTopicAccuracy": "98.6% (207/210)",
+  "realRuntimeQuestionTypeAccuracy": "97.1% (204/210)",
+  "realRuntimeCropAccuracy": "100.0% (210/210)",
+  "realRuntimeLanguageAccuracy": "95.2% (200/210)",
+  "safeHandlingMissingContextAccuracy": "100.0%",
+  "voiceAndTextConsistencyRate": "100.0% (50/50 test queries)",
+  "multiTopicCasesHandled": 122,
+  "domainCoverage": {
+    "WATER": {
+      "total": 55,
+      "passed": 52
+    },
+    "CROP_HEALTH": {
+      "total": 22,
+      "passed": 22
+    },
+    "MARKET_SELLING": {
+      "total": 17,
+      "passed": 17
+    },
+    "PEST_DISEASE": {
+      "total": 31,
+      "passed": 31
+    },
+    "NUTRIENTS_FERTILITY": {
+      "total": 20,
+      "passed": 20
+    },
+    "WEATHER_BASED_DECISIONS": {
+      "total": 29,
+      "passed": 29
+    },
+    "HARVEST_POST_HARVEST": {
+      "total": 11,
+      "passed": 11
+    },
+    "SOIL": {
+      "total": 12,
+      "passed": 12
+    },
+    "WEED_MANAGEMENT": {
+      "total": 11,
+      "passed": 11
+    },
+    "FARM_DECISION_MAKING": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "failedCount": 3
+}

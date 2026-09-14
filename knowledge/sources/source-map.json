@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Authoritative Agricultural Source Registry and Grounding Map",
+  "sources": [
+    {
+      "id": "SRC-ICAR-IIHR-01",
+      "institution": "ICAR - Indian Institute of Horticultural Research (Bengaluru)",
+      "sourceTitle": "Package of Practices for Commercial Horticultural Crops - Solanaceous Vegetables",
+      "urlOrReference": "https://iihr.res.in/package-practices-vegetables",
+      "topicCoverage": ["CROP_GROWTH", "WATER", "NUTRIENTS_FERTILITY", "PEST_DISEASE", "HARVEST_POST_HARVEST"],
+      "cropCoverage": ["Tomato", "Chilli", "Brinjal", "Capsicum"],
+      "geography": "Peninsular & South India (Semi-Arid and Sub-Humid)",
+      "language": "English, Hindi, Kannada",
+      "authorityLevel": "TIER_1_NATIONAL_APEX",
+      "usageNotes": "Primary benchmark for tomato and chilli phenological growth stages, drip fertigation schedules, and staking practices. Use for critical moisture stages and fruit development thresholds."
+    },
+    {
+      "id": "SRC-ANGRAU-POP-02",
+      "institution": "Acharya N.G. Ranga Agricultural University (Andhra Pradesh)",
+      "sourceTitle": "Vyavasaya Panchangam (Comprehensive Agronomy Guide & Package of Practices)",
+      "urlOrReference": "https://angrau.ac.in/publications/package-of-practices",
+      "topicCoverage": ["WATER", "CROP_HEALTH", "PEST_DISEASE", "SOIL", "NUTRIENTS_FERTILITY", "SOWING_SPACING", "WEED_MANAGEMENT"],
+      "cropCoverage": ["Rice/Paddy", "Chilli", "Cotton", "Groundnut", "Tomato", "Maize"],
+      "geography": "Andhra Pradesh & Rayalaseema / Coastal Plains",
+      "language": "Telugu, English",
+      "authorityLevel": "TIER_1_STATE_UNIVERSITY",
+      "usageNotes": "Authoritative basis for Telugu vernacular terminology, dryland water management in Rayalaseema red sandy loams, and local pest/disease economic threshold levels (ETL)."
+    },
+    {
+      "id": "SRC-PJTSAU-POP-03",
+      "institution": "Professor Jayashankar Telangana State Agricultural University (PJTSAU)",
+      "sourceTitle": "Agronomic Practices for Kharif & Rabi Field and Commercial Crops",
+      "urlOrReference": "https://pjtsau.edu.in/crop-production-technologies.html",
+      "topicCoverage": ["WATER", "SOIL", "NUTRIENTS_FERTILITY", "PEST_DISEASE", "SOWING_SPACING"],
+      "cropCoverage": ["Cotton", "Rice/Paddy", "Maize", "Chilli", "Groundnut"],
+      "geography": "Telangana Plateau & Deccan Trap",
+      "language": "Telugu, English",
+      "authorityLevel": "TIER_1_STATE_UNIVERSITY",
+      "usageNotes": "Standard reference for cotton pink bollworm IPM, red soil vs black cotton soil irrigation intervals, and alternate wetting and drying (AWD) in rice."
+    },
+    {
+      "id": "SRC-TNAU-AGRITECH-04",
+      "institution": "Tamil Nadu Agricultural University (TNAU)",
+      "sourceTitle": "TNAU Agritech Portal: Crop Production & Crop Protection Modules",
+      "urlOrReference": "http://agritech.tnau.ac.in/expert_system/crop/expert_system.html",
+      "topicCoverage": ["CROP_HEALTH", "PEST_DISEASE", "NUTRIENTS_FERTILITY", "WATER", "SOIL"],
+      "cropCoverage": ["Tomato", "Chilli", "Rice/Paddy", "Groundnut", "Maize"],
+      "geography": "Tamil Nadu & Southern Karnataka",
+      "language": "Tamil, English",
+      "authorityLevel": "TIER_1_STATE_UNIVERSITY",
+      "usageNotes": "Primary source for Tamil agricultural vocabulary, foliar micronutrient spray rates, symptom differential diagnosis (iron chlorosis vs nitrogen deficiency), and biocontrol agents (Trichoderma, Pseudomonas)."
+    },
+    {
+      "id": "SRC-MPKV-RAHURI-05",
+      "institution": "Mahatma Phule Krishi Vidyapeeth (MPKV, Rahuri)",
+      "sourceTitle": "Krishi Darshani & Package of Practices for Western Maharashtra",
+      "urlOrReference": "https://mpkv.ac.in/extension-education",
+      "topicCoverage": ["WATER", "SOIL", "CROP_GROWTH", "PEST_DISEASE", "NUTRIENTS_FERTILITY"],
+      "cropCoverage": ["Cotton", "Groundnut", "Tomato", "Maize", "Onion"],
+      "geography": "Maharashtra (Western Maharashtra & Marathwada)",
+      "language": "Marathi, English",
+      "authorityLevel": "TIER_1_STATE_UNIVERSITY",
+      "usageNotes": "Source for Marathi terminology, vertisol (black soil) drainage/compaction management, drip irrigation water budgeting, and Kharif maize management."
+    },
+    {
+      "id": "SRC-UAS-DHARWAD-06",
+      "institution": "University of Agricultural Sciences, Dharwad & Bangalore (UAS)",
+      "sourceTitle": "Siri Samruddhi Agronomy Package of Practices",
+      "urlOrReference": "https://uasd.edu/package-of-practices",
+      "topicCoverage": ["WATER", "SOIL", "NUTRIENTS_FERTILITY", "PEST_DISEASE", "FARMING_PRACTICES"],
+      "cropCoverage": ["Maize", "Chilli", "Groundnut", "Cotton", "Tomato", "Rice/Paddy"],
+      "geography": "Karnataka (Northern Dry Zone & Southern Transitional Zone)",
+      "language": "Kannada, English",
+      "authorityLevel": "TIER_1_STATE_UNIVERSITY",
+      "usageNotes": "Source for Kannada terminology, Byadgi chilli cultivation standards, dryland groundnut gypsum application timings, and drip scheduling in gravelly red soils."
+    },
+    {
+      "id": "SRC-ICAR-IARI-07",
+      "institution": "ICAR - Indian Agricultural Research Institute (Pusa, New Delhi)",
+      "sourceTitle": "Pusa Krishi Package of Practices & Crop Advisory Bulletins",
+      "urlOrReference": "https://www.iari.res.in/index.php/en/kisan-corner",
+      "topicCoverage": ["WATER", "CROP_HEALTH", "NUTRIENTS_FERTILITY", "PEST_DISEASE", "WEATHER"],
+      "cropCoverage": ["Rice/Paddy", "Maize", "Tomato", "Wheat", "Mustard"],
+      "geography": "Indo-Gangetic Plains & Central India",
+      "language": "Hindi, English",
+      "authorityLevel": "TIER_1_NATIONAL_APEX",
+      "usageNotes": "Authoritative standard for Hindi terminology, direct seeded rice (DSR) water regimes, heat wave advisory protocols, and zinc deficiency corrective protocols."
+    },
+    {
+      "id": "SRC-CIBRC-LABEL-08",
+      "institution": "Central Insecticides Board & Registration Committee (CIBRC, MoA&FW)",
+      "sourceTitle": "Major Uses of Pesticides (Registered under the Insecticides Act, 1968)",
+      "urlOrReference": "https://cibrc.nic.in/major-uses-of-pesticides",
+      "topicCoverage": ["PEST_DISEASE", "WEED_MANAGEMENT", "CHEMICAL_SAFETY"],
+      "cropCoverage": ["ALL_CROPS"],
+      "geography": "Pan-India Statutory Regulation",
+      "language": "English, Hindi",
+      "authorityLevel": "TIER_1_STATUTORY_REGULATOR",
+      "usageNotes": "STRICT COMPLIANCE MANDATE: No chemical active ingredient, commercial formulation (EC/WP/SC/SG/SL), or pre-harvest interval (PHI) may be output unless explicitly verified against CIBRC approved label claims."
+    },
+    {
+      "id": "SRC-IMD-AGROMET-09",
+      "institution": "India Meteorological Department (IMD, Ministry of Earth Sciences)",
+      "sourceTitle": "Gramin Krishi Mausam Sewa (GKMS) District Agro-Meteorological Advisory Service",
+      "urlOrReference": "https://agromet.imd.gov.in/index.php/district-advisories",
+      "topicCoverage": ["WEATHER", "WEATHER_BASED_DECISIONS", "WATER", "PEST_DISEASE"],
+      "cropCoverage": ["ALL_CROPS"],
+      "geography": "District and Block Level across India",
+      "language": "English, Hindi, Telugu, Tamil, Kannada, Marathi",
+      "authorityLevel": "TIER_1_NATIONAL_METEOROLOGY",
+      "usageNotes": "Required source for weather-dependent thresholds: spray wash-off rain risk (<24-48h window), wind velocity threshold for foliar drift (>15 km/h = no spray), heat wave canopy protections."
+    },
+    {
+      "id": "SRC-AGMARKNET-10",
+      "institution": "Directorate of Marketing & Inspection (DMI, MoA&FW)",
+      "sourceTitle": "Agricultural Marketing Information Network (Agmarknet Daily Mandi Reports)",
+      "urlOrReference": "https://agmarknet.gov.in",
+      "topicCoverage": ["MARKET_SELLING", "STORAGE"],
+      "cropCoverage": ["ALL_COMMODITIES"],
+      "geography": "Pan-India Registered APMC Mandis",
+      "language": "English, Hindi",
+      "authorityLevel": "TIER_1_OFFICIAL_MARKET",
+      "usageNotes": "Sole verified source for mandi arrivals, min/max/modal prices. Must be clearly distinguished as LIVE_DATA_REQUIRED vs historical seasonal price trend distributions."
+    },
+    {
+      "id": "SRC-FAO-WATER-11",
+      "institution": "Food and Agriculture Organization of the United Nations (FAO)",
+      "sourceTitle": "FAO Irrigation and Drainage Paper No. 56: Crop Evapotranspiration (Guidelines for computing crop water requirements)",
+      "urlOrReference": "https://www.fao.org/land-water/databases-and-software/cropwat/en/",
+      "topicCoverage": ["WATER", "CROP_GROWTH"],
+      "cropCoverage": ["Tomato", "Rice", "Cotton", "Maize", "Groundnut"],
+      "geography": "Global Scientific Standard",
+      "language": "English",
+      "authorityLevel": "TIER_1_GLOBAL_SCIENTIFIC",
+      "usageNotes": "Crop coefficient (Kc) values per development stage (initial, mid, late season) and allowable soil moisture depletion fractions (p) before yield reduction occurs."
+    },
+    {
+      "id": "SRC-DACFW-KCC-12",
+      "institution": "Department of Agriculture & Farmers Welfare, GoI",
+      "sourceTitle": "Kisan Call Centre (KCC) Query-Response Master Database",
+      "urlOrReference": "https://data.gov.in/resource/kisan-call-centre-kcc-data",
+      "topicCoverage": ["ALL_DOMAINS"],
+      "cropCoverage": ["ALL_CROPS"],
+      "geography": "Pan-India Call Recordings & Transcripts",
+      "language": "Telugu, Hindi, Tamil, Kannada, Marathi, English",
+      "authorityLevel": "TIER_2_GOVERNMENT_FIELD_DATA",
+      "usageNotes": "Empirical basis for farmer conversational language variations, indirect questions, code-mixed phrases, and frequency ranking of seasonal agricultural doubts."
+    }
+  ]
+}

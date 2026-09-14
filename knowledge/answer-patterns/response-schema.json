@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Agronomic Decision Response Schema and Multilingual Template Specification",
+  "schemaDefinition": {
+    "type": "object",
+    "required": [
+      "knowledgeType",
+      "topic",
+      "subtopic",
+      "shortAnswer",
+      "why",
+      "whatToCheck",
+      "nextStep",
+      "uncertainty",
+      "sourceReferences"
+    ],
+    "properties": {
+      "knowledgeType": {
+        "type": "string",
+        "enum": ["STATIC_KNOWLEDGE", "CONTEXT_REQUIRED", "LIVE_DATA_REQUIRED", "EXPERT_CONFIRMATION_REQUIRED"]
+      },
+      "topic": { "type": "string" },
+      "subtopic": { "type": "string" },
+      "decisionType": {
+        "type": "string",
+        "enum": ["act", "wait", "caution", "info", "missing_context"]
+      },
+      "shortAnswer": {
+        "type": "object",
+        "description": "Crisp 1-line verdict in the farmer's native language",
+        "properties": {
+          "te": { "type": "string" },
+          "hi": { "type": "string" },
+          "en": { "type": "string" },
+          "ta": { "type": "string" },
+          "kn": { "type": "string" },
+          "mr": { "type": "string" }
+        },
+        "required": ["en"]
+      },
+      "why": {
+        "type": "object",
+        "description": "Underlying agronomic, biological, or market rationale",
+        "properties": {
+          "te": { "type": "string" },
+          "hi": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      },
+      "whatToCheck": {
+        "type": "object",
+        "description": "Concrete physical signs the farmer must inspect in the field before acting",
+        "properties": {
+          "te": { "type": "string" },
+          "hi": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      },
+      "nextStep": {
+        "type": "object",
+        "description": "Exact step-by-step guideline with verified dosage per acre or non-chemical IPM practice",
+        "properties": {
+          "te": { "type": "string" },
+          "hi": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      },
+      "warnings": {
+        "type": "object",
+        "description": "Crucial chemical safety disclaimers, PPE requirements, and pre-harvest intervals (PHI)",
+        "properties": {
+          "te": { "type": "string" },
+          "hi": { "type": "string" },
+          "en": { "type": "string" }
+        }
+      },
+      "uncertainty": {
+        "type": "string",
+        "description": "Explicit statement of data assumptions or variables that require field confirmation"
+      },
+      "whatWouldChangeTheRecommendation": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Contingent variables (e.g. sudden rainfall >10mm, flower drop onset, price crash)"
+      },
+      "sourceReferences": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sourceId": { "type": "string" },
+            "institution": { "type": "string" },
+            "document": { "type": "string" }
+          },
+          "required": ["institution"]
+        }
+      }
+    }
+  }
+}

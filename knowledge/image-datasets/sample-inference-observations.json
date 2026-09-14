@@ -1,0 +1,89 @@
+[
+  {
+    "testSampleId": "pv_08fe6531-bb66-4e0a-98b3-4b86a794f9f9___RS_Erly.B 7483",
+    "groundTruthClass": "tomato_early_blight",
+    "inferenceObservationJSON": {
+      "cropIdentified": "Tomato",
+      "conditionType": "DISEASE",
+      "predictedClass": "tomato_early_blight",
+      "confidence": 0.9489,
+      "classificationStage": "established",
+      "differentialCandidates": [
+        {
+          "candidateClass": "tomato_late_blight",
+          "confidence": 0.0376
+        },
+        {
+          "candidateClass": "tomato_bacterial_spot",
+          "confidence": 0.0072
+        }
+      ],
+      "visualEvidence": "Concentric target-like brown rings with yellow chlorotic rings on mature lower leaves, characteristic of fungal Alternaria solani.",
+      "imageQualityScore": 0.95,
+      "requiresAdditionalAngle": false,
+      "advisoryDisclaimer": "Visual observation only. Does not constitute prescriptive pesticide recommendation. Ground truth agronomic diagnosis must integrate farm history, stage, and weather.",
+      "runtimeTelemetry": {
+        "model": "mobilenet_v3_small",
+        "inferenceTimeMs": 21.18
+      }
+    }
+  },
+  {
+    "testSampleId": "pd_100046",
+    "groundTruthClass": "rice_blast",
+    "inferenceObservationJSON": {
+      "cropIdentified": "Rice/Paddy",
+      "conditionType": "DISEASE",
+      "predictedClass": "rice_blast",
+      "confidence": 0.9786,
+      "classificationStage": "established",
+      "differentialCandidates": [
+        {
+          "candidateClass": "rice_tungro",
+          "confidence": 0.0138
+        },
+        {
+          "candidateClass": "rice_brown_spot",
+          "confidence": 0.0057
+        }
+      ],
+      "visualEvidence": "Spindle-shaped or diamond-shaped lesions with grey or whitish centers and dark reddish-brown margins on leaf blades.",
+      "imageQualityScore": 0.95,
+      "requiresAdditionalAngle": false,
+      "advisoryDisclaimer": "Visual observation only. Does not constitute prescriptive pesticide recommendation. Ground truth agronomic diagnosis must integrate farm history, stage, and weather.",
+      "runtimeTelemetry": {
+        "model": "mobilenet_v3_small",
+        "inferenceTimeMs": 11.22
+      }
+    }
+  },
+  {
+    "testSampleId": "pv_RS_Rust 1573",
+    "groundTruthClass": "maize_common_rust",
+    "inferenceObservationJSON": {
+      "cropIdentified": "Maize",
+      "conditionType": "DISEASE",
+      "predictedClass": "maize_common_rust",
+      "confidence": 1.0,
+      "classificationStage": "established",
+      "differentialCandidates": [
+        {
+          "candidateClass": "tomato_healthy",
+          "confidence": 0.0
+        },
+        {
+          "candidateClass": "rice_brown_spot",
+          "confidence": 0.0
+        }
+      ],
+      "visualEvidence": "Oval-to-elongate golden-brown to cinnamon powdery pustules scattered on upper and lower leaf surfaces (Puccinia sorghi).",
+      "imageQualityScore": 0.95,
+      "requiresAdditionalAngle": false,
+      "advisoryDisclaimer": "Visual observation only. Does not constitute prescriptive pesticide recommendation. Ground truth agronomic diagnosis must integrate farm history, stage, and weather.",
+      "runtimeTelemetry": {
+        "model": "mobilenet_v3_small",
+        "inferenceTimeMs": 11.65
+      }
+    }
+  }
+]

@@ -1,0 +1,3612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "2.0.0",
+  "totalTestCases": 210,
+  "testCases": [
+    {
+      "id": "TC-V2-001",
+      "query": "టమాటా తోటకి ఇవాళ నీళ్లు పెట్టాలా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "CROP"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture",
+        "recentRainfall"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-002",
+      "query": "పొలం బాగా ఆరిపోయింది, ఎండకి మొక్కలు వాడిపోతున్నాయి",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "WATER_STRESS_SIGNS",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "CROP_HEALTH"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "crop",
+        "irrigationSource"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-003",
+      "query": "నా మిరప పంట ఆకులు పసుపుగా ఎందుకు మారుతున్నాయి?",
+      "language": "te",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "CROP"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "affectedPlantPart",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-004",
+      "query": "Is this a pest problem or a fungus disease?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "DIAGNOSIS_DIFFERENTIAL",
+      "expectedQuestionType": "IS_THIS_A_PROBLEM",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "PEST"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "crop",
+        "symptomDescription"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-005",
+      "query": "మదనపల్లె మార్కెట్లో టమాటా రేటు ఎంత ఉంది ఈ రోజు?",
+      "language": "te",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "MANDI_PRICE_INQUIRY",
+      "expectedQuestionType": "PRICE",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "mandiLocation"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-006",
+      "query": "Crop chala weak ga undi em cheyyali?",
+      "language": "te-EN",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "VIGOR_ASSESSMENT",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "crop",
+        "soilMoisture",
+        "cropStage"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-007",
+      "query": "How many days interval should I water Tomato in flowering stage?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_OFTEN",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-008",
+      "query": "టమాటా తోటకి నీరు ఎప్పుడు పెట్టాలి?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-009",
+      "query": "Tomato ki ivala water pettala bro?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-010",
+      "query": "Tomato ki alternative days neellu pettadam correct ena?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_OFTEN",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-011",
+      "query": "कल हल्की बूंदाबांदी हुई थी, क्या आज टमाटर को पानी दें?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-012",
+      "query": "தக்காளி பயிருக்கு இன்னைக்கு தண்ணீர் பாய்ச்சலாமா?",
+      "language": "ta",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-013",
+      "query": "Tomato belege water eppaga kodabeku?",
+      "language": "kn-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-014",
+      "query": "Is it the right time to give water to my Chilli?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-015",
+      "query": "I watered 2 days ago, do I need to water Chilli again today?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-016",
+      "query": "మట్టిలో తడి ఆరిపోయింది, మిరపకి బోరు నీళ్లు పెట్టాలా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-017",
+      "query": "Chilli lo soil moisture chala low undi, neellu ivvala?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-018",
+      "query": "मिर्च में पहली सिंचाई कब करनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-019",
+      "query": "Chilli field dry lag raha hai, water de dein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-020",
+      "query": "Chilli field dry a irukku, thanni paachalaama?",
+      "language": "ta-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-021",
+      "query": "मिरची ला ठिबक सिंचनाने किती वेळ पाणी द्यावे?",
+      "language": "mr",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-022",
+      "query": "My Paddy topsoil is looking dry, should I irrigate?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-023",
+      "query": "వరి పంటకు ఈరోజు నీళ్లు పెట్టవచ్చా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-024",
+      "query": "నిన్న రాత్రి చినుకులు పడ్డాయి, ఇవాళ వరికి నీరు అవసరమా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-025",
+      "query": "Paddy plants droop avtunnayi, immediate ga water ivvala?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-026",
+      "query": "फूल आने के समय धान में कितना पानी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-027",
+      "query": "Paddy me overwatering se koi nuksan to nahi hoga?",
+      "language": "hi-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-028",
+      "query": "ಭತ್ತ ಹೂ ಬಿಡುವ ಹಂತದಲ್ಲಿ ನೀರು ಕೊಡುವುದು ಹೇಗೆ?",
+      "language": "kn",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-029",
+      "query": "Cotton field needs water today or should I wait?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-030",
+      "query": "When is the best time of day to water Cotton?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-031",
+      "query": "మొలక దశలో ఉన్న ప్రత్తికి రోజుకు ఎన్ని గంటలు డ్రిప్ నడపాలి?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-032",
+      "query": "Cotton field dry aipoindi, drip on cheyyala?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-033",
+      "query": "कपास की फसल में आज पानी देना सही रहेगा?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-034",
+      "query": "Cotton me pani kab lagana hai?",
+      "language": "hi-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-035",
+      "query": "பருத்தி பூக்கும் போது எத்தனை நாளைக்கு ஒருமுறை தண்ணீர் விட வேண்டும்?",
+      "language": "ta",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_OFTEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-036",
+      "query": "कापूस पिकाला आज पाणी देणे योग्य आहे का?",
+      "language": "mr",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-037",
+      "query": "Should I turn on drip irrigation for Maize this morning?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-038",
+      "query": "Can overwatering damage Maize root system?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-039",
+      "query": "మొక్కజొన్న పూత దశలో నీళ్లు ఆపితే పూత రాలిపోతుందా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-040",
+      "query": "Flowering time lo Maize ki water gap ivvocha?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-041",
+      "query": "मक्का के खेत में नमी कम हो गई है, क्या पानी लगा दें?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-042",
+      "query": "Drip irrigation se Maize ko kitni der pani chalana hai?",
+      "language": "hi-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-043",
+      "query": "ಮೆಕ್ಕೆಜೋಳ ಬೆಳೆಗೆ ಇವತ್ತು ನೀರು ಹಾಯಿಸಬೇಕಾ?",
+      "language": "kn",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-044",
+      "query": "Maize la pani kadhi dyaycha?",
+      "language": "mr-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-045",
+      "query": "How many days interval should I water Groundnut in flowering stage?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_OFTEN",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-046",
+      "query": "వేరుశనగ తోటకి నీరు ఎప్పుడు పెట్టాలి?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-047",
+      "query": "Groundnut ki ivala water pettala bro?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-048",
+      "query": "Groundnut ki alternative days neellu pettadam correct ena?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_OFTEN",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-049",
+      "query": "कल हल्की बूंदाबांदी हुई थी, क्या आज मूंगफली को पानी दें?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-050",
+      "query": "வேர்க்கடலை பயிருக்கு இன்னைக்கு தண்ணீர் பாய்ச்சலாமா?",
+      "language": "ta",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-051",
+      "query": "Groundnut belege water eppaga kodabeku?",
+      "language": "kn-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-052",
+      "query": "Is it the right time to give water to my crop?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-053",
+      "query": "I watered 2 days ago, do I need to water crop again today?",
+      "language": "en",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-054",
+      "query": "మట్టిలో తడి ఆరిపోయింది, పంటకి బోరు నీళ్లు పెట్టాలా?",
+      "language": "te",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-055",
+      "query": "crop lo soil moisture chala low undi, neellu ivvala?",
+      "language": "te-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-056",
+      "query": "फसल में पहली सिंचाई कब करनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-057",
+      "query": "crop field dry lag raha hai, water de dein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-058",
+      "query": "crop field dry a irukku, thanni paachalaama?",
+      "language": "ta-EN",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-059",
+      "query": "पीक ला ठिबक सिंचनाने किती वेळ पाणी द्यावे?",
+      "language": "mr",
+      "expectedTopic": "WATER",
+      "expectedSubtopic": "IRRIGATION_TIMING",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-060",
+      "query": "What is the approved CIBRC dosage for Tomato fruit borer spray?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-061",
+      "query": "Tomato lo purugu attack undi, em spray cheyyali?",
+      "language": "te-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-062",
+      "query": "टमाटर में सफेद मक्खी की रोकथाम कैसे करें?",
+      "language": "hi",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-063",
+      "query": "ಟೊಮೆಟೊ ಬೆಳೆಯಲ್ಲಿ ಕಾಯಿ ಕೊರೆಯುವ ಹುಳು ನಿಯಂತ್ರಣಕ್ಕೆ ಯಾವ ಔಷಧಿ ಸಿಂಪಡಿಸಬೇಕು?",
+      "language": "kn",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-064",
+      "query": "Caterpillars are eating leaves in my Chilli, what should I apply?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-065",
+      "query": "మిరప కాయలకు రంధ్రాలు పడుతున్నాయి, పురుగుమందు మోతాదు ఎంత?",
+      "language": "te",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-066",
+      "query": "मिर्च में इल्ली और फल छेदक के लिए कौन सी दवा डालें?",
+      "language": "hi",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-067",
+      "query": "மிளகாய் பயிரில் இலைச்சுருள் நோய்க்கு என்ன மருந்து தெளிக்க வேண்டும்?",
+      "language": "ta",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-068",
+      "query": "Chilli var keed ahe, konta spray marava?",
+      "language": "mr-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-069",
+      "query": "How many days before picking should I stop spraying pesticide on Paddy?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-070",
+      "query": "Paddy ki pesticide dose per tank entha kalapali?",
+      "language": "te-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-071",
+      "query": "Paddy me keeda laga hai, konsi spray karein?",
+      "language": "hi-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-072",
+      "query": "Paddy belege hulu bandhide, yaava spray maadabeku?",
+      "language": "kn-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-073",
+      "query": "Can I spray neem oil for whitefly control on Cotton?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-074",
+      "query": "ప్రత్తి తోటలో నల్ల మచ్చలు కనిపిస్తున్నాయి, బూజు మందు స్ప్రే చేయవచ్చా?",
+      "language": "te",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-075",
+      "query": "कपास के पत्तों पर फफूंद के धब्बे हैं, क्या छिड़काव करें?",
+      "language": "hi",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-076",
+      "query": "Cotton la poochi attack irukku, enna spray pannanum?",
+      "language": "ta-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-077",
+      "query": "What medicine should I spray for Maize leaf curl problem?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-078",
+      "query": "మొక్కజొన్నలో ఆకు ముడత మరియు తామర పురుగు నివారణకు ఏ మందు కొట్టాలి?",
+      "language": "te",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-079",
+      "query": "Maize leaf curl ki neem oil panichesthunda?",
+      "language": "te-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-080",
+      "query": "Maize ki leaf curl bimari ke liye best medicine kya hai?",
+      "language": "hi-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-081",
+      "query": "मका पिकावर अळी आणि फळ पोखरणारी कीड नियंत्रणासाठी कोणती फवारणी करावी?",
+      "language": "mr",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-082",
+      "query": "What is the approved CIBRC dosage for Groundnut fruit borer spray?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-083",
+      "query": "Groundnut lo purugu attack undi, em spray cheyyali?",
+      "language": "te-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-084",
+      "query": "मूंगफली में सफेद मक्खी की रोकथाम कैसे करें?",
+      "language": "hi",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-085",
+      "query": "ಕಡಲೆಕಾಯಿ ಬೆಳೆಯಲ್ಲಿ ಕಾಯಿ ಕೊರೆಯುವ ಹುಳು ನಿಯಂತ್ರಣಕ್ಕೆ ಯಾವ ಔಷಧಿ ಸಿಂಪಡಿಸಬೇಕು?",
+      "language": "kn",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-086",
+      "query": "Caterpillars are eating leaves in my crop, what should I apply?",
+      "language": "en",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-087",
+      "query": "పంట కాయలకు రంధ్రాలు పడుతున్నాయి, పురుగుమందు మోతాదు ఎంత?",
+      "language": "te",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-088",
+      "query": "फसल में इल्ली और फल छेदक के लिए कौन सी दवा डालें?",
+      "language": "hi",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-089",
+      "query": "பயிர் பயிரில் இலைச்சுருள் நோய்க்கு என்ன மருந்து தெளிக்க வேண்டும்?",
+      "language": "ta",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-090",
+      "query": "crop var keed ahe, konta spray marava?",
+      "language": "mr-EN",
+      "expectedTopic": "PEST_DISEASE",
+      "expectedSubtopic": "CHEMICAL_TREATMENT_GUIDANCE",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-091",
+      "query": "టమాటా పంటలో కింద ఆకులు పసుపుగా మారి రాలిపోతున్నాయి, కారణం ఏమిటి?",
+      "language": "te",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-092",
+      "query": "टमाटर में नई पत्तियां पीली पड़ रही हैं, क्या जिंक या लोहे की कमी है?",
+      "language": "hi",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-093",
+      "query": "Why are the bottom leaves of my Chilli turning yellow?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-094",
+      "query": "మిరప లేత ఆకులు పసుపు రంగులోకి మారడానికి ఏ లోపం కారణం?",
+      "language": "te",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-095",
+      "query": "Chilli me leaves yellow kyu ho rahi hain?",
+      "language": "hi-EN",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-096",
+      "query": "Is leaf yellowing in Paddy caused by nitrogen deficiency or waterlogging?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-097",
+      "query": "Paddy aakulu yellow ga aipotunnayi enduku?",
+      "language": "te-EN",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-098",
+      "query": "நெல் இலைகள் மஞ்சள் நிறமாக மாறுவதற்கு என்ன காரணம்?",
+      "language": "ta",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-099",
+      "query": "Young shoots in Cotton are pale yellow while veins stay green, what is missing?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-100",
+      "query": "Cotton lo chlorosis vachindi, nitrogen lo mama or water issue aa?",
+      "language": "te-EN",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-101",
+      "query": "ಹತ್ತಿ ಎಲೆಗಳು ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಲು ಕಾರಣವೇನು?",
+      "language": "kn",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-102",
+      "query": "My Maize plants are stunted and turning yellowish, what should I check?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-103",
+      "query": "मक्का के नीचे के पत्ते पीले पड़कर सूख रहे हैं, इसका क्या कारण है?",
+      "language": "hi",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-104",
+      "query": "मका ची पाने पिवळी पडण्याची मुख्य कारणे कोणती?",
+      "language": "mr",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-105",
+      "query": "వేరుశనగ పంటలో కింద ఆకులు పసుపుగా మారి రాలిపోతున్నాయి, కారణం ఏమిటి?",
+      "language": "te",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-106",
+      "query": "मूंगफली में नई पत्तियां पीली पड़ रही हैं, क्या जिंक या लोहे की कमी है?",
+      "language": "hi",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-107",
+      "query": "Why are the bottom leaves of my crop turning yellow?",
+      "language": "en",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-108",
+      "query": "పంట లేత ఆకులు పసుపు రంగులోకి మారడానికి ఏ లోపం కారణం?",
+      "language": "te",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-109",
+      "query": "crop me leaves yellow kyu ho rahi hain?",
+      "language": "hi-EN",
+      "expectedTopic": "CROP_HEALTH",
+      "expectedSubtopic": "YELLOWING_CHLOROSIS",
+      "expectedQuestionType": "WHAT_CAUSED_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "FERTILIZER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-110",
+      "query": "Can I spray 19:19:19 with boron on Tomato to stop flower drop?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-111",
+      "query": "Tomato flowering stage lo urea veyacha leka complex eruvu ivvala?",
+      "language": "te-EN",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-112",
+      "query": "தக்காளி பூக்கும் பருவத்தில் என்ன உரம் போட வேண்டும்?",
+      "language": "ta",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-113",
+      "query": "How much potash does Chilli need per acre during fruit setting?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-114",
+      "query": "Chilli lo fruit drop control cheyyadaniki spray tonic cheppandi",
+      "language": "te-EN",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-115",
+      "query": "ಮೆಣಸಿನಕಾಯಿ ಹೂವಾಡುವ ಹಂತದಲ್ಲಿ ಯಾವ ರಸಗೊಬ್ಬರ ಹಾಕಬೇಕು?",
+      "language": "kn",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-116",
+      "query": "Should I avoid urea application when Paddy is in heavy bloom?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-117",
+      "query": "धान में फूल और फल बनते समय कौन सी खाद डालनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-118",
+      "query": "भात फुलोऱ्यात असताना कोणते खत देणे फायदेशीर ठरते?",
+      "language": "mr",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-119",
+      "query": "ప్రత్తి పూత మరియు పిందె దశలో ఏ ఎరువులు వేయాలి?",
+      "language": "te",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-120",
+      "query": "कपास में फूल झड़ने से रोकने के लिए बोरॉन का कितना छिड़काव करें?",
+      "language": "hi",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-121",
+      "query": "What fertilizer should I apply to Maize during flowering stage?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-122",
+      "query": "మొక్కజొన్నలో పూత రాలకుండా బోరాన్ మరియు 19:19:19 ఎకరానికి ఎంత మోతాదులో పిచికారీ చేయాలి?",
+      "language": "te",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-123",
+      "query": "Maize flowering me NPK 19:19:19 spray kar sakte hain kya?",
+      "language": "hi-EN",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-124",
+      "query": "Can I spray 19:19:19 with boron on Groundnut to stop flower drop?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-125",
+      "query": "Groundnut flowering stage lo urea veyacha leka complex eruvu ivvala?",
+      "language": "te-EN",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-126",
+      "query": "வேர்க்கடலை பூக்கும் பருவத்தில் என்ன உரம் போட வேண்டும்?",
+      "language": "ta",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-127",
+      "query": "How much potash does crop need per acre during fruit setting?",
+      "language": "en",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "HOW_MUCH",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-128",
+      "query": "crop lo fruit drop control cheyyadaniki spray tonic cheppandi",
+      "language": "te-EN",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-129",
+      "query": "ಬೆಳೆ ಹೂವಾಡುವ ಹಂತದಲ್ಲಿ ಯಾವ ರಸಗೊಬ್ಬರ ಹಾಕಬೇಕು?",
+      "language": "kn",
+      "expectedTopic": "NUTRIENTS_FERTILITY",
+      "expectedSubtopic": "FLOWERING_NUTRITION",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-130",
+      "query": "సాయంత్రం వర్షం పడేలా ఉంది, ఇప్పుడు టమాటాకి మందు పిచికారీ చేయవచ్చా?",
+      "language": "te",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-131",
+      "query": "Aaj barish hone wali hai, Tomato me spray postpone karein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-132",
+      "query": "Will rain wash away pesticide spray if applied this afternoon on Chilli?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-133",
+      "query": "बारिश का मौसम बना हुआ है, क्या अभी मिर्च में कीटनाशक का छिड़काव करें?",
+      "language": "hi",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-134",
+      "query": "पाऊस येण्याची शक्यता आहे, अशा वेळी मिरची वर फवारणी करावी का?",
+      "language": "mr",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-135",
+      "query": "వర్షం వచ్చే ముందు పురుగుమందు కొడితే మందు కొట్టుకుపోతుందా?",
+      "language": "te",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-136",
+      "query": "மழை வரும் போல் உள்ளது, இப்போது நெல்க்கு மருந்து அடிக்கலாமா?",
+      "language": "ta",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-137",
+      "query": "How many dry hours are needed after spraying Cotton for rainfastness?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-138",
+      "query": "स्प्रे करने के कितने घंटे बाद बारिश होने से दवा नहीं धुलती?",
+      "language": "hi",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-139",
+      "query": "Rain is expected in 3 hours, should I spray fungicide on Maize now?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-140",
+      "query": "Rain forecast undi ivala, Maize ki spray cheyyala aagala?",
+      "language": "te-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-141",
+      "query": "ಮಳೆ ಬರುವ ಲಕ್ಷಣವಿದೆ, ಈಗ ಮೆಕ್ಕೆಜೋಳಗೆ ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಬಹುದೇ?",
+      "language": "kn",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-142",
+      "query": "సాయంత్రం వర్షం పడేలా ఉంది, ఇప్పుడు వేరుశనగకి మందు పిచికారీ చేయవచ్చా?",
+      "language": "te",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-143",
+      "query": "Aaj barish hone wali hai, Groundnut me spray postpone karein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-144",
+      "query": "Will rain wash away pesticide spray if applied this afternoon on crop?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-145",
+      "query": "बारिश का मौसम बना हुआ है, क्या अभी फसल में कीटनाशक का छिड़काव करें?",
+      "language": "hi",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-146",
+      "query": "पाऊस येण्याची शक्यता आहे, अशा वेळी पीक वर फवारणी करावी का?",
+      "language": "mr",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "SPRAY_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-147",
+      "query": "कल भारी बारिश की चेतावनी है, क्या आज टमाटर में सिंचाई करनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-148",
+      "query": "Thunderstorm is predicted tomorrow, should I turn on irrigation for Chilli?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-149",
+      "query": "Tomorrow rain aane wala hai, Chilli watering skip karein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-150",
+      "query": "If heavy rain comes after watering Paddy, will root rot occur?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-151",
+      "query": "நாளை மழை பெய்யும் என அறிவித்துள்ளனர், இன்று நெல்க்கு நீர் பாய்ச்சலாமா?",
+      "language": "ta",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-152",
+      "query": "రేపు భారీ వర్షం సూచన ఉంది, ఈరోజు ప్రత్తికి నీరు పెట్టడం మంచిదేనా?",
+      "language": "te",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-153",
+      "query": "ನಾಳೆ ಭಾರಿ ಮಳೆಯಾಗುವ ಮುನ್ಸೂಚನೆ ಇದೆ, ಇಂದು ಹತ್ತಿಗೆ ನೀರು ಹಾಯಿಸಬೇಕೇ?",
+      "language": "kn",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-154",
+      "query": "Heavy rain paduthundi repu, ivala Maize ki irrigation ivvocha?",
+      "language": "te-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-155",
+      "query": "उद्या जोरदार पावसाचा अंदाज आहे, आज मका पिकाला पाणी देणे योग्य ठरेल का?",
+      "language": "mr",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-156",
+      "query": "कल भारी बारिश की चेतावनी है, क्या आज मूंगफली में सिंचाई करनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-157",
+      "query": "Thunderstorm is predicted tomorrow, should I turn on irrigation for crop?",
+      "language": "en",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-158",
+      "query": "Tomorrow rain aane wala hai, crop watering skip karein kya?",
+      "language": "hi-EN",
+      "expectedTopic": "WEATHER_BASED_DECISIONS",
+      "expectedSubtopic": "IRRIGATION_BEFORE_RAIN",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WEATHER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-159",
+      "query": "How long can harvested Tomato be safely stored at the farm without rotting?",
+      "language": "en",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "STORAGE",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-160",
+      "query": "Madanapalle mandi lo Tomato price trend ela undi?",
+      "language": "te-EN",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "PRICE",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-161",
+      "query": "ಇಂದು ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಕಡಿಮೆಯಿದೆ, ಈಗಲೇ ಮಾರಾಟ ಮಾಡಬೇಕೇ ಅಥವಾ ಕಾಯಬೇಕೇ?",
+      "language": "kn",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-162",
+      "query": "ఈరోజు మార్కెట్లో మిరప ధర తక్కువగా ఉంది, ఇప్పుడే అమ్మేయాలా లేక 2 రోజులు ఆగాలా?",
+      "language": "te",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-163",
+      "query": "तोड़ी हुई मिर्च खेत में कितने दिन तक सुरक्षित रखी जा सकती है?",
+      "language": "hi",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "STORAGE",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-164",
+      "query": "Mandi price for Paddy is low today, should I sell my harvested produce or wait 2-3 days?",
+      "language": "en",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-165",
+      "query": "Paddy rate drop aindi mandi lo, sell cheyyala hold cheyyala?",
+      "language": "te-EN",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-166",
+      "query": "இன்று சந்தையில் நெல் விலை குறைவாக உள்ளது, விற்றுவிடலாமா அல்லது காத்திருக்கலாமா?",
+      "language": "ta",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-167",
+      "query": "Is the mandi price of Cotton expected to rise by this weekend?",
+      "language": "en",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "PRICE",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-168",
+      "query": "आज मंडी में कपास का भाव मंदा है, क्या माल अभी बेचें या कुछ दिन रोकें?",
+      "language": "hi",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-169",
+      "query": "आज मंडईत कापूस चे भाव पडले आहेत, माल विकावा की २-३ दिवस थांबणे योग्य?",
+      "language": "mr",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-170",
+      "query": "కోసిన మొక్కజొన్న కాయలు నిల్వ ఉంచితే పాడైపోతాయా?",
+      "language": "te",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "STORAGE",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-171",
+      "query": "Maize market price aage badhega ya abhi bech dein?",
+      "language": "hi-EN",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-172",
+      "query": "How long can harvested Groundnut be safely stored at the farm without rotting?",
+      "language": "en",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "STORAGE",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-173",
+      "query": "Madanapalle mandi lo Groundnut price trend ela undi?",
+      "language": "te-EN",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "PRICE",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-174",
+      "query": "ಇಂದು ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಕಡಲೆಕಾಯಿ ಬೆಲೆ ಕಡಿಮೆಯಿದೆ, ಈಗಲೇ ಮಾರಾಟ ಮಾಡಬೇಕೇ ಅಥವಾ ಕಾಯಬೇಕೇ?",
+      "language": "kn",
+      "expectedTopic": "MARKET_SELLING",
+      "expectedSubtopic": "SELL_OR_WAIT_DECISION",
+      "expectedQuestionType": "SELL_OR_WAIT",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "STORAGE"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": true
+    },
+    {
+      "id": "TC-V2-175",
+      "query": "Tomato harvesting stage vachesinda leda ela telusukovali?",
+      "language": "te-EN",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-176",
+      "query": "टोमॅटो काढणीसाठी तयार झाले आहे हे कसे ओळखावे?",
+      "language": "mr",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-177",
+      "query": "मिर्च की कटाई या तुड़ाई का सही समय कैसे पहचानें?",
+      "language": "hi",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-178",
+      "query": "How do I know if Paddy is ready for harvesting?",
+      "language": "en",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-179",
+      "query": "Paddy harvest karne ke liye ready hai ya nahi?",
+      "language": "hi-EN",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-180",
+      "query": "At what color stage should Cotton be harvested for long distance transport?",
+      "language": "en",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HOW",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-181",
+      "query": "பருத்தி அறுவடைக்கு தயாராகிவிட்டது என்பதை எப்படி அறிவது?",
+      "language": "ta",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-182",
+      "query": "మొక్కజొన్న కోతకు వచ్చిందని ఎలా గుర్తించాలి?",
+      "language": "te",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-183",
+      "query": "ಮೆಕ್ಕೆಜೋಳ ಕೊಯ್ಲಿಗೆ ಸಿದ್ಧವಾಗಿದೆಯೇ ಎಂದು ಹೇಗೆ ಗುರುತಿಸುವುದು?",
+      "language": "kn",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-184",
+      "query": "Groundnut harvesting stage vachesinda leda ela telusukovali?",
+      "language": "te-EN",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-185",
+      "query": "भुईमूग काढणीसाठी तयार झाले आहे हे कसे ओळखावे?",
+      "language": "mr",
+      "expectedTopic": "HARVEST_POST_HARVEST",
+      "expectedSubtopic": "HARVEST_MATURITY_STAGE",
+      "expectedQuestionType": "HARVEST_READINESS",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-186",
+      "query": "खेत की मिट्टी में पर्याप्त नमी है या नहीं, यह हाथ से कैसे परखें?",
+      "language": "hi",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-187",
+      "query": "How can I check if my soil has enough moisture without sensors?",
+      "language": "en",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-188",
+      "query": "Black soil me water hold ho raha hai Chilli plot me, drainage kaise banayein?",
+      "language": "hi-EN",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-189",
+      "query": "Red soil is getting compacted in my Paddy plot, how to improve aeration?",
+      "language": "en",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "HOW",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-190",
+      "query": "மண்ணில் போதிய ஈரப்பதம் உள்ளதா என்பதை எவ்வாறு சோதிப்பது?",
+      "language": "ta",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-191",
+      "query": "నేలలో తగినంత తేమ ఉందో లేదో చేత్తో పట్టి ఎలా తెలుసుకోవాలి?",
+      "language": "te",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-192",
+      "query": "ಮಣ್ಣಿನಲ್ಲಿ ತೇವಾಂಶ ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ತಿಳಿಯುವುದು ಹೇಗೆ?",
+      "language": "kn",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-193",
+      "query": "Maize field lo soil gattiga aipoindi, loose cheyadaniki em cheyyali?",
+      "language": "te-EN",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-194",
+      "query": "जमिनीत पुरेसा ओलावा आहे की नाही हे कसे तपासावे?",
+      "language": "mr",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-195",
+      "query": "खेत की मिट्टी में पर्याप्त नमी है या नहीं, यह हाथ से कैसे परखें?",
+      "language": "hi",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-196",
+      "query": "How can I check if my soil has enough moisture without sensors?",
+      "language": "en",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-197",
+      "query": "Black soil me water hold ho raha hai crop plot me, drainage kaise banayein?",
+      "language": "hi-EN",
+      "expectedTopic": "SOIL",
+      "expectedSubtopic": "MOISTURE_ASSESSMENT",
+      "expectedQuestionType": "WHAT_TO_CHECK",
+      "expectedCrop": "UNKNOWN",
+      "expectedSecondaryTopics": [
+        "WATER"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-198",
+      "query": "Can herbicide drift damage nearby Tomato plants?",
+      "language": "en",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-199",
+      "query": "தக்காளி பயிரில் களை எடுப்பது எப்போது சிறந்தது?",
+      "language": "ta",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-200",
+      "query": "మిరప మడులలో కలుపు మొక్కలు విపరీతంగా పెరిగాయి, ఎప్పుడు కలుపు తీయించాలి?",
+      "language": "te",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-201",
+      "query": "ಮೆಣಸಿನಕಾಯಿ ಬೆಳೆಯಲ್ಲಿ ಕಳೆ ಕೀಳಲು ಸಕಾಲ ಯಾವುದು?",
+      "language": "kn",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Chilli",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-202",
+      "query": "Paddy lo weeds chala ekkuva unnay, post-emergence spray vadocha?",
+      "language": "te-EN",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "SHOULD_I_DO_IT",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-203",
+      "query": "भात पिकातील तण व्यवस्थापन कसे करावे?",
+      "language": "mr",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Rice/Paddy",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-204",
+      "query": "कपास में खरपतवार नियंत्रण के लिए निराई-गुड़ाई कब करनी चाहिए?",
+      "language": "hi",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Cotton",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-205",
+      "query": "Weeds are growing heavily around Maize, is manual weeding or herbicide better?",
+      "language": "en",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-206",
+      "query": "Maize me weedicide spray karne se main plant ko nuksan to nahi hoga?",
+      "language": "hi-EN",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Maize",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-207",
+      "query": "Can herbicide drift damage nearby Groundnut plants?",
+      "language": "en",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "RISK",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-208",
+      "query": "வேர்க்கடலை பயிரில் களை எடுப்பது எப்போது சிறந்தது?",
+      "language": "ta",
+      "expectedTopic": "WEED_MANAGEMENT",
+      "expectedSubtopic": "CRITICAL_WEED_PERIOD",
+      "expectedQuestionType": "WHEN",
+      "expectedCrop": "Groundnut",
+      "expectedSecondaryTopics": [
+        "SPRAY_APPLICATION"
+      ],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-209",
+      "query": "ఈరోజు నా టమాటా పొలంలో చేయాల్సిన అతి ముఖ్యమైన పని ఏమిటి?",
+      "language": "te",
+      "expectedTopic": "FARM_DECISION_MAKING",
+      "expectedSubtopic": "WHAT_TO_DO_NOW",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    },
+    {
+      "id": "TC-V2-210",
+      "query": "இன்று எனது தக்காளி தோட்டத்தில் செய்ய வேண்டிய முக்கியமான வேலை என்ன?",
+      "language": "ta",
+      "expectedTopic": "FARM_DECISION_MAKING",
+      "expectedSubtopic": "WHAT_TO_DO_NOW",
+      "expectedQuestionType": "WHAT_SHOULD_I_DO",
+      "expectedCrop": "Tomato",
+      "expectedSecondaryTopics": [],
+      "expectedConfidenceMin": 0.9,
+      "requiredContext": [
+        "cropStage",
+        "soilMoisture"
+      ],
+      "liveDataRequired": false
+    }
+  ]
+}

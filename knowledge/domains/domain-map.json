@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Master 20-Domain Agronomy Knowledge & Decision Architecture",
+  "domains": [
+    {
+      "topicId": "WATER",
+      "name": "Water & Irrigation Management",
+      "description": "Soil moisture balance, irrigation scheduling, water logging, drought stress, and method efficiency.",
+      "subtopics": [
+        {
+          "subtopicId": "IRRIGATION_TIMING",
+          "name": "Irrigation Timing & Scheduling",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_STAGE_SPECIFIC",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage", "soilMoisture", "recentRainfall", "weatherForecastNext24h"],
+          "optionalContext": ["soilType", "irrigationMethod", "temperature"],
+          "missingContextPrompt": {
+            "en": "To advise on watering today, please tell me your crop stage and when it last rained or was watered.",
+            "te": "ఈ రోజు నీరు పెట్టాలో లేదో చెప్పడానికి, మీ పంట ఏ దశలో ఉంది మరియు చివరిసారి ఎప్పుడు నీరు పెట్టారో తెలపండి.",
+            "hi": "आज पानी देना है या नहीं, यह बताने के लिए कृपया फसल की अवस्था और पिछली सिंचाई या बारिश का समय बताएं।"
+          }
+        },
+        {
+          "subtopicId": "WATER_STRESS_SIGNS",
+          "name": "Water Stress & Moisture Deficit Diagnosis",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop"],
+          "optionalContext": ["cropStage", "soilType"],
+          "missingContextPrompt": {
+            "en": "Which crop is showing wilting or dry symptoms?",
+            "te": "వాడిపోవడం లేదా ఎండిపోయే లక్షణాలు ఏ పంటలో కనిపిస్తున్నాయి?",
+            "hi": "मुरझाने या सूखने के लक्षण किस फसल में दिखाई दे रहे हैं?"
+          }
+        },
+        {
+          "subtopicId": "IRRIGATION_BEFORE_AFTER_RAIN",
+          "name": "Rain Interaction & Drainage Management",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "WEATHER_DEPENDENT",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "soilMoisture", "rainForecastNext24h"],
+          "optionalContext": ["drainageCapacity", "soilType"],
+          "missingContextPrompt": {
+            "en": "How heavy is the rain forecast or recent shower in your area?",
+            "te": "మీ ప్రాంతంలో ఎంత వర్షం పడింది లేదా వర్ష సూచన ఎంత ఉంది?",
+            "hi": "आपके क्षेत्र में कितनी बारिश हुई है या अगले 24 घंटे में कितनी बारिश का अनुमान है?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "CROP_HEALTH",
+      "name": "Crop Health & Physiological Stress",
+      "description": "Vigor, yellowing, chlorosis, wilting, flower drop, and physiological disorders.",
+      "subtopics": [
+        {
+          "subtopicId": "YELLOWING_CHLOROSIS",
+          "name": "Leaf Yellowing (Nitrogen vs Micronutrient vs Disease)",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "affectedPlantPart"],
+          "optionalContext": ["soilMoisture", "cropStage"],
+          "missingContextPrompt": {
+            "en": "Are the yellow leaves at the bottom of the plant, or at the top new shoots?",
+            "te": "పసుపు ఆకులు మొక్క అడుగు భాగంలో ఉన్నాయా, లేక పై లేత చిగుళ్లపై ఉన్నాయా?",
+            "hi": "पीले पत्ते पौधे के निचले हिस्से में हैं या ऊपरी नई पत्तियों में?"
+          }
+        },
+        {
+          "subtopicId": "FLOWER_DROP",
+          "name": "Flower & Early Fruit Dropping",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "WEATHER_DEPENDENT",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage", "soilMoisture"],
+          "optionalContext": ["temperatureMax", "recentSpray"],
+          "missingContextPrompt": {
+            "en": "Is the weather unusually hot or has soil moisture fluctuated drastically?",
+            "te": "ఎండలు అధికంగా ఉన్నాయా లేదా నేలలో తేమ హెచ్చుతగ్గులుగా ఉందా?",
+            "hi": "क्या तापमान बहुत अधिक है या खेत में पानी की भारी कमी/अधिकता हुई है?"
+          }
+        },
+        {
+          "subtopicId": "WILTING_DROOPING",
+          "name": "Bacterial Wilt vs Fungal Wilt vs Drought",
+          "knowledgeType": "EXPERT_CONFIRMATION_REQUIRED",
+          "thresholdClassification": "SOIL_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "soilMoisture"],
+          "optionalContext": ["vascularBrowning", "morningRecovery"],
+          "missingContextPrompt": {
+            "en": "Do the plants recover overnight in the early morning, or remain wilted while green?",
+            "te": "ఉదయం వేళల్లో మొక్కలు మళ్లీ తాజాగా కనిపిస్తున్నాయా, లేక ఆకుపచ్చగానే వాడిపోయి ఉంటున్నాయా?",
+            "hi": "क्या पौधे सुबह ताज़ा हो जाते हैं या दिन-रात मुरझाए ही रहते हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "PEST_DISEASE",
+      "name": "Pests, Diseases & Plant Protection",
+      "description": "Insect pests, viral vectors, fungal blights, bacterial infections, and safe IPM interventions.",
+      "subtopics": [
+        {
+          "subtopicId": "PEST_IDENTIFICATION",
+          "name": "Pest Symptom Identification & Scouting",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "symptomObserved"],
+          "optionalContext": ["pestLocation", "damagePattern"],
+          "missingContextPrompt": {
+            "en": "What visible signs do you see: leaf holes, webbing, white insects, or bored fruits?",
+            "te": "మీకు కనిపించే లక్షణాలు ఏమిటి: ఆకులకు రంధ్రాలు, తెల్లటి పురుగులు, బూజు, లేదా కాయలకు రంధ్రాలా?",
+            "hi": "पौधे पर क्या दिखाई दे रहा है: पत्तों में छेद, जाला, सफेद कीड़े या फलों में छेद?"
+          }
+        },
+        {
+          "subtopicId": "LEAF_CURL_VECTOR",
+          "name": "Leaf Curl (Gemini Virus) & Sucking Pest Vectors",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "curlingDirection"],
+          "optionalContext": ["whiteflyPresence", "cropStage"],
+          "missingContextPrompt": {
+            "en": "Are leaves curling upwards (boat-shaped) or downwards with thickening?",
+            "te": "ఆకులు పైకి దోనెలా ముడుచుకుంటున్నాయా లేక కిందికి వంగి మందంగా మారుతున్నాయా?",
+            "hi": "पत्तियां ऊपर की ओर मुड़ रही हैं (कटोरी जैसी) या नीचे की ओर?"
+          }
+        },
+        {
+          "subtopicId": "CHEMICAL_TREATMENT_GUIDANCE",
+          "name": "CIBRC Label-Approved Agrochemical Application",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "targetPestOrDisease", "cropStage"],
+          "optionalContext": ["rainForecastNext24h", "daysToHarvest"],
+          "missingContextPrompt": {
+            "en": "What specific pest or fungus is confirmed, and how close is the crop to harvest?",
+            "te": "ఏ తెగులు లేదా పురుగు నిర్ధారించబడింది, మరియు పంట కోతకు ఎన్ని రోజులు ఉంది?",
+            "hi": "कौन सा कीट या रोग निश्चित हुआ है, और फसल कटाई में कितने दिन बाकी हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "SOIL",
+      "name": "Soil Health, Fertility & Tillage",
+      "description": "Soil texture, drainage, organic carbon, salinity, compaction, and moisture retention.",
+      "subtopics": [
+        {
+          "subtopicId": "MOISTURE_ASSESSMENT",
+          "name": "Soil Field Capacity & Moisture Feel Method",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "SOIL_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["soilType"],
+          "optionalContext": ["crop"],
+          "missingContextPrompt": {
+            "en": "Is your soil red sandy loam, heavy black clay, or alluvial?",
+            "te": "మీ నేల ఎర్ర చెలక నేలా, నల్ల రేగడి నేలా, లేక ఇసుక నేలా?",
+            "hi": "आपकी मिट्टी लाल बलुई दोमट है, भारी काली मिट्टी है, या दोमट?"
+          }
+        },
+        {
+          "subtopicId": "SALINITY_ALKALINITY",
+          "name": "White Salt Crusts & Drainage Issues",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "SOIL_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["soilObservation"],
+          "optionalContext": ["borewellWaterQuality"],
+          "missingContextPrompt": {
+            "en": "Do you notice white crusts on soil furrows or hard water scaling from borewell?",
+            "te": "మళ్లలో తెల్లటి ఉప్పు పొర కనిపిస్తోందా లేదా బోర్ నీటి వల్ల గట్టిపడినట్టు ఉందా?",
+            "hi": "क्या मिट्टी की मेड़ों पर सफेद पपड़ी दिखती है या बोरवेल का पानी खारा है?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "WEATHER",
+      "name": "Weather & Agro-Meteorological Events",
+      "description": "Rainfall, temperature extremes, high humidity, wind drift, and seasonal advisories.",
+      "subtopics": [
+        {
+          "subtopicId": "HIGH_HUMIDITY_ALERT",
+          "name": "High Humidity & Fog Fungal Disease Trigger",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "WEATHER_DEPENDENT",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "relativeHumidity", "temperature"],
+          "optionalContext": ["canopyDensity"],
+          "missingContextPrompt": {
+            "en": "Has there been dense morning fog or continuous humidity above 85%?",
+            "te": "ఉదయం దట్టమైన పొగమంచు లేదా గాలిలో తీవ్రమైన తేమ ఉందా?",
+            "hi": "क्या सुबह भारी कोहरा या लगातार 85% से अधिक आर्द्रता बनी हुई है?"
+          }
+        },
+        {
+          "subtopicId": "WIND_SPRAY_HAZARD",
+          "name": "Wind Velocity Threshold for Chemical Spraying",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "UNIVERSAL",
+          "isLiveDataRequired": true,
+          "isContextRequired": false,
+          "requiredContext": ["windSpeedKmh"],
+          "optionalContext": ["sprayTarget"],
+          "missingContextPrompt": {
+            "en": "Is the wind blowing strongly enough to rustle branches (>15 km/h)?",
+            "te": "గాలి వేగంగా వీస్తోందా (>15 కిమీ/గంట)?",
+            "hi": "क्या हवा बहुत तेज चल रही है (>15 किमी/घंटा)?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "CROP_GROWTH",
+      "name": "Crop Growth Stages & Phenology",
+      "description": "Vegetative, branching, flowering, fruit setting, grain filling, and physiological maturity.",
+      "subtopics": [
+        {
+          "subtopicId": "DAYS_TO_HARVEST",
+          "name": "Days After Sowing/Transplanting (DAS/DAT) Milestones",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "sowingOrTransplantingDate"],
+          "optionalContext": ["variety"],
+          "missingContextPrompt": {
+            "en": "When did you sow seeds or transplant seedlings?",
+            "te": "మీరు విత్తనాలు ఎప్పుడు వేశారు లేదా నారు ఎప్పుడు నాటారు?",
+            "hi": "आपने बीज कब बोए थे या पौध की रोपाई किस तारीख को की थी?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "FARMING_PRACTICES",
+      "name": "Agronomic Practices & Cultural Operations",
+      "description": "Staking, trellising, mulching, earthing up, pruning, intercropping, and sanitation.",
+      "subtopics": [
+        {
+          "subtopicId": "TRELLISING_STAKING",
+          "name": "Staking in Indeterminate Crops (Tomato/Chilli)",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage"],
+          "optionalContext": ["varietyType"],
+          "missingContextPrompt": {
+            "en": "What is the plant height and are fruits touching the ground?",
+            "te": "మొక్క ఎంత ఎత్తు పెరిగింది మరియు కాయలు నేలను తాకుతున్నాయా?",
+            "hi": "पौधे की ऊंचाई कितनी है और क्या फल जमीन को छू रहे हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "SOWING_SPACING",
+      "name": "Sowing, Transplanting & Plant Geometry",
+      "description": "Seed rates, seed treatment, row-to-row and plant-to-plant spacing, and nursery care.",
+      "subtopics": [
+        {
+          "subtopicId": "SPACING_GEOMETRY",
+          "name": "Optimal Row and Plant Spacing per Acre",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop"],
+          "optionalContext": ["irrigationMethod", "varietyGrowthHabit"],
+          "missingContextPrompt": {
+            "en": "Are you cultivating an indeterminate hybrid or a bush variety?",
+            "te": "మీరు సాగు చేస్తున్నది హైబ్రిడ్ రకమా లేక సంప్రదాయ రకమా?",
+            "hi": "क्या आप संकर (हाइब्रिड) किस्म लगा रहे हैं या देशी किस्म?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "NUTRIENTS_FERTILITY",
+      "name": "Nutrient Management & Fertigation",
+      "description": "Basal application, top dressing, water-soluble fertilizers, micronutrients, and deficiency diagnosis.",
+      "subtopics": [
+        {
+          "subtopicId": "FLOWERING_NUTRITION",
+          "name": "Nutrient Shift from Nitrogen to Phosphorus/Potash/Boron",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_STAGE_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage"],
+          "optionalContext": ["lastFertilizerDate", "irrigationMethod"],
+          "missingContextPrompt": {
+            "en": "What fertilizer was applied in the basal dose or past 15 days?",
+            "te": "మొదట్లో లేదా గత 15 రోజుల్లో ఏ ఎరువులు వేశారు?",
+            "hi": "शुरुआत में या पिछले 15 दिनों में कौन सी खाद दी गई थी?"
+          }
+        },
+        {
+          "subtopicId": "MICRONUTRIENT_DEFICIENCY",
+          "name": "Zinc, Iron, Boron, Calcium Deficiency Identification",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "symptomObserved"],
+          "optionalContext": ["soilPh"],
+          "missingContextPrompt": {
+            "en": "Are young leaves turning pale while veins stay green, or are fruit tips blackening?",
+            "te": "ఈనెలు ఆకుపచ్చగా ఉండి ఆకులు పసుపుగా మారుతున్నాయా, లేక కాయల చివరలు నల్లబడుతున్నాయా?",
+            "hi": "क्या नई पत्तियों की नसें हरी हैं और पत्ता पीला है, या फलों के सिरे काले पड़ रहे हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "WEED_MANAGEMENT",
+      "name": "Weed Management & Herbicide Safety",
+      "description": "Critical weed-competition period, manual hoeing, pre-emergence and post-emergence herbicide safety.",
+      "subtopics": [
+        {
+          "subtopicId": "CRITICAL_WEED_PERIOD",
+          "name": "Critical Crop-Weed Competition Window",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage"],
+          "optionalContext": ["soilMoisture"],
+          "missingContextPrompt": {
+            "en": "How many days has it been since sowing/transplanting?",
+            "te": "నాటిన తర్వాత ఎన్ని రోజులు అయ్యింది?",
+            "hi": "रोपाई या बुवाई को कितने दिन हो चुके हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "HARVEST_POST_HARVEST",
+      "name": "Harvest Maturity & Post-Harvest Handling",
+      "description": "Picking stages (breaker vs pink vs red), handling, grading, and post-harvest damage prevention.",
+      "subtopics": [
+        {
+          "subtopicId": "HARVEST_MATURITY_STAGE",
+          "name": "Harvesting for Local vs Long-Distance Transport",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "marketDistance"],
+          "optionalContext": ["cropColorRatio"],
+          "missingContextPrompt": {
+            "en": "Will you sell in your local village mandi or send produce to distant metro cities?",
+            "te": "స్థానిక మార్కెట్‌లో అమ్ముతారా లేక దూరప్రాంతాలకు లారీలో పంపిస్తున్నారా?",
+            "hi": "क्या आप स्थानीय मंडी में बेचेंगे या दूर के बड़े शहर भेज रहे हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "MARKET_SELLING",
+      "name": "Market Dynamics & Selling Decisions",
+      "description": "APMC mandi prices, arrivals, price trends, modal price calculation, and sell vs wait trade-offs.",
+      "subtopics": [
+        {
+          "subtopicId": "MANDI_PRICE_INQUIRY",
+          "name": "Daily APMC Modal Price & Trend",
+          "knowledgeType": "LIVE_DATA_REQUIRED",
+          "thresholdClassification": "REGION_SPECIFIC",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "mandiLocation"],
+          "optionalContext": ["commodityVariety"],
+          "missingContextPrompt": {
+            "en": "Which specific APMC mandi or district market do you want rates for?",
+            "te": "మీకు ఏ మార్కెట్ లేదా మండి (ఉదా: మదనపల్లె, గుంటూరు) ధరలు కావాలి?",
+            "hi": "आपको किस विशिष्ट मंडी या जिले के ताजा भाव चाहिए?"
+          }
+        },
+        {
+          "subtopicId": "SELL_OR_WAIT_DECISION",
+          "name": "Sell Harvested Produce Today vs Hold for 2-3 Days",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "harvestedQuantityKg", "currentMandiPrice"],
+          "optionalContext": ["storageFacilityAvailable", "arrivalTrend"],
+          "missingContextPrompt": {
+            "en": "How much harvest is ready and do you have ventilated storage or cold storage?",
+            "te": "ఎంత సరుకు సిద్ధంగా ఉంది మరియు మీ వద్ద గాలి ఆడే గది లేదా కోల్డ్ స్టోరేజ్ ఉందా?",
+            "hi": "कितना माल तैयार है और क्या आपके पास हवादार सुरक्षित भंडारण की व्यवस्था है?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "STORAGE",
+      "name": "Storage, Shelf Life & Spoilage Prevention",
+      "description": "Farm-level short holding, cold storage temperature/humidity, rotting risks, and weight loss.",
+      "subtopics": [
+        {
+          "subtopicId": "SHORT_TERM_HOLDING",
+          "name": "Holding Harvested Perishables on Farm Without Spoilage",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop"],
+          "optionalContext": ["ambientTemperature"],
+          "missingContextPrompt": {
+            "en": "What is the ambient temperature and how many days do you plan to hold the produce?",
+            "te": "వాతావరణం వేడిగా ఉందా మరియు ఎన్ని రోజులు నిల్వ ఉంచాలనుకుంటున్నారు?",
+            "hi": "वहां तापमान कैसा है और आप कितने दिन तक माल रोकना चाहते हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "FARM_DECISION_MAKING",
+      "name": "Farm Decision Reasoning & Verdict Engine",
+      "description": "What to do today, trade-off comparisons, why/why-not explanations, and confidence metrics.",
+      "subtopics": [
+        {
+          "subtopicId": "WHAT_TO_DO_NOW",
+          "name": "Urgent Action Verdict Based on Farm State",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "CROP_STAGE_SPECIFIC",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage", "soilMoisture", "rainForecastNext24h"],
+          "optionalContext": ["lastActionDone"],
+          "missingContextPrompt": {
+            "en": "To give you today's primary action, please confirm your crop stage and soil condition.",
+            "te": "ఈ రోజు ముఖ్యమైన పని చెప్పడానికి, మీ పంట దశ మరియు నేల తేమ పరిస్థితిని తెలపండి.",
+            "hi": "आज का मुख्य कार्य बताने के लिए कृपया अपनी फसल की अवस्था और खेत की नमी बताएं।"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "CROP_IMAGE_OBSERVATION",
+      "name": "Crop Image Analysis & Visual Symptoms",
+      "description": "Leaf photo interpretation, lesions, pest spots, visual severity, and comparison over time.",
+      "subtopics": [
+        {
+          "subtopicId": "LEAF_PHOTO_DIAGNOSIS",
+          "name": "Visual Symptom Assessment from Uploaded Leaf Photo",
+          "knowledgeType": "EXPERT_CONFIRMATION_REQUIRED",
+          "thresholdClassification": "CROP_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "imageAvailable"],
+          "optionalContext": ["plantPart"],
+          "missingContextPrompt": {
+            "en": "Please capture a clear photo of the leaf undersides and the whole affected plant in good daylight.",
+            "te": "దయచేసి మంచి వెలుతురులో ఆకు అడుగుభాగం మరియు మొత్తం మొక్క స్పష్టంగా కనిపించేలా ఫోటో తీయండి.",
+            "hi": "कृपया अच्छी रोशनी में पत्ते के निचले हिस्से और पूरे प्रभावित पौधे की साफ फोटो लें।"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "FARM_MEMORY",
+      "name": "Farm Memory & Historical Plot Logs",
+      "description": "Past spray logs, previous irrigation dates, historical yields, and input expense tracking.",
+      "subtopics": [
+        {
+          "subtopicId": "LAST_ACTIVITY_QUERY",
+          "name": "Lookup Last Irrigation or Chemical Spray Record",
+          "knowledgeType": "CONTEXT_REQUIRED",
+          "thresholdClassification": "UNIVERSAL",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["farmProfileId", "activityType"],
+          "optionalContext": [],
+          "missingContextPrompt": {
+            "en": "Which recorded activity are you checking: watering, fertilizer, or spray?",
+            "te": "మీరు దేని గురించి తెలుసుకోవాలనుకుంటున్నారు: నీరు పెట్టడమా, ఎరువులా, లేక మందు పిచికారీనా?",
+            "hi": "आप किस गतिविधि का रिकॉर्ड देखना चाहते हैं: पानी, खाद या स्प्रे?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "KISANAI_GENERAL_FARM",
+      "name": "KisanAI Status & Daily Farm Briefing",
+      "description": "Greeting, farm overview, system state, language switching, and profile settings.",
+      "subtopics": [
+        {
+          "subtopicId": "FARM_OVERVIEW_STATUS",
+          "name": "Comprehensive Plot Status Briefing",
+          "knowledgeType": "CONTEXT_REQUIRED",
+          "thresholdClassification": "UNIVERSAL",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "cropStage"],
+          "optionalContext": ["area", "farmerName"],
+          "missingContextPrompt": {
+            "en": "Welcome! Please confirm your active crop to see your plot overview.",
+            "te": "స్వాగతం! మీ పొలం వివరాలు చూడటానికి మీ ప్రస్తుత పంటను తెలపండి.",
+            "hi": "नमस्ते! अपने खेत का विवरण देखने के लिए कृपया अपनी फसल बताएं।"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "FARM_STORE_SALES",
+      "name": "Direct Farm Store, Stock & Orders",
+      "description": "Stock balance, sold quantities, customer orders, listing price, and marketplace toggle.",
+      "subtopics": [
+        {
+          "subtopicId": "STOCK_AVAILABILITY_QUERY",
+          "name": "Available vs Sold Produce Balance Check",
+          "knowledgeType": "CONTEXT_REQUIRED",
+          "thresholdClassification": "UNIVERSAL",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["farmProfileId"],
+          "optionalContext": [],
+          "missingContextPrompt": {
+            "en": "Checking your farm store records for available stock and sales.",
+            "te": "మీ ఫార్మ్ స్టోర్ నిల్వ మరియు అమ్మకాల వివరాలను చూస్తున్నాము.",
+            "hi": "आपके फार्म स्टोर का स्टॉक और बिक्री विवरण देखा जा रहा है।"
+          }
+        },
+        {
+          "subtopicId": "LIST_PRODUCE_ACTION",
+          "name": "List Harvest on KisanAI Farm Store",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "UNIVERSAL",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["crop", "availableStockKg", "pricePerKg"],
+          "optionalContext": ["harvestDate"],
+          "missingContextPrompt": {
+            "en": "How many kg would you like to list for sale, and what is your desired price per kg?",
+            "te": "మీరు ఎన్ని కిలోలు అమ్మకానికి పెట్టాలనుకుంటున్నారు, మరియు కిలో ధర ఎంత నిర్ణయించారు?",
+            "hi": "आप कितने किलो माल बिक्री के लिए रखना चाहते हैं, और प्रति किलो क्या भाव तय किया है?"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "WEATHER_BASED_DECISIONS",
+      "name": "Weather-Contingent Operational Actions",
+      "description": "Spray timing before rain, harvest protection during storms, and heat canopy protection.",
+      "subtopics": [
+        {
+          "subtopicId": "SPRAY_BEFORE_RAIN",
+          "name": "Rainfastness & Chemical Spray Timing Before Rainfall",
+          "knowledgeType": "DECISION_RULE",
+          "thresholdClassification": "WEATHER_DEPENDENT",
+          "isLiveDataRequired": true,
+          "isContextRequired": true,
+          "requiredContext": ["chemicalType", "rainForecastHours"],
+          "optionalContext": ["adjuvantStickerUsed"],
+          "missingContextPrompt": {
+            "en": "How soon is rain expected? Most systemic sprays need at least 4 to 6 dry hours without rain.",
+            "te": "వర్షం ఎంత సమయంలో వచ్చే అవకాశం ఉంది? మందు పిచికారీ చేసిన తర్వాత కనీసం 4 నుండి 6 గంటల ఎండ ఉండాలి.",
+            "hi": "बारिश कितने समय में आने वाली है? दवा के अच्छे असर के लिए छिड़काव के बाद 4-6 घंटे सूखा मौसम जरूरी है।"
+          }
+        }
+      ]
+    },
+    {
+      "topicId": "FARMER_SUPPORT_SCHEMES",
+      "name": "Government Schemes, Subsidies & KVK Contacts",
+      "description": "PM-Kisan, micro-irrigation drip subsidy, Soil Health Card, crop insurance (PMFBY), and local KVK helplines.",
+      "subtopics": [
+        {
+          "subtopicId": "KVK_EXPERT_SUPPORT",
+          "name": "Connecting with Local Krishi Vigyan Kendra (KVK)",
+          "knowledgeType": "STATIC_KNOWLEDGE",
+          "thresholdClassification": "REGION_SPECIFIC",
+          "isLiveDataRequired": false,
+          "isContextRequired": true,
+          "requiredContext": ["state", "district"],
+          "optionalContext": [],
+          "missingContextPrompt": {
+            "en": "Which district is your farm in to find your nearest KVK center?",
+            "te": "మీ దగ్గరలోని KVK కేంద్రాన్ని తెలపడానికి మీ జిల్లా ఏది?",
+            "hi": "नजदीकी केवीके केंद्र जानने के लिए कृपया अपना जिला बताएं।"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "totalCleanImages": 34757,
+  "pvDuplicatesRemoved": 14,
+  "paddyDuplicatesRemoved": 69,
+  "paddyTestLeaksRemoved": 54,
+  "overallSplits": {
+    "VAL": 5204,
+    "TEST": 5234,
+    "TRAIN": 24319
+  },
+  "cropSplits": {
+    "Tomato": {
+      "VAL": 2717,
+      "TEST": 2732,
+      "TRAIN": 12697
+    },
+    "Maize": {
+      "TEST": 582,
+      "TRAIN": 2695,
+      "VAL": 575
+    },
+    "Pepper": {
+      "TRAIN": 1731,
+      "TEST": 374,
+      "VAL": 370
+    },
+    "Rice/Paddy": {
+      "VAL": 1542,
+      "TRAIN": 7196,
+      "TEST": 1546
+    }
+  },
+  "classCounts": {
+    "tomato_bacterial_spot": 2127,
+    "tomato_early_blight": 1000,
+    "tomato_late_blight": 1901,
+    "tomato_leaf_mold": 952,
+    "tomato_septoria_leaf_spot": 1771,
+    "tomato_spider_mites": 1676,
+    "tomato_target_spot": 1404,
+    "tomato_yellow_leaf_curl_virus": 5357,
+    "tomato_mosaic_virus": 373,
+    "tomato_healthy": 1585,
+    "maize_gray_leaf_spot": 513,
+    "maize_common_rust": 1192,
+    "maize_northern_leaf_blight": 985,
+    "maize_healthy": 1162,
+    "chilli_bacterial_spot": 997,
+    "chilli_healthy": 1478,
+    "rice_bacterial_leaf_blight": 469,
+    "rice_bacterial_leaf_streak": 380,
+    "rice_bacterial_panicle_blight": 335,
+    "rice_blast": 1722,
+    "rice_brown_spot": 944,
+    "rice_dead_heart": 1420,
+    "rice_downy_mildew": 615,
+    "rice_hispa": 1583,
+    "rice_healthy": 1742,
+    "rice_tungro": 1074
+  }
+}

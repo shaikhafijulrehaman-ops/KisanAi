@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Reusable Question-Type Taxonomy and Intent Resolution Framework",
+  "questionTypes": [
+    {
+      "typeId": "SHOULD_I_DO_IT",
+      "name": "Binary Action Recommendation (Act vs Wait vs Avoid)",
+      "intentDescription": "Farmer is evaluating a specific prospective operational step and asking whether to execute it now or hold.",
+      "outputExpectation": "Direct actionable verdict (DO NOW / WAIT / CAUTION / DO NOT DO), accompanied by primary biological reason and risk.",
+      "requiredContextFields": ["crop", "cropStage", "currentConditionOrWeather"],
+      "applicableTopics": ["WATER", "PEST_DISEASE", "WEATHER_BASED_DECISIONS", "MARKET_SELLING", "NUTRIENTS_FERTILITY"]
+    },
+    {
+      "typeId": "WHAT_SHOULD_I_DO",
+      "name": "Open Action Request",
+      "intentDescription": "Farmer notices a state or symptom and asks for the recommended agronomic corrective intervention.",
+      "outputExpectation": "Prioritized sequence of steps: immediate cultural action, verified chemical/organic solution, and follow-up check.",
+      "requiredContextFields": ["crop", "observedProblemOrGoal"],
+      "applicableTopics": ["CROP_HEALTH", "PEST_DISEASE", "FARM_DECISION_MAKING", "NUTRIENTS_FERTILITY"]
+    },
+    {
+      "typeId": "WHEN",
+      "name": "Timing & Scheduling Query",
+      "intentDescription": "Farmer wants to know the ideal time window, stage, or time of day for an agricultural operation.",
+      "outputExpectation": "Clear time window (e.g., cool evening hours, 45-50 days after transplanting, when top 2 inches dry).",
+      "requiredContextFields": ["crop", "operationType"],
+      "applicableTopics": ["WATER", "NUTRIENTS_FERTILITY", "HARVEST_POST_HARVEST", "PEST_DISEASE"]
+    },
+    {
+      "typeId": "HOW_MUCH",
+      "name": "Dosage, Quantity & Volume Query",
+      "intentDescription": "Farmer asks for exact water quantity, fertilizer weight, seed rate, or chemical dilution rate per acre.",
+      "outputExpectation": "Strictly verified rate per acre or per liter of water, with water volume (e.g., 200 L/acre) and safety caution.",
+      "requiredContextFields": ["crop", "inputEntity", "farmAreaOrTankCapacity"],
+      "applicableTopics": ["NUTRIENTS_FERTILITY", "PEST_DISEASE", "WATER", "SOWING_SPACING"]
+    },
+    {
+      "typeId": "HOW_OFTEN",
+      "name": "Frequency & Interval Query",
+      "intentDescription": "Farmer asks how frequently an irrigation, spraying, or weeding pass should be repeated.",
+      "outputExpectation": "Frequency range anchored to soil type or weather (e.g., every 3-4 days in sandy soils, 7-8 days in heavy clay).",
+      "requiredContextFields": ["crop", "operationType", "soilType"],
+      "applicableTopics": ["WATER", "NUTRIENTS_FERTILITY", "PEST_DISEASE"]
+    },
+    {
+      "typeId": "WHY",
+      "name": "Rationale & Underlying Agronomic Mechanism",
+      "intentDescription": "Farmer wants to understand why a recommendation was made or why a biological phenomenon is occurring.",
+      "outputExpectation": "Simple, scientifically grounded explanation connecting crop physiology, soil mechanics, or market economics.",
+      "requiredContextFields": ["crop", "targetActionOrEvent"],
+      "applicableTopics": ["FARM_DECISION_MAKING", "CROP_HEALTH", "WATER", "NUTRIENTS_FERTILITY"]
+    },
+    {
+      "typeId": "IS_THIS_A_PROBLEM",
+      "name": "Severity & Threat Assessment",
+      "intentDescription": "Farmer observes an unusual sign (leaf spots, curling, minor insect presence) and asks if it requires urgent intervention.",
+      "outputExpectation": "Economic threshold evaluation: benign/normal vs moderate stress vs high emergency.",
+      "requiredContextFields": ["crop", "symptomObserved", "affectedProportion"],
+      "applicableTopics": ["CROP_HEALTH", "PEST_DISEASE", "WEATHER"]
+    },
+    {
+      "typeId": "WHAT_CAUSED_IT",
+      "name": "Etiology & Root Cause Diagnosis",
+      "intentDescription": "Farmer seeks the underlying reason for yellowing, wilting, stunted plants, or fruit drop.",
+      "outputExpectation": "Differential diagnosis distinguishing fungal, bacterial, viral, nutrient, or water-related causes.",
+      "requiredContextFields": ["crop", "symptomObserved"],
+      "applicableTopics": ["CROP_HEALTH", "PEST_DISEASE", "SOIL", "NUTRIENTS_FERTILITY"]
+    },
+    {
+      "typeId": "WHAT_TO_CHECK",
+      "name": "Diagnostic Scouting Inspection Guide",
+      "intentDescription": "Farmer needs guidance on where to look and what specific physical indicators to inspect in the field.",
+      "outputExpectation": "Concrete scouting checklist (e.g. leaf undersides, stem base near soil line, root color, whitefly count).",
+      "requiredContextFields": ["crop", "problemCategory"],
+      "applicableTopics": ["CROP_HEALTH", "PEST_DISEASE", "WATER", "SOIL"]
+    },
+    {
+      "typeId": "SELL_OR_WAIT",
+      "name": "Produce Liquidation vs Retention Trade-Off",
+      "intentDescription": "Farmer has harvested produce and asks whether to sell in the mandi today or hold for better rates.",
+      "outputExpectation": "Trade-off analysis comparing current mandi price, holding spoilage risk, cold storage costs, and arrival trends.",
+      "requiredContextFields": ["crop", "harvestedQuantityKg", "currentMandiPrice"],
+      "applicableTopics": ["MARKET_SELLING", "STORAGE"]
+    },
+    {
+      "typeId": "PRICE",
+      "name": "Mandi Rate & Commodity Valuation Query",
+      "intentDescription": "Farmer asks for current, minimum, maximum, or modal mandi price for their crop.",
+      "outputExpectation": "Mandi rate per quintal or per kg, stating clearly whether data is live verified or indicative benchmark.",
+      "requiredContextFields": ["crop", "mandiLocation"],
+      "applicableTopics": ["MARKET_SELLING"]
+    },
+    {
+      "typeId": "PREVENTION",
+      "name": "Prophylactic & Preventive Management",
+      "intentDescription": "Farmer asks how to prevent a seasonal pest, disease, or nutrient deficiency before it appears.",
+      "outputExpectation": "Prophylactic measures: certified seed selection, seed treatment, sticky traps, mulching, preventive bio-fungicide.",
+      "requiredContextFields": ["crop", "targetThreat"],
+      "applicableTopics": ["PEST_DISEASE", "SOWING_SPACING", "WEED_MANAGEMENT"]
+    },
+    {
+      "typeId": "HARVEST_READINESS",
+      "name": "Maturity & Picking Readiness Assessment",
+      "intentDescription": "Farmer asks if their crop or fruit is ready to pick based on color, size, moisture, or days.",
+      "outputExpectation": "Physical harvest indices: color breaker stage, TSS/sugar, firmness, seed hardness, moisture percentage.",
+      "requiredContextFields": ["crop", "daysAfterSowingOrTransplanting"],
+      "applicableTopics": ["HARVEST_POST_HARVEST", "CROP_GROWTH"]
+    },
+    {
+      "typeId": "STATUS",
+      "name": "General State & Farm Record Inquiries",
+      "intentDescription": "Farmer asks for stock balance, previous sales, or current plot summary.",
+      "outputExpectation": "Direct quantitative summary from user farm records.",
+      "requiredContextFields": ["farmProfileId"],
+      "applicableTopics": ["FARM_STORE_SALES", "FARM_MEMORY", "KISANAI_GENERAL_FARM"]
+    }
+  ]
+}

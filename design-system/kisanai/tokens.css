@@ -1,0 +1,240 @@
+﻿/* ==========================================================================
+   KISANAI DESIGN TOKENS (W3C DTCG Aligned)
+   Cinematic · Editorial · Minimal · Premium · Farmer-Centered · AI-Native
+   Core Question: "WHAT SHOULD I DO NOW?"
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PRIMITIVE TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primitive Colors - Nocturne Soil Spectrum */
+  --geo-soil-950: #070908;
+  --geo-soil-900: #0B0E0C;
+  --geo-soil-850: #121714;
+  --geo-soil-800: #18201B;
+  --geo-soil-750: #202A24;
+  --geo-soil-700: #2C3931;
+  --geo-soil-600: #44564B;
+  --geo-soil-500: #607567;
+  --geo-soil-400: #889E90;
+  --geo-soil-300: #B2C4B9;
+  --geo-soil-200: #D8E2DB;
+  --geo-soil-100: #EDF2EE;
+  --geo-soil-50:  #F7FAF8;
+
+  /* Primitive Colors - Sunlit Field & Parchment Spectrum */
+  --geo-linen-50:  #FCFCFA;
+  --geo-linen-100: #F7F6F0;
+  --geo-linen-200: #EFECE1;
+  --geo-linen-300: #DFDBD0;
+  --geo-linen-400: #BDB7A8;
+
+  /* Primitive Colors - Chlorophyll Green (Living Crop & Confirmation) */
+  --geo-chlorophyll-900: #064E3B;
+  --geo-chlorophyll-800: #065F46;
+  --geo-chlorophyll-700: #047857;
+  --geo-chlorophyll-600: #059669;
+  --geo-chlorophyll-500: #10B981;
+  --geo-chlorophyll-400: #34D399;
+  --geo-chlorophyll-300: #6EE7B7;
+  --geo-chlorophyll-100: #D1FAE5;
+
+  /* Primitive Colors - Harvest Amber & Delay/Caution */
+  --geo-amber-800: #92400E;
+  --geo-amber-700: #B45309;
+  --geo-amber-600: #D97706;
+  --geo-amber-500: #F59E0B;
+  --geo-amber-400: #FBBF24;
+  --geo-amber-100: #FEF3C7;
+
+  /* Primitive Colors - Terracotta & Urgent Action */
+  --geo-crimson-800: #991B1B;
+  --geo-crimson-700: #B91C1C;
+  --geo-crimson-600: #DC2626;
+  --geo-crimson-500: #EF4444;
+  --geo-crimson-100: #FEE2E2;
+
+  /* Primitive Colors - Atmosphere & Rain Azure */
+  --geo-azure-800: #075985;
+  --geo-azure-700: #0369A1;
+  --geo-azure-600: #0284C7;
+  --geo-azure-500: #0EA5E9;
+  --geo-azure-400: #38BDF8;
+  --geo-azure-100: #E0F2FE;
+
+  /* Primitive Typography */
+  --font-serif: "Newsreader", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Space Mono", monospace;
+
+  /* Primitive Spacing (4px Base Grid) */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* Primitive Border Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Primitive Motion Easings */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-natural: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-micro: 150ms;
+  --duration-surface: 250ms;
+  --duration-flow: 350ms;
+}
+
+/* --------------------------------------------------------------------------
+   2. SEMANTIC TOKENS (Default: Cinematic Dark "Nocturne Soil")
+   -------------------------------------------------------------------------- */
+:root {
+  --color-bg-app: var(--geo-soil-900);
+  --color-surface-1: var(--geo-soil-850);
+  --color-surface-2: var(--geo-soil-800);
+  --color-surface-elevated: var(--geo-soil-750);
+  --color-surface-sunken: var(--geo-soil-950);
+
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-border-accent: rgba(16, 185, 129, 0.35);
+
+  --color-text-primary: #F4F7F5;
+  --color-text-secondary: #9EAFA3;
+  --color-text-muted: #64756A;
+  --color-text-inverse: #0B0E0C;
+
+  --color-brand: var(--geo-chlorophyll-500);
+  --color-brand-hover: var(--geo-chlorophyll-400);
+  --color-brand-subtle: rgba(16, 185, 129, 0.12);
+  --color-brand-text: var(--geo-chlorophyll-400);
+
+  /* Farmer Action Categories */
+  --color-do-now: var(--geo-crimson-500);
+  --color-do-now-bg: rgba(239, 68, 68, 0.10);
+  --color-do-now-border: rgba(239, 68, 68, 0.28);
+
+  --color-consider-later: var(--geo-amber-500);
+  --color-consider-later-bg: rgba(245, 158, 11, 0.10);
+  --color-consider-later-border: rgba(245, 158, 11, 0.28);
+
+  --color-monitor: var(--geo-chlorophyll-500);
+  --color-monitor-bg: rgba(16, 185, 129, 0.10);
+  --color-monitor-border: rgba(16, 185, 129, 0.28);
+
+  --color-water: var(--geo-azure-400);
+  --color-water-bg: rgba(56, 189, 248, 0.10);
+
+  --shadow-flat: 0 0 0 1px var(--color-border-subtle);
+  --shadow-card: 0 0 0 1px var(--color-border-subtle), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 0 0 1px var(--color-border-medium), 0 8px 24px -4px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 0 0 1px var(--color-border-strong), 0 24px 48px -8px rgba(0, 0, 0, 0.85);
+
+  --focus-ring: 0 0 0 2px var(--color-bg-app), 0 0 0 4px var(--color-brand);
+}
+
+/* --------------------------------------------------------------------------
+   SEMANTIC TOKENS (Editorial Light "Sunlit Field")
+   -------------------------------------------------------------------------- */
+[data-theme="light"], .light {
+  --color-bg-app: var(--geo-linen-50);
+  --color-surface-1: #FFFFFF;
+  --color-surface-2: var(--geo-linen-100);
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-sunken: var(--geo-linen-200);
+
+  --color-border-subtle: rgba(15, 23, 18, 0.08);
+  --color-border-medium: rgba(15, 23, 18, 0.14);
+  --color-border-strong: rgba(15, 23, 18, 0.24);
+  --color-border-accent: rgba(5, 150, 105, 0.4);
+
+  --color-text-primary: #121A15;
+  --color-text-secondary: #48564D;
+  --color-text-muted: #79877E;
+  --color-text-inverse: #FFFFFF;
+
+  --color-brand: var(--geo-chlorophyll-600);
+  --color-brand-hover: var(--geo-chlorophyll-700);
+  --color-brand-subtle: rgba(5, 150, 105, 0.10);
+  --color-brand-text: var(--geo-chlorophyll-700);
+
+  /* Farmer Action Categories (Light) */
+  --color-do-now: var(--geo-crimson-600);
+  --color-do-now-bg: #FEF2F2;
+  --color-do-now-border: #FECACA;
+
+  --color-consider-later: var(--geo-amber-600);
+  --color-consider-later-bg: #FFFBEB;
+  --color-consider-later-border: #FDE68A;
+
+  --color-monitor: var(--geo-chlorophyll-600);
+  --color-monitor-bg: #ECFDF5;
+  --color-monitor-border: #A7F3D0;
+
+  --color-water: var(--geo-azure-600);
+  --color-water-bg: #F0F9FF;
+
+  --shadow-flat: 0 0 0 1px var(--color-border-subtle);
+  --shadow-card: 0 0 0 1px var(--color-border-subtle), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-elevated: 0 0 0 1px var(--color-border-medium), 0 10px 24px -4px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 0 0 1px var(--color-border-strong), 0 24px 48px -8px rgba(0, 0, 0, 0.14);
+
+  --focus-ring: 0 0 0 2px var(--color-bg-app), 0 0 0 4px var(--color-brand);
+}
+
+/* --------------------------------------------------------------------------
+   3. COMPONENT TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primary Action Buttons */
+  --btn-height-sm: 36px;
+  --btn-height-md: 44px;
+  --btn-height-lg: 52px;
+  --btn-primary-bg: var(--color-brand);
+  --btn-primary-fg: #0B0E0C;
+  --btn-primary-hover-bg: var(--color-brand-hover);
+  --btn-secondary-bg: var(--color-surface-2);
+  --btn-secondary-fg: var(--color-text-primary);
+  --btn-secondary-border: var(--color-border-medium);
+
+  /* Decision & Plan Cards */
+  --card-plan-bg: var(--color-surface-1);
+  --card-plan-border: var(--color-border-subtle);
+  --card-plan-radius: var(--radius-lg);
+  --card-plan-pad: var(--space-lg);
+
+  /* Sticky Action Bar (Mobile Thumb Zone) */
+  --actionbar-bg: var(--color-surface-elevated);
+  --actionbar-border: var(--color-border-medium);
+  --actionbar-shadow: var(--shadow-elevated);
+}
+
+/* --------------------------------------------------------------------------
+   4. UTILITIES & TYPOGRAPHY CLASSES
+   -------------------------------------------------------------------------- */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-feature-settings: "opsz" 32, "ss01";
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+  letter-spacing: -0.012em;
+}
+
+.font-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

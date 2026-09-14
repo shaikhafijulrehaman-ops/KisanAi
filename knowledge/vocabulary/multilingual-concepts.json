@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "KisanAI Multilingual Agriculture Vocabulary and Concept Entity Dictionary (6 Languages + Transliteration)",
+  "concepts": [
+    {
+      "conceptId": "CONCEPT_WATER",
+      "canonicalEnglish": "Water & Irrigation",
+      "primaryDomain": "WATER",
+      "terms": {
+        "en": {
+          "formal": ["water", "irrigation", "watering", "irrigate", "moisture", "drip"],
+          "colloquial": ["give water", "wet the soil", "water supply", "borewell water", "canal water"]
+        },
+        "te": {
+          "formal": ["నీరు", "నీరు పెట్టడం", "పారుదల", "తేమ", "డ్రిప్ సేద్యం"],
+          "colloquial": ["నీళ్లు", "నీళ్ళు", "నీళ్లు పెట్టాలి", "తడి", "బోరు నీరు", "కాల్వ నీరు"],
+          "transliterated": ["neellu", "neelu", "neeru", "neeru pettala", "thadi", "neellu pettadam", "borewell neellu", "drip lo water"]
+        },
+        "hi": {
+          "formal": ["पानी", "सिंचाई", "नमी", "ड्रिप सिंचाई"],
+          "colloquial": ["पानी देना", "पलेवा", "खेत भरना", "नमी कम है", "बोर का पानी"],
+          "transliterated": ["paani", "sinchai", "pani dena", "nami", "khet bharna", "borewell pani"]
+        },
+        "ta": {
+          "formal": ["தண்ணீர்", "பாசனம்", "ஈரப்பதம்", "சொட்டு நீர்ப்பாசனம்"],
+          "colloquial": ["தண்ணி", "தண்ணி பாய்ச்சணும்", "ஈரம்", "போர் தண்ணீர்"],
+          "transliterated": ["thanneer", "thanni", "paasanam", "eerappatham", "thanni paachanam"]
+        },
+        "kn": {
+          "formal": ["ನೀರು", "ನೀರಾವರಿ", "ತೇವಾಂಶ", "ಹನಿ ನೀರಾವರಿ"],
+          "colloquial": ["ನೀರು ಹಾಯಿಸಬೇಕು", "ತೇವಾಂಶ ಕಡಿಮೆ", "ಬೋರ್ವೆಲ್ ನೀರು"],
+          "transliterated": ["neeru", "neeravari", "thevamsha", "neeru haayisabeku"]
+        },
+        "mr": {
+          "formal": ["पाणी", "सिंचन", "ओलावा", "ठिबक सिंचन"],
+          "colloquial": ["पाणी देणे", "वाफसा", "बोरचे पाणी", "पाणी भरणे"],
+          "transliterated": ["pani", "sinchan", "olawa", "pani dene", "vafsa"]
+        }
+      }
+    },
+    {
+      "conceptId": "CONCEPT_PEST",
+      "canonicalEnglish": "Insect Pest & Damage",
+      "primaryDomain": "PEST_DISEASE",
+      "terms": {
+        "en": {
+          "formal": ["pest", "insect", "larva", "caterpillar", "borer", "whitefly", "thrips", "aphid"],
+          "colloquial": ["bug", "worms", "borer worms", "eating leaves", "drilling fruits"]
+        },
+        "te": {
+          "formal": ["కీటకం", "పురుగు", "లద్దెపురుగు", "కాయ తొలుచు పురుగు", "తెల్లదోమ", "తామర పురుగు"],
+          "colloquial": ["పురుగులు", "ఆకు తినే పురుగు", "కాయ పురుగు", "దోమ", "పచ్చ దోమ"],
+          "transliterated": ["purugu", "purugulu", "kaya tholuchu purugu", "tella doma", "tamara purugu", "dodda purugu"]
+        },
+        "hi": {
+          "formal": ["कीट", "इल्ली", "सुंडी", "फल छेदक", "सफेद मक्खी", "माहू", "थ्रिप्स"],
+          "colloquial": ["कीड़े", "कीड़ा लगा है", "फल खाने वाला कीड़ा", "पत्ता छेदक"],
+          "transliterated": ["keeda", "keede", "illi", "sundi", "phal chhedak", "safed makkhi", "mahu"]
+        },
+        "ta": {
+          "formal": ["பூச்சி", "புழு", "காய்ப்புழு", "வெள்ளை ஈ", "அசுவினி"],
+          "colloquial": ["பூச்சிகள்", "காய் துளைப்பான்", "இலை தின்னும் புழு"],
+          "transliterated": ["poochi", "puzhu", "kaai thulaipaan", "vellai ee", "asuvini"]
+        },
+        "kn": {
+          "formal": ["ಕೀಟ", "ಹುಳು", "ಕಾಯಿ ಕೊರೆಯುವ ಹುಳು", "ಬಿಳಿ ನೊಣ"],
+          "colloquial": ["ಹುಳುಗಳು", "ಎಲೆ ತಿನ್ನುವ ಹುಳು", "ಕೀಟಗಳು"],
+          "transliterated": ["hulu", "hulugalu", "kaayi koreyuva hulu", "bili nona"]
+        },
+        "mr": {
+          "formal": ["कीड", "अळी", "फळ पोखरणारी अळी", "पांढरी माशी", "मावा"],
+          "colloquial": ["किडे", "अळ्या", "कीड लागली आहे", "पानावर कीड"],
+          "transliterated": ["keed", "ali", "fal pokharnari ali", "pandhari mashi", "mava"]
+        }
+      }
+    },
+    {
+      "conceptId": "CONCEPT_DISEASE",
+      "canonicalEnglish": "Crop Disease & Pathogen",
+      "primaryDomain": "PEST_DISEASE",
+      "terms": {
+        "en": {
+          "formal": ["disease", "fungus", "blight", "wilt", "leaf curl", "rot", "powdery mildew", "canker"],
+          "colloquial": ["fungal attack", "leaf spotting", "black spots", "yellow leaves", "leaf drying"]
+        },
+        "te": {
+          "formal": ["తెగులు", "శిలీంధ్రం", "ఆకుమచ్చ తెగులు", "ఎండు తెగులు", "ఆకు ముడుత", "కుళ్లు తెగులు"],
+          "colloquial": ["మచ్చలు", "ఆకు ముడత", "బూజు తెగులు", "ఎండిపోవడం", "పసుపు తెగులు"],
+          "transliterated": ["tegulu", "aaku macha", "aaku mudatha", "endu tegulu", "booju tegulu", "kullu tegulu"]
+        },
+        "hi": {
+          "formal": ["रोग", "फफूंद", "झुलसा", "उकठा", "पत्ती मरोड़", "गलन"],
+          "colloquial": ["बीमारी", "काले धब्बे", "पत्ता लपेट", "सूखा रोग", "पीलापन"],
+          "transliterated": ["rog", "bimar", "bimari", "fafood", "jhulsa", "uktha", "patti marod", "galan"]
+        },
+        "ta": {
+          "formal": ["நோய்", "பூஞ்சை", "இலைப்புள்ளி", "வாடல் நோய்", "இலைச்சுருள்"],
+          "colloquial": ["மஞ்சள் நோய்", "புள்ளி விழுதல்", "இலை சுருட்டு"],
+          "transliterated": ["noi", "poonjai", "ilai pulli", "vaadal noi", "ilai surul"]
+        },
+        "kn": {
+          "formal": ["ರೋಗ", "ಶಿಲೀಂಧ್ರ", "ಎಲೆ ಚುಕ್ಕೆ ರೋಗ", "ಸೊರಗು ರೋಗ", "ಎಲೆ ಮುದುರು ರೋಗ"],
+          "colloquial": ["ಮಚ್ಚೆ ರೋಗ", "ಮುದುರು ರೋಗ", "ಬೂದಿ ರೋಗ"],
+          "transliterated": ["roga", "shileendhra", "ele chukke roga", "soragu roga", "muduru roga"]
+        },
+        "mr": {
+          "formal": ["रोग", "बुरशी", "करपा", "मर रोग", "पर्णगुच्छ / चुरडा-मुरडा"],
+          "colloquial": ["काळे डाग", "पान कुरतडणे", "बुरशी लागली", "चुरडा मुरडा"],
+          "transliterated": ["rog", "burshi", "karpa", "mar rog", "churda murda"]
+        }
+      }
+    },
+    {
+      "conceptId": "CONCEPT_FERTILIZER",
+      "canonicalEnglish": "Nutrients & Fertilizer",
+      "primaryDomain": "NUTRIENTS_FERTILITY",
+      "terms": {
+        "en": {
+          "formal": ["fertilizer", "nutrients", "urea", "DAP", "potash", "NPK", "micronutrient", "boron"],
+          "colloquial": ["plant food", "chemical manure", "organic manure", "spray tonic"]
+        },
+        "te": {
+          "formal": ["ఎరువు", "రసాయన ఎరువు", "నత్రజని", "యూరియా", "భాస్వరం", "పొటాష్", "సూక్ష్మ పోషకాలు"],
+          "colloquial": ["ఎరువులు", "డిఎపి", "మందు ఎరువు", "టాబ్లెట్ ఎరువు", "మట్టి ఎరువు"],
+          "transliterated": ["eruvu", "eruvulu", "urea", "dap", "potash", "sukshma poshakaalu", "complex eruvu"]
+        },
+        "hi": {
+          "formal": ["उर्वरक", "खाद", "यूरिया", "डीएपी", "पोटाश", "एनपीके", "सूक्ष्म पोषक तत्व"],
+          "colloquial": ["रासायनिक खाद", "गोबर की खाद", "टॉनिक", "छिड़काव वाली खाद"],
+          "transliterated": ["urvarak", "khad", "urea", "dap", "potash", "npk", "tonic"]
+        },
+        "ta": {
+          "formal": ["உரம்", "யூரியா", "டிஏபி", "பொட்டாஷ்", "நுண்ணூட்டம்"],
+          "colloquial": ["செயற்கை உரம்", "இயற்கை உரம்", "செடி மருந்து"],
+          "transliterated": ["uram", "urea", "dap", "potash", "nunnoottam"]
+        },
+        "kn": {
+          "formal": ["ಗೊಬ್ಬರ", "ರಾಸಾಯನಿಕ ಗೊಬ್ಬರ", "ಯೂರಿಯಾ", "ಡಿಎಪಿ", "ಪೊಟ್ಯಾಶ್"],
+          "colloquial": ["ಖಾತ್", "ಕಾಂಪ್ಲೆಕ್ಸ್ ಗೊಬ್ಬರ", "ಲಘು ಪೋಷಕಾಂಶ"],
+          "transliterated": ["gobbara", "urea", "dap", "potash", "laghu poshakamsha"]
+        },
+        "mr": {
+          "formal": ["खत", "रासायनिक खत", "युरिया", "डीएपी", "पोटॅश", "सूक्ष्म अन्नद्रव्ये"],
+          "colloquial": ["सेंद्रिय खत", "टॉनिक", "खत देणे", "पांढरे खत"],
+          "transliterated": ["khat", "urea", "dap", "potash", "tonic", "sendriya khat"]
+        }
+      }
+    },
+    {
+      "conceptId": "CONCEPT_SPRAY_APPLICATION",
+      "canonicalEnglish": "Chemical Spray & Application",
+      "primaryDomain": "PEST_DISEASE",
+      "terms": {
+        "en": {
+          "formal": ["spray", "pesticide", "fungicide", "insecticide", "foliar application"],
+          "colloquial": ["medicine spray", "tank spray", "chemical pump"]
+        },
+        "te": {
+          "formal": ["పిచికారీ", "పురుగుమందు", "శిలీంధ్రనాశిని"],
+          "colloquial": ["మందు కొట్టాలి", "స్ప్రే చేయాలి", "ట్యాంకు మందు", "పంపు కొట్టడం"],
+          "transliterated": ["mandhu", "mandhu kottala", "spray cheyala", "pichikari", "purugu mandhu", "tanki"]
+        },
+        "hi": {
+          "formal": ["छिड़काव", "कीटनाशक", "फफूंदनाशक"],
+          "colloquial": ["दवा डालना", "स्प्रे करना", "टंकी में घोलना", "कीड़े की दवा"],
+          "transliterated": ["chhidkaw", "dawa", "dawa dalna", "spray karna", "keetnashak", "tanki"]
+        },
+        "ta": {
+          "formal": ["தெளித்தல்", "பூச்சிக்கொல்லி", "பூஞ்சாணக்கொல்லி"],
+          "colloquial": ["மருந்து அடிக்கணும்", "ஸ்ப்ரே பண்ணனும்"],
+          "transliterated": ["thelitthal", "marunthu adikanum", "spray pannanum", "poochikolli"]
+        },
+        "kn": {
+          "formal": ["ಸಿಂಪಡಣೆ", "ಕೀಟನಾಶಕ", "ಶಿಲೀಂಧ್ರನಾಶಕ"],
+          "colloquial": ["ಔಷಧಿ ಸಿಂಪಡಿಸಬೇಕು", "ಸ್ಪ್ರೇ ಮಾಡಬೇಕು"],
+          "transliterated": ["simpadane", "aushadhi", "spray maadabeku"]
+        },
+        "mr": {
+          "formal": ["फवारणी", "कीटकनाशक", "बुरशीनाशक"],
+          "colloquial": ["औषध फवारणे", "स्प्रे मारणे", "पंप मारणे"],
+          "transliterated": ["fawarani", "aushadh", "spray marne", "pump marne"]
+        }
+      }
+    },
+    {
+      "conceptId": "CONCEPT_MARKET_PRICE",
+      "canonicalEnglish": "Mandi Price & Selling",
+      "primaryDomain": "MARKET_SELLING",
+      "terms": {
+        "en": {
+          "formal": ["market price", "mandi rate", "modal price", "selling price", "arrivals"],
+          "colloquial": ["today's rate", "how much per kg", "mandi rate today", "sell produce"]
+        },
+        "te": {
+          "formal": ["మార్కెట్ ధర", "మండి ధర", "విక్రయ ధర", "క్వింటాల్ ధర"],
+          "colloquial": ["రేటు ఎంత", "ధర ఎంత ఉంది", "అమ్మేయాలా", "మదనపల్లె మార్కెట్ రేటు"],
+          "transliterated": ["mandi dharalu", "rate entha", "ammeyala", "ammukaalu", "bhavam"]
+        },
+        "hi": {
+          "formal": ["मंडी भाव", "बाजार भाव", "क्विंटल दर", "आवक"],
+          "colloquial": ["आज का भाव", "कितने में बिक रहा है", "बेच दें क्या", "थोक रेट"],
+          "transliterated": ["mandi bhav", "aaj ka rate", "bech de kya", "bazaarbhav", "daam"]
+        },
+        "ta": {
+          "formal": ["சந்தை விலை", "மண்டி விலை", "விற்பனை விலை"],
+          "colloquial": ["இன்னைக்கு என்ன ரேட்", "விற்கலாமா"],
+          "transliterated": ["santhai vilai", "mandi rate", "virkalaama"]
+        },
+        "kn": {
+          "formal": ["ಮಾರುಕಟ್ಟೆ ದರ", "ಮಂಡಿ ಬೆಲೆ"],
+          "colloquial": ["ಇಂದಿನ ರೇಟ್ ಎಷ್ಟು", "ಮಾರಾಟ ಮಾಡಬೇಕಾ"],
+          "transliterated": ["marukatte dara", "mandi bele", "rate eshtu"]
+        },
+        "mr": {
+          "formal": ["बाजारभाव", "मंडी दर", "घाऊक भाव"],
+          "colloquial": ["आजचा भाव काय", "विकायचे का"],
+          "transliterated": ["bazarbhav", "aajcha bhav", "vikayche ka"]
+        }
+      }
+    }
+  ]
+}

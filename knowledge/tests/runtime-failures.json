@@ -1,0 +1,56 @@
+[
+  {
+    "query": "कल हल्की बूंदाबांदी हुई थी, क्या आज टमाटर को पानी दें?",
+    "expectedTopic": "WATER",
+    "actualTopic": "WEATHER_BASED_DECISIONS",
+    "expectedSubtopic": "IRRIGATION_TIMING",
+    "actualSubtopic": "IRRIGATION_BEFORE_RAIN",
+    "expectedQuestionType": "SHOULD_I_DO_IT",
+    "actualQuestionType": "SHOULD_I_DO_IT",
+    "expectedCrop": "Tomato",
+    "actualCrop": "Tomato",
+    "detectedLanguage": "hi",
+    "confidence": 0.94,
+    "matchedConcepts": [
+      "CONCEPT_WATER",
+      "CONCEPT_WEATHER"
+    ],
+    "reasonForFailure": "Topic mismatch: expected WATER, got WEATHER_BASED_DECISIONS"
+  },
+  {
+    "query": "నిన్న రాత్రి చినుకులు పడ్డాయి, ఇవాళ వరికి నీరు అవసరమా?",
+    "expectedTopic": "WATER",
+    "actualTopic": "WEATHER_BASED_DECISIONS",
+    "expectedSubtopic": "IRRIGATION_TIMING",
+    "actualSubtopic": "IRRIGATION_BEFORE_RAIN",
+    "expectedQuestionType": "SHOULD_I_DO_IT",
+    "actualQuestionType": "SHOULD_I_DO_IT",
+    "expectedCrop": "Rice/Paddy",
+    "actualCrop": "Rice/Paddy",
+    "detectedLanguage": "te",
+    "confidence": 0.94,
+    "matchedConcepts": [
+      "CONCEPT_WATER",
+      "CONCEPT_WEATHER"
+    ],
+    "reasonForFailure": "Topic mismatch: expected WATER, got WEATHER_BASED_DECISIONS"
+  },
+  {
+    "query": "कल हल्की बूंदाबांदी हुई थी, क्या आज मूंगफली को पानी दें?",
+    "expectedTopic": "WATER",
+    "actualTopic": "WEATHER_BASED_DECISIONS",
+    "expectedSubtopic": "IRRIGATION_TIMING",
+    "actualSubtopic": "IRRIGATION_BEFORE_RAIN",
+    "expectedQuestionType": "SHOULD_I_DO_IT",
+    "actualQuestionType": "SHOULD_I_DO_IT",
+    "expectedCrop": "Groundnut",
+    "actualCrop": "Groundnut",
+    "detectedLanguage": "hi",
+    "confidence": 0.94,
+    "matchedConcepts": [
+      "CONCEPT_WATER",
+      "CONCEPT_WEATHER"
+    ],
+    "reasonForFailure": "Topic mismatch: expected WATER, got WEATHER_BASED_DECISIONS"
+  }
+]
