@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    KISANAI DESIGN TOKENS (W3C DTCG Aligned)
    Cinematic · Editorial · Minimal · Premium · Farmer-Centered · AI-Native
    Core Question: "WHAT SHOULD I DO NOW?"
@@ -96,58 +96,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. SEMANTIC TOKENS (Default: Cinematic Dark "Nocturne Soil")
+   2. SEMANTIC TOKENS (Bright Mode Only: Sunlit Field)
    -------------------------------------------------------------------------- */
 :root {
-  --color-bg-app: var(--geo-soil-900);
-  --color-surface-1: var(--geo-soil-850);
-  --color-surface-2: var(--geo-soil-800);
-  --color-surface-elevated: var(--geo-soil-750);
-  --color-surface-sunken: var(--geo-soil-950);
-
-  --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-medium: rgba(255, 255, 255, 0.14);
-  --color-border-strong: rgba(255, 255, 255, 0.22);
-  --color-border-accent: rgba(16, 185, 129, 0.35);
-
-  --color-text-primary: #F4F7F5;
-  --color-text-secondary: #9EAFA3;
-  --color-text-muted: #64756A;
-  --color-text-inverse: #0B0E0C;
-
-  --color-brand: var(--geo-chlorophyll-500);
-  --color-brand-hover: var(--geo-chlorophyll-400);
-  --color-brand-subtle: rgba(16, 185, 129, 0.12);
-  --color-brand-text: var(--geo-chlorophyll-400);
-
-  /* Farmer Action Categories */
-  --color-do-now: var(--geo-crimson-500);
-  --color-do-now-bg: rgba(239, 68, 68, 0.10);
-  --color-do-now-border: rgba(239, 68, 68, 0.28);
-
-  --color-consider-later: var(--geo-amber-500);
-  --color-consider-later-bg: rgba(245, 158, 11, 0.10);
-  --color-consider-later-border: rgba(245, 158, 11, 0.28);
-
-  --color-monitor: var(--geo-chlorophyll-500);
-  --color-monitor-bg: rgba(16, 185, 129, 0.10);
-  --color-monitor-border: rgba(16, 185, 129, 0.28);
-
-  --color-water: var(--geo-azure-400);
-  --color-water-bg: rgba(56, 189, 248, 0.10);
-
-  --shadow-flat: 0 0 0 1px var(--color-border-subtle);
-  --shadow-card: 0 0 0 1px var(--color-border-subtle), 0 2px 6px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 0 0 1px var(--color-border-medium), 0 8px 24px -4px rgba(0, 0, 0, 0.65);
-  --shadow-modal: 0 0 0 1px var(--color-border-strong), 0 24px 48px -8px rgba(0, 0, 0, 0.85);
-
-  --focus-ring: 0 0 0 2px var(--color-bg-app), 0 0 0 4px var(--color-brand);
-}
-
-/* --------------------------------------------------------------------------
-   SEMANTIC TOKENS (Editorial Light "Sunlit Field")
-   -------------------------------------------------------------------------- */
-[data-theme="light"], .light {
   --color-bg-app: var(--geo-linen-50);
   --color-surface-1: #FFFFFF;
   --color-surface-2: var(--geo-linen-100);

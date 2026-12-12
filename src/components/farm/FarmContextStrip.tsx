@@ -5,6 +5,7 @@ import { Sprout } from 'lucide-react';
 interface FarmContextStripProps {
   profile: FarmProfile;
   onEditContext?: () => void;
+  onSelectCrop?: (cropName: string) => void;
 }
 
 const LANGUAGE_NAMES: Record<string, string> = {
@@ -16,7 +17,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   mr: 'मराठी',
 };
 
-export const FarmContextStrip: React.FC<FarmContextStripProps> = ({ profile, onEditContext }) => {
+export const FarmContextStrip: React.FC<FarmContextStripProps> = ({ profile, onEditContext, onSelectCrop }) => {
   const cropText = profile.crop.name || 'Not provided';
   const stageText = profile.crop.stage || 'Not provided';
   const areaText = profile.farm.area ? `${profile.farm.area} ${profile.farm.areaUnit}s` : 'Not provided';
@@ -45,10 +46,30 @@ export const FarmContextStrip: React.FC<FarmContextStripProps> = ({ profile, onE
             <div className="text-[10px] font-mono uppercase text-text-muted tracking-wider">
               {item.label}
             </div>
-            <div className={`text-xs font-semibold font-ui truncate flex items-center gap-1.5 ${item.highlight ? 'text-brand' : 'text-text-primary'}`}>
-              {item.isCrop && <Sprout className="w-3.5 h-3.5 text-brand shrink-0" />}
-              <span>{item.value}</span>
-            </div>
+            {item.isCrop && onSelectCrop ? (
+              <div className="flex items-center gap-1.5 text-xs font-semibold font-ui text-brand">
+                <Sprout className="w-3.5 h-3.5 text-brand shrink-0" />
+                <select
+                  value={profile.crop.name}
+                  onChange={(e) => onSelectCrop(e.target.value)}
+                  className="bg-transparent font-semibold text-brand cursor-pointer focus:outline-none hover:underline py-0.5"
+                  title="Switch active crop"
+                  aria-label="Switch active crop"
+                >
+                  <option value="Groundnut" className="bg-surface-1 text-text-primary">Groundnut</option>
+                  <option value="Rice" className="bg-surface-1 text-text-primary">Rice</option>
+                  <option value="Chilli" className="bg-surface-1 text-text-primary">Chilli</option>
+                  <option value="Tomato" className="bg-surface-1 text-text-primary">Tomato</option>
+                  <option value="Maize" className="bg-surface-1 text-text-primary">Maize</option>
+                  <option value="Cotton" className="bg-surface-1 text-text-primary">Cotton</option>
+                </select>
+              </div>
+            ) : (
+              <div className={`text-xs font-semibold font-ui truncate flex items-center gap-1.5 ${item.highlight ? 'text-brand' : 'text-text-primary'}`}>
+                {item.isCrop && <Sprout className="w-3.5 h-3.5 text-brand shrink-0" />}
+                <span>{item.value}</span>
+              </div>
+            )}
           </div>
         ))}
       </div>

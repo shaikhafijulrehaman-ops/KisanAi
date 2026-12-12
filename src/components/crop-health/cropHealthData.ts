@@ -4,13 +4,13 @@ import { CropObservation, CropComparisonResult, ComparisonStatus } from '../../t
 export const SAMPLE_CROP_IMAGES = {
   // Tomato leaf with visible chlorosis / early blight spots
   leafInitial:
-    'https://images.unsplash.com/photo-1592417817098-8f3d6ef23a4a?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=800&q=80',
   // Follow-up leaf with dried lesion margins, healthier green canopy
   leafImproving:
     'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=800&q=80',
   // Follow-up leaf with stable containment
   leafStable:
-    'https://images.unsplash.com/photo-1592417817098-8f3d6ef23a4a?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
   // Follow-up leaf with expanded yellowing
   leafWorsening:
     'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',

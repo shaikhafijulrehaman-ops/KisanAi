@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Sprout, Menu, X, ArrowUpRight, ShoppingBag, Mic } from 'lucide-react';
 import { LanguageSelector } from './LanguageSelector';
-import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   onStartFarm?: () => void;
   onTalkClick?: () => void;
   onMyFarmClick?: () => void;
   onFarmStoreClick?: () => void;
+  onAuthClick?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFarmClick, onFarmStoreClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFarmClick, onFarmStoreClick, onAuthClick }) => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFa
     { label: 'Home', href: '#hero' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Today\'s Plan', href: '#farm-plan' },
-    { label: 'Talk to KisanAI', href: '#talk-to-kisanai' },
+    { label: 'Talk to KisanAI', href: '#talk-to-kisanai', action: onTalkClick },
     { label: 'Simulate', href: '#simulator' },
   ];
 
@@ -61,13 +61,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFa
         {/* Center Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1 rounded-full px-4 py-1.5 border border-border-subtle bg-surface-1/70 backdrop-blur-sm" aria-label="Main Navigation">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="px-3.5 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors duration-150 rounded-full hover:bg-surface-2"
-            >
-              {link.label}
-            </a>
+            link.action ? (
+              <button
+                key={link.label}
+                type="button"
+                onClick={link.action}
+                className="px-3.5 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors duration-150 rounded-full hover:bg-surface-2"
+              >
+                {link.label}
+              </button>
+            ) : (
+              <a
+                key={link.label}
+                href={link.href}
+                className="px-3.5 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors duration-150 rounded-full hover:bg-surface-2"
+              >
+                {link.label}
+              </a>
+            )
           ))}
           {onMyFarmClick && (
             <button
@@ -83,18 +94,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFa
             <button
               type="button"
               onClick={onFarmStoreClick}
-              className="px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors duration-150 rounded-full hover:bg-emerald-500/10 flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors duration-150 rounded-full hover:bg-emerald-500/10 flex items-center gap-1.5"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Farm Store</span>
+              <span>My Store</span>
             </button>
           )}
         </nav>
 
-        {/* Right Actions: Language + Theme + CTA */}
+        {/* Right Actions: Language + Account + CTA */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <ThemeToggle />
           <LanguageSelector />
+
+          {onAuthClick && (
+            <button
+              type="button"
+              onClick={onAuthClick}
+              className="hidden sm:inline-flex items-center px-3 py-2 rounded-full text-xs font-medium border border-border-subtle bg-surface-1 hover:border-brand/40 text-text-secondary hover:text-text-primary transition-colors"
+            >
+              Account
+            </button>
+          )}
 
           {/* Start Your Farm CTA */}
           <button
@@ -155,10 +175,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartFarm, onTalkClick, onMyFa
                   setMobileMenuOpen(false);
                   onFarmStoreClick();
                 }}
-                className="w-full py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-center flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-center flex items-center justify-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Visit Farm Store</span>
+                <span>My Store</span>
               </button>
             )}
             <button

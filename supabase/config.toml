@@ -1,0 +1,28 @@
+project_id = "kisanai"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://localhost:8080"
+enable_signup = true
+
+[functions.plant-identify]
+verify_jwt = true
+
+[functions.weather-intelligence]
+verify_jwt = true
+
+[functions.soil-intelligence]
+verify_jwt = true
+
+[functions.satellite-intelligence]
+verify_jwt = true
+
+[functions.ai-reasoning]
+verify_jwt = true

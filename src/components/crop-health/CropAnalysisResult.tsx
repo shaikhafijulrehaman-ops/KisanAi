@@ -5,12 +5,14 @@ import { ConfidenceMeter } from './ConfidenceMeter';
 import { SeverityBadge } from './SeverityBadge';
 import { SymptomList } from './SymptomList';
 import { NextStepCard } from './NextStepCard';
+import { FertilizerSuggestionCard } from '../fertilizer/FertilizerSuggestionCard';
+import { evaluateFertilizerSuggestion } from '../../services/fertilizer/fertilizerService';
 
 interface CropAnalysisResultProps {
   observation: CropObservation;
   onCheckAgainLater: () => void;
   onUpdateTodaysPlan: () => void;
-  onAskVoice: () => void;
+  onAskVoice: (prompt?: string) => void;
   onDone: () => void;
 }
 
@@ -27,6 +29,24 @@ export const CropAnalysisResult: React.FC<CropAnalysisResultProps> = ({
     setPlanUpdated(true);
     onUpdateTodaysPlan();
   };
+
+  const fertilizer =
+    observation.fertilizerSuggestion ||
+    evaluateFertilizerSuggestion({
+      cropName: observation.crop,
+      stage: 'Active Growth',
+      condition: observation.visualStatusLabel || observation.condition,
+      symptoms: observation.symptoms,
+      farmAcreage: 1,
+      soilMoisture: observation.waterDecision?.soilMoistureStatus || 'Adequate',
+      weather: observation.waterDecision?.isRainExpected
+        ? {
+            isRaining: observation.waterDecision.isRainExpected,
+            tomorrowRainProb: 65,
+            rainSumMm: 10,
+          }
+        : undefined,
+    });
 
   return (
     <div className="space-y-6 animate-fade-rise" role="region" aria-label="Crop Health Analysis Results">
@@ -51,6 +71,40 @@ export const CropAnalysisResult: React.FC<CropAnalysisResultProps> = ({
           <span>•</span>
           <span className="italic text-text-muted">Visual observation only</span>
         </div>
+
+        {/* Model Badge & Traceability (Requirement 10) */}
+        <div className="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand/10 border border-brand/25 text-brand text-[11px] font-mono font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+          <span>{observation.modelBadge || 'KisanAI Vision v2.0 • Trained on PlantVillage + Paddy Doctor'}</span>
+          {observation.inferenceMode === 'ONNX_MOBILENETV3' && (
+            <span className="ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+              MobileNetV3 ONNX Live
+            </span>
+          )}
+          {observation.reasoningSource === 'GEMINI_AI' && (
+            <span className="ml-1 px-1.5 py-0.2 rounded bg-brand/20 text-[10px] font-semibold">Gemini Vision AI</span>
+          )}
+        </div>
+
+        {/* PlantNet Botanical Verification Summary */}
+        {observation.plantIdentification?.scientificName && (
+          <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/25 text-xs font-ui space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                {observation.plantIdentification.headline}
+              </span>
+              <span className="font-mono text-[11px] text-text-muted">
+                PlantNet: {Math.round(observation.plantIdentification.score * 100)}%
+                {observation.plantIdentification.predictedOrgan ? ` · Organ: ${observation.plantIdentification.predictedOrgan}` : ''}
+              </span>
+            </div>
+            <div className="text-text-secondary">
+              Species: <em>{observation.plantIdentification.scientificName}</em>
+              {observation.plantIdentification.family ? ` (${observation.plantIdentification.family})` : ''}
+              {observation.plantIdentification.commonName ? ` — ${observation.plantIdentification.commonName}` : ''}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Confidence Meter */}
@@ -146,6 +200,12 @@ export const CropAnalysisResult: React.FC<CropAnalysisResultProps> = ({
       {/* 4. WHAT TO DO NEXT (Safe Next Step from Knowledge Engine) */}
       <NextStepCard nextStep={observation.nextStep} />
 
+      {/* Contextual Fertilizer Recommendation */}
+      <FertilizerSuggestionCard
+        suggestion={fertilizer}
+        onExplain={(voiceText) => onAskVoice(voiceText)}
+      />
+
       {/* Authoritative Citation */}
       {observation.authoritativeGuidance && (
         <div className="p-3 rounded-xl bg-surface-1 border border-border-subtle space-y-1" role="region" aria-label="Authoritative Guidance">
@@ -214,7 +274,7 @@ export const CropAnalysisResult: React.FC<CropAnalysisResultProps> = ({
           {/* Ask Voice Copilot */}
           <button
             type="button"
-            onClick={onAskVoice}
+            onClick={() => onAskVoice()}
             className="py-2.5 px-3 rounded-xl border border-border-medium hover:border-brand/40 bg-surface-2 hover:bg-surface-3 text-text-primary text-xs font-ui font-semibold flex items-center justify-center gap-1.5 transition-colors"
           >
             <Mic className="w-3.5 h-3.5 text-brand" />

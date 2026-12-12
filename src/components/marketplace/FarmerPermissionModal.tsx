@@ -207,7 +207,7 @@ export const FarmerPermissionModal: React.FC<FarmerPermissionModalProps> = ({
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>Confirm & List Produce</span>
+              <span>Accept & List in KisanAI Store</span>
             </button>
           </div>
 

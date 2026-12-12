@@ -4,6 +4,8 @@ import {
   CropComparisonResult,
   DecisionRecommendation,
 } from '../../types';
+import { getLatestWorkForCrop } from '../../services/memory/farmWorkService';
+import { getLatestCropPhoto } from '../../services/vision/cropPhotoStore';
 
 export interface DecisionEngineInput {
   profile: FarmProfile;
@@ -20,12 +22,20 @@ export function evaluateDecision({
   question,
   topic = 'irrigation',
 }: DecisionEngineInput): DecisionRecommendation {
-  const crop = profile.crop.name || 'Crop';
+  const crop = profile.crop.name || 'Groundnut';
   const stage = profile.crop.stage || 'Flowering & Fruit Setting';
   const area = `${profile.farm.area || '3.5'} ${profile.farm.areaUnit || 'Acre'}s`;
   const waterSource = profile.farm.irrigationSource || 'Borewell';
-  const lastIrrigation = profile.conditions.lastIrrigation || 'Yesterday morning';
+
+  // Read confirmed farm work memory
+  const latestIrrigWork = getLatestWorkForCrop(crop, 'IRRIGATION');
+  const lastIrrigation = latestIrrigWork ? latestIrrigWork.dateLabel : profile.conditions.lastIrrigation || 'Yesterday morning';
   const soilMoisture = profile.conditions.soilMoisture || 'Adequate';
+
+  // Read stored photo memory
+  const storedPhoto = getLatestCropPhoto(crop);
+  const activeObs = latestObservation || (storedPhoto ? storedPhoto.rawObservation : null);
+  const hasPhotoStress = Boolean(storedPhoto && !storedPhoto.isHealthy) || Boolean(activeObs);
 
   // Check if critical context is missing
   const hasEnoughContext = Boolean(profile.crop.name && profile.farm.area);
@@ -161,32 +171,60 @@ export function evaluateDecision({
     // Baseline single observation
     return {
       id: `dec-crop-base-${Date.now()}`,
-      question: question || 'Should I take action on the observed leaf symptoms?',
-      recommendation: 'CHECK NEARBY PLANTS FIRST',
+      question: question || 'What should I do right now?',
+      recommendation: 'INSPECT AFFECTED PLANTS FIRST',
       recommendationType: 'CHECK',
-      why: `Visible foliar stress was logged on lower ${crop} foliage. Because symptoms are currently localized, confirming whether adjacent rows share the same pattern is the most prudent first step.`,
+      why: latestIrrigWork
+        ? `Your ${crop} was irrigated ${lastIrrigation.toLowerCase()} and the latest photo shows leaf stress. Check the affected leaves first before watering again.`
+        : `Visible foliar stress was logged on lower ${crop} foliage. Because symptoms are currently localized, confirming whether adjacent rows share the same pattern is the most prudent first step.`,
       whyNot:
-        'Spraying the entire plot without verifying perimeter spread wastes labor and chemical inputs on isolated leaf aging.',
-      confidence: 81,
-      confidenceNote: 'Decision confidence based on single-point visual pattern analysis.',
+        'Watering again or spraying the entire plot without verifying leaf spread wastes pump electricity and chemicals on localized symptoms.',
+      confidence: 85,
+      confidenceNote: 'Decision synthesized from recent confirmed irrigation work + latest foliar photo evidence.',
       uncertainty: 'Single leaf photo does not reveal whether stress is isolated to 1 plant or systemic across the plot.',
       whatWouldChange: [
         'More than 5 adjacent plants display identical spots',
         'Humidity spikes due to unseasonal overcast weather',
-        'Leaf spots expand beyond 5mm diameter',
+        'Top 2-inch soil moisture dries out completely',
       ],
-      nextAction: 'Inspect 10 random plants along the same furrow and upload a follow-up image to verify spread.',
+      nextAction: 'Inspect 5–10 plants along rows 4–6 and verify soil moisture at 2-inch depth before another irrigation decision.',
       nextActionLabel: 'Inspect Nearby Plants',
       nextActionType: 'check_crop',
       context: contextItems,
-      decisionFit: 85,
+      decisionFit: 89,
       source: 'crop_scan',
       isPreview: true,
       hasEnoughContext: true,
     };
   }
 
-  // 2. IRRIGATION DECISION (Default Central Engine Case)
+  // 2. COMBINED WORK + STAGE DECISION (If recent irrigation exists)
+  if (hasPhotoStress && latestIrrigWork) {
+    return {
+      id: `dec-comb-${Date.now()}`,
+      question: question || 'What should I do right now?',
+      recommendation: 'INSPECT AFFECTED PLANTS BEFORE WATERING',
+      recommendationType: 'CHECK',
+      why: `Your ${crop} was irrigated ${lastIrrigation.toLowerCase()} and the latest photo shows leaf stress. Check the affected leaves first before watering again.`,
+      whyNot:
+        'Immediate watering would saturate root zones, elevate canopy humidity, and risk fungal proliferation without addressing leaf spotting.',
+      confidence: 86,
+      confidenceNote: 'Cross-referenced confirmed farm work memory with latest photo analysis.',
+      uncertainty: 'Sub-surface root health requires gentle soil scratch inspection.',
+      whatWouldChange: [
+        'Top 2 inches of soil become powdery dry',
+        'Leaf spots spread to upper tender canopy',
+      ],
+      nextAction: 'Inspect 5–10 affected plants in rows 4–6. Keep pump off until leaf condition is verified.',
+      nextActionLabel: 'Inspect Plants',
+      nextActionType: 'check_crop',
+      context: contextItems,
+      decisionFit: 92,
+      source: 'profile',
+      isPreview: true,
+      hasEnoughContext: true,
+    };
+  }
   return {
     id: `dec-irrig-${Date.now()}`,
     question: question || 'Should I irrigate my field now?',

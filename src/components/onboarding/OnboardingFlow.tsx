@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { FarmProfile, OnboardingStep, Language } from '../../types';
 import { OnboardingShell } from './OnboardingShell';
 import { ProgressIndicator } from './ProgressIndicator';
@@ -71,8 +71,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     farmer: {
       name: '',
       village: '',
+      mandal: '',
       district: '',
       state: 'Andhra Pradesh',
+      farmLocation: '',
       language: initialLanguage,
     },
     farm: {
@@ -95,10 +97,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     },
   });
 
-  const updateFarmer = (field: keyof FarmProfile['farmer'], value: string) => {
+  const updateFarmer = (field: keyof FarmProfile['farmer'], value: any) => {
     setProfile(prev => ({
       ...prev,
       farmer: { ...prev.farmer, [field]: value }
+    }));
+  };
+
+  const updateFarmerBatch = (patch: Partial<FarmProfile['farmer']>) => {
+    setProfile(prev => ({
+      ...prev,
+      farmer: { ...prev.farmer, ...patch }
     }));
   };
 
@@ -224,6 +233,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             <Screen2FarmerWelcome
               farmer={profile.farmer}
               onChange={updateFarmer}
+              onBatchChange={updateFarmerBatch}
               language={profile.farmer.language}
             />
           )}

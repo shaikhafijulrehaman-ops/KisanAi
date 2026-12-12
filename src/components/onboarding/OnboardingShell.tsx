@@ -1,6 +1,5 @@
 import React from 'react';
 import { Sprout, X, Globe, Sparkles } from 'lucide-react';
-import { ThemeToggle } from '../ThemeToggle';
 import { Language } from '../../types';
 
 interface OnboardingShellProps {
@@ -48,14 +47,12 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
             </span>
           </div>
 
-          {/* Right Controls: Language indicator + Theme + Exit */}
+          {/* Right Controls: Language indicator + Exit */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-2 border border-border-subtle text-xs font-mono text-text-secondary">
               <Globe className="w-3.5 h-3.5 text-brand" />
               <span>{LANGUAGE_LABELS[currentLanguage]}</span>
             </div>
-
-            <ThemeToggle />
 
             <button
               type="button"

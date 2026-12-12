@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FarmProfile, CropObservation, CropComparisonResult } from '../../types';
 import { FarmHeader } from './FarmHeader';
 import { FarmContextStrip } from './FarmContextStrip';
 import { TodaysPlanSection } from './TodaysPlanSection';
 import { FarmSnapshot } from './FarmSnapshot';
 import { WeatherContextCard } from './WeatherContextCard';
+import { SoilIntelligenceCard } from './SoilIntelligenceCard';
+import { SatelliteArchitectureCard } from './SatelliteArchitectureCard';
 import { WhyThisPlanCard } from './WhyThisPlanCard';
 import { RecentContextTimeline } from './RecentContextTimeline';
 import { WhatShouldIDoNowModal } from './WhatShouldIDoNowModal';
@@ -17,24 +19,32 @@ import { FarmerHarvestOpportunity } from '../marketplace/FarmerHarvestOpportunit
 import { FarmerPermissionModal } from '../marketplace/FarmerPermissionModal';
 import { FarmerListingStatusCard } from '../marketplace/FarmerListingStatusCard';
 import { MySalesSection } from './MySalesSection';
+import { CropInsuranceCTA } from '../insurance/CropInsuranceCTA';
+import { CropInsuranceModal } from '../insurance/CropInsuranceModal';
+import { CropPhotosModal } from '../photos/CropPhotosModal';
 import { useMarketplace } from '../../context/MarketplaceContext';
-import { ArrowLeft, Edit3, Mic, Camera, HelpCircle, Sparkles, ChevronRight, Brain, BookOpen, TrendingUp, ShoppingBag, LayoutDashboard, DollarSign } from 'lucide-react';
+import { ArrowLeft, Edit3, Mic, Camera, HelpCircle, Sparkles, ChevronRight, Brain, BookOpen, TrendingUp, ShoppingBag, LayoutDashboard, DollarSign, Image } from 'lucide-react';
 
 interface MyFarmViewProps {
   profile: FarmProfile;
+  initialTab?: 'plan' | 'sales';
   onEditProfile: () => void;
   onNavigateHome: () => void;
   onNavigateToStore?: () => void;
+  onUpdateCrop?: (cropName: string) => void;
 }
 
 export const MyFarmView: React.FC<MyFarmViewProps> = ({
   profile,
+  initialTab = 'plan',
   onEditProfile,
   onNavigateHome,
   onNavigateToStore,
+  onUpdateCrop,
 }) => {
   const {
     farmerListing,
+    isStoreActive,
     pauseListing,
     resumeListing,
     removeListing,
@@ -43,10 +53,21 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
     syncWithProfile,
   } = useMarketplace();
 
-  const [activeTab, setActiveTab] = useState<'plan' | 'sales'>('plan');
+  const isStoreListingActive = isStoreActive;
+
+  const [activeTab, setActiveTab] = useState<'plan' | 'sales'>(
+    initialTab === 'sales' && isStoreActive ? 'sales' : 'plan'
+  );
+
+  useEffect(() => {
+    if (initialTab === 'sales' && isStoreActive) {
+      setActiveTab('sales');
+    }
+  }, [initialTab, isStoreActive]);
   const [isDoNowModalOpen, setIsDoNowModalOpen] = useState(false);
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [isCropModalOpen, setIsCropModalOpen] = useState(false);
+  const [isPhotosModalOpen, setIsPhotosModalOpen] = useState(false);
   const [isSimulatorModalOpen, setIsSimulatorModalOpen] = useState(false);
   const [simulatorInitialScenario, setSimulatorInitialScenario] = useState<'irrigation' | 'crop_monitoring' | 'market'>('irrigation');
   const [isMemoryModalOpen, setIsMemoryModalOpen] = useState(false);
@@ -56,6 +77,7 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
   const [latestCropObservation, setLatestCropObservation] = useState<CropObservation | null>(null);
   const [latestComparisonResult, setLatestComparisonResult] = useState<CropComparisonResult | null>(null);
   const [voiceInitialPrompt, setVoiceInitialPrompt] = useState<string>('');
+  const [isInsuranceModalOpen, setIsInsuranceModalOpen] = useState<boolean>(false);
 
   React.useEffect(() => {
     syncWithProfile(profile);
@@ -156,7 +178,7 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
         <FarmHeader profile={profile} />
 
         {/* Dynamic Context Strip */}
-        <FarmContextStrip profile={profile} onEditContext={onEditProfile} />
+        <FarmContextStrip profile={profile} onEditContext={onEditProfile} onSelectCrop={onUpdateCrop} />
 
         {/* 8 Core Farmer Experience Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-3">
@@ -174,23 +196,25 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
               <span>Today's Plan & Copilot</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('sales')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-ui font-semibold transition-all ${
-                activeTab === 'sales'
-                  ? 'bg-brand text-text-inverse shadow-sm'
-                  : 'bg-surface-1 text-text-secondary hover:text-text-primary border border-border-subtle'
-              }`}
-            >
-              <DollarSign className="w-4 h-4" />
-              <span>My Sales & Stock</span>
-              {farmerListing.soldStockKg > 0 && (
-                <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-emerald-400 text-stone-900 font-bold">
-                  {farmerListing.soldStockKg} kg
-                </span>
-              )}
-            </button>
+            {isStoreListingActive && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('sales')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-ui font-semibold transition-all ${
+                  activeTab === 'sales'
+                    ? 'bg-brand text-text-inverse shadow-sm'
+                    : 'bg-surface-1 text-text-secondary hover:text-text-primary border border-border-subtle'
+                }`}
+              >
+                <DollarSign className="w-4 h-4" />
+                <span>My Store</span>
+                {farmerListing.soldStockKg > 0 && (
+                  <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-emerald-400 text-stone-900 font-bold">
+                    {farmerListing.soldStockKg} kg
+                  </span>
+                )}
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -210,7 +234,7 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
           
           {/* Primary Column (Span 2) */}
           <div className="lg:col-span-2 space-y-6">
-            {activeTab === 'sales' ? (
+            {activeTab === 'sales' && isStoreListingActive ? (
               <MySalesSection
                 profile={profile}
                 onOpenSellModal={() => setIsPermissionModalOpen(true)}
@@ -221,9 +245,17 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
                 {/* Today's Farm Plan */}
                 <TodaysPlanSection
                   profile={profile}
-                  onViewCrop={() => setIsCropModalOpen(true)}
+                  onViewCrop={() => setIsPhotosModalOpen(true)}
                   onReviewDecision={() => setIsDoNowModalOpen(true)}
                   onViewMarket={() => setIsVoiceModalOpen(true)}
+                  onVoiceExplainCategory={(action) => {
+                    const prompt =
+                      profile.farmer.language === 'te'
+                        ? `${action.crop} పంట కోసం ${action.categoryLabel} సలహాను వివరించు: ${action.what}. దీనికి కారణం ఏమిటి మరియు రైతు ఏమి చేయాలి?`
+                        : `Explain ${action.categoryLabel} for ${action.crop}: ${action.what}. Why is this shown and what should the farmer do?`;
+                    setVoiceInitialPrompt(prompt);
+                    setIsVoiceModalOpen(true);
+                  }}
                 />
 
                 {/* Why This Plan Card (Explainability) */}
@@ -308,7 +340,22 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
             <FarmSnapshot profile={profile} />
 
             {/* Weather Context Card */}
-            <WeatherContextCard profile={profile} />
+            <WeatherContextCard
+              profile={profile}
+              onOpenVoiceWithPrompt={(prompt) => {
+                setVoiceInitialPrompt(prompt);
+                setIsVoiceModalOpen(true);
+              }}
+            />
+
+            {/* Coordinate-Based Soil Intelligence & Lab Card */}
+            <SoilIntelligenceCard profile={profile} />
+
+            {/* Satellite Architecture Metadata Card */}
+            <SatelliteArchitectureCard profile={profile} />
+
+            {/* Small Clean Insurance Entry Card (Requirement 2) */}
+            <CropInsuranceCTA onOpenModal={() => setIsInsuranceModalOpen(true)} />
 
             {/* Quick Action Tiles */}
             <div className="p-5 rounded-2xl border border-border-subtle bg-surface-1 shadow-sm space-y-3">
@@ -353,6 +400,27 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
                       </div>
                       <div className="text-[11px] font-mono text-text-muted">
                         Visual Crop AI Diagnosis
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-brand transition-colors" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsPhotosModalOpen(true)}
+                  className="w-full p-3 rounded-xl border border-border-subtle hover:border-amber-500/40 bg-surface-2/40 hover:bg-surface-2 text-left flex items-center justify-between transition-colors group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <Image className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold font-ui text-text-primary">
+                        Crop Photos & Observations
+                      </div>
+                      <div className="text-[11px] font-mono text-text-muted">
+                        Stored Photos, Changes & 24h Review
                       </div>
                     </div>
                   </div>
@@ -458,29 +526,31 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
                   <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-brand transition-colors" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab('sales');
-                    window.scrollTo({ top: 120, behavior: 'smooth' });
-                  }}
-                  className="w-full p-3 rounded-xl border border-border-subtle hover:border-purple-500/40 bg-surface-2/40 hover:bg-surface-2 text-left flex items-center justify-between transition-colors group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <DollarSign className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold font-ui text-text-primary">
-                        My Sales & Orders
+                {isStoreListingActive && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('sales');
+                      window.scrollTo({ top: 120, behavior: 'smooth' });
+                    }}
+                    className="w-full p-3 rounded-xl border border-border-subtle hover:border-purple-500/40 bg-surface-2/40 hover:bg-surface-2 text-left flex items-center justify-between transition-colors group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <DollarSign className="w-4 h-4" />
                       </div>
-                      <div className="text-[11px] font-mono text-text-muted">
-                        {farmerListing.soldStockKg} kg Sold · View Customer Orders
+                      <div>
+                        <div className="text-xs font-semibold font-ui text-text-primary">
+                          My Sales & Orders
+                        </div>
+                        <div className="text-[11px] font-mono text-text-muted">
+                          {farmerListing.soldStockKg} kg Sold · View Customer Orders
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-brand transition-colors" />
-                </button>
+                    <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-brand transition-colors" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -547,7 +617,10 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
 
       <VoiceCopilotModal
         isOpen={isVoiceModalOpen}
-        onClose={() => setIsVoiceModalOpen(false)}
+        onClose={() => {
+          setIsVoiceModalOpen(false);
+          setVoiceInitialPrompt('');
+        }}
         profile={profile}
         initialPrompt={voiceInitialPrompt}
         activeObservation={latestCropObservation}
@@ -613,6 +686,26 @@ export const MyFarmView: React.FC<MyFarmViewProps> = ({
           grantPermissionAndList(customPrice, customStock);
           setIsOpportunityDismissed(false);
         }}
+      />
+
+      {/* Crop Insurance Plans Modal (Opens only on click, never automatically) */}
+      <CropInsuranceModal
+        isOpen={isInsuranceModalOpen}
+        onClose={() => setIsInsuranceModalOpen(false)}
+        profile={profile}
+        onCropChange={onUpdateCrop}
+      />
+
+      {/* Persistent Crop Photos & Observations Modal */}
+      <CropPhotosModal
+        isOpen={isPhotosModalOpen}
+        onClose={() => setIsPhotosModalOpen(false)}
+        profile={profile}
+        onOpenVoiceWithPrompt={(prompt) => {
+          setVoiceInitialPrompt(prompt);
+          setIsVoiceModalOpen(true);
+        }}
+        onOpenFullDiagnosticModal={() => setIsCropModalOpen(true)}
       />
 
     </div>

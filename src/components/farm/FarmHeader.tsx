@@ -10,9 +10,9 @@ export const FarmHeader: React.FC<FarmHeaderProps> = ({ profile }) => {
   const farmerFirstName = profile.farmer.name.trim().split(' ')[0] || 'Farmer';
   const cropName = profile.crop.name || 'Your Crop';
   const areaText = `${profile.farm.area} ${profile.farm.areaUnit}${parseFloat(profile.farm.area) > 1 ? 's' : ''}`;
-  const locationText = [profile.farmer.village, profile.farmer.district, profile.farmer.state]
-    .filter(Boolean)
-    .join(', ');
+  const farmLocationLabel = profile.farmer.village && profile.farmer.district
+    ? `Farm: ${profile.farmer.village}, ${profile.farmer.district}`
+    : `Farm: ${profile.farmer.district || profile.farmer.village || 'Local Farm'}`;
 
   return (
     <div className="space-y-4" role="region" aria-label="Farm Overview Header">
@@ -43,12 +43,12 @@ export const FarmHeader: React.FC<FarmHeaderProps> = ({ profile }) => {
           </span>
           <span className="text-border-strong">•</span>
           <span className="font-mono text-text-primary text-xs sm:text-sm">{areaText}</span>
-          {locationText && (
+          {farmLocationLabel && (
             <>
               <span className="text-border-strong">•</span>
               <span className="flex items-center gap-1 text-xs sm:text-sm text-text-muted">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                {locationText}
+                {farmLocationLabel}
               </span>
             </>
           )}

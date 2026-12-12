@@ -1,5 +1,6 @@
 import { ActiveFarmContext, Language, VoiceDecision } from '../../types';
 import { searchAgriKnowledge, AgriKnowledgeItem } from '../supabase/ragKnowledgeService';
+import { invokeSecureApi } from '../api/apiGateway';
 
 export interface DynamicAIResult {
   decision: VoiceDecision;
@@ -8,8 +9,8 @@ export interface DynamicAIResult {
 
 /**
  * Open-Domain Agricultural Reasoning Engine
- * Combines Supabase RAG knowledge retrieval + Gemini LLM (with offline expert fallback)
- * to answer ANY farmer question accurately in their selected language.
+ * Combines Supabase RAG knowledge retrieval + server-side Gemini LLM (with offline expert fallback)
+ * to answer ANY farmer question accurately in their selected language without exposing keys in browser.
  */
 export async function generateOpenDomainAgriResponse(
   query: string,
@@ -20,7 +21,6 @@ export async function generateOpenDomainAgriResponse(
   const stage = context.stage || 'Active Growth';
   const moisture = context.soilMoisture || 'Adequate';
   const farmer = context.farmerName || 'Farmer';
-  const geminiApiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
   // 1. Retrieve verified ICAR / KVK knowledge from Supabase pgvector table
   let retrievedKnowledge: AgriKnowledgeItem[] = [];
@@ -30,14 +30,13 @@ export async function generateOpenDomainAgriResponse(
     retrievedKnowledge = [];
   }
 
-  // 2. If Gemini API key is configured, call Gemini with Agricultural RAG prompt
-  if (geminiApiKey && !geminiApiKey.includes('your_gemini')) {
-    try {
-      const ragContextStr = retrievedKnowledge.length > 0
-        ? `Verified Agricultural Guidelines:\n${retrievedKnowledge.map(k => `- ${k.title}: ${k.remedy_prescription} (Dosage: ${k.dosage_per_acre || 'standard'})`).join('\n')}`
-        : 'No specific local manual match found. Use verified Indian agricultural best practices (ICAR).';
+  // 2. Call server-side AI reasoning endpoint (keeps GEMINI_API_KEY strictly on server)
+  try {
+    const ragContextStr = retrievedKnowledge.length > 0
+      ? `Verified Agricultural Guidelines:\n${retrievedKnowledge.map(k => `- ${k.title}: ${k.remedy_prescription} (Dosage: ${k.dosage_per_acre || 'standard'})`).join('\n')}`
+      : 'No specific local manual match found. Use verified Indian agricultural best practices (ICAR).';
 
-      const systemPrompt = `You are KisanAI, an elite Indian agricultural scientist and farm copilot.
+    const systemPrompt = `You are KisanAI, an elite Indian agricultural scientist and farm copilot.
 Farmer Context:
 - Farmer Name: ${farmer}
 - Crop: ${crop}
@@ -61,42 +60,29 @@ Respond strictly with valid JSON only in this exact format:
   "spokenResponse": "A warm, natural spoken answer in ${getLanguageName(language)} suitable for text-to-speech audio."
 }`;
 
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: systemPrompt }] }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json',
-            },
-          }),
-        }
-      );
+    const res = await invokeSecureApi<{ ok: boolean; text?: string }>(
+      'ai-reasoning',
+      '/api/ai-reasoning',
+      { prompt: systemPrompt },
+      { timeoutMs: 9000 }
+    );
 
-      if (response.ok) {
-        const data = await response.json();
-        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (jsonText) {
-          const parsed = JSON.parse(jsonText);
-          return {
-            decision: {
-              shortAnswer: parsed.shortAnswer || 'Agricultural Recommendation',
-              decisionType: parsed.decisionType || 'act',
-              why: parsed.why || '',
-              whyNot: parsed.whyNot,
-              nextStep: parsed.nextStep || '',
-              confidence: parsed.confidence || '88%',
-            },
-            spokenResponse: parsed.spokenResponse || parsed.shortAnswer,
-          };
-        }
-      }
-    } catch (err) {
-      console.warn('Gemini API call failed, falling back to local expert agronomy engine:', err);
+    if (res.ok && res.data?.text) {
+      const parsed = JSON.parse(res.data.text);
+      return {
+        decision: {
+          shortAnswer: parsed.shortAnswer || 'Agricultural Recommendation',
+          decisionType: parsed.decisionType || 'act',
+          why: parsed.why || '',
+          whyNot: parsed.whyNot,
+          nextStep: parsed.nextStep || '',
+          confidence: parsed.confidence || '88%',
+        },
+        spokenResponse: parsed.spokenResponse || parsed.shortAnswer,
+      };
     }
+  } catch (err) {
+    console.warn('Server AI reasoning unavailable, falling back to local expert agronomy engine:', err);
   }
 
   // 3. Fallback: Intelligent Rule-Based + RAG Agronomy Engine (Zero Hallucination)

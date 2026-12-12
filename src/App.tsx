@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { PhilosophySection } from './sections/PhilosophySection';
@@ -13,15 +13,35 @@ import { VoiceCopilotModal } from './components/voice/VoiceCopilotModal';
 import { CropHealthModal } from './components/crop-health/CropHealthModal';
 import { FarmStoreView } from './components/marketplace/FarmStoreView';
 import { MarketplaceProvider } from './context/MarketplaceContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthModal } from './components/auth/AuthModal';
+import {
+  applyPartialCropUpdate,
+  fetchCloudFarmActivities,
+  loadCloudFarmProfile,
+  loadLocalFarmProfile,
+  persistCloudFarmProfile,
+  persistPartialCropCloud,
+  saveLocalFarmProfile,
+} from './services/supabase/farmPersistenceService';
+import {
+  setActiveFarmWorkScope,
+  hydrateFarmWorkFromCloud,
+  clearProtectedFarmWorkMemory,
+} from './services/memory/farmWorkService';
 import { FarmProfile, Language, CropObservation } from './types';
+import { useMarketplace } from './context/MarketplaceContext';
 import { Mic, ArrowRight, Sprout } from 'lucide-react';
 
 const DEFAULT_FARM_PROFILE: FarmProfile = {
   farmer: {
     name: 'Your Farm',
     village: 'Madanapalle',
+    mandal: 'Madanapalle',
     district: 'Annamayya',
     state: 'Andhra Pradesh',
+    farmLocation: 'Madanapalle North Block',
+    coordinates: { lat: 13.556, lng: 78.501 },
     language: 'te',
   },
   farm: {
@@ -31,11 +51,11 @@ const DEFAULT_FARM_PROFILE: FarmProfile = {
     landType: 'Dryland/Open',
   },
   crop: {
-    name: 'Chilli',
-    variety: 'G4 Hybrid',
+    name: 'Groundnut',
+    variety: 'Kadiri-6',
     sowingDate: '2026-08-01',
-    stage: 'Flowering & Fruit Setting',
-    irrigationFrequency: 'Every 2 days',
+    stage: 'Pod Development',
+    irrigationFrequency: 'Every 7-10 days',
   },
   conditions: {
     soilType: 'Red Loamy',
@@ -45,9 +65,38 @@ const DEFAULT_FARM_PROFILE: FarmProfile = {
 };
 
 const MainApp: React.FC = () => {
+  const { isStoreActive } = useMarketplace();
+  const { user } = useAuth();
   const [currentView, setCurrentView] = useState<'landing' | 'onboarding' | 'workspace' | 'store'>('landing');
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'plan' | 'sales'>('plan');
   const [activeLanguage, setActiveLanguage] = useState<Language>('te');
-  const [farmProfile, setFarmProfile] = useState<FarmProfile | null>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [farmProfile, setFarmProfile] = useState<FarmProfile | null>(() => loadLocalFarmProfile());
+
+  useEffect(() => {
+    if (farmProfile) {
+      saveLocalFarmProfile(farmProfile, user?.id);
+    }
+  }, [farmProfile, user?.id]);
+
+  // Restore saved cloud profile & Farm Memory on login; skip onboarding if profile is already complete
+  useEffect(() => {
+    if (!user?.id) return;
+    loadCloudFarmProfile(user.id).then(async ({ profile, onboardingCompleted, farmId }) => {
+      setActiveFarmWorkScope(user.id, farmId);
+      const activities = await fetchCloudFarmActivities(user.id);
+      if (activities.length > 0) {
+        hydrateFarmWorkFromCloud(activities);
+      }
+      if (profile) {
+        setFarmProfile(profile);
+        setActiveLanguage(profile.farmer.language);
+        if (onboardingCompleted && currentView === 'landing') {
+          setCurrentView('workspace');
+        }
+      }
+    });
+  }, [user?.id]);
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState<boolean>(false);
   const [isCropModalOpen, setIsCropModalOpen] = useState<boolean>(false);
   const [voiceInitialPrompt, setVoiceInitialPrompt] = useState<string>('');
@@ -62,6 +111,16 @@ const MainApp: React.FC = () => {
     if (!farmProfile) {
       setFarmProfile(DEFAULT_FARM_PROFILE);
     }
+    setWorkspaceInitialTab('plan');
+    setCurrentView('workspace');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenMyStore = () => {
+    if (!farmProfile) {
+      setFarmProfile(DEFAULT_FARM_PROFILE);
+    }
+    setWorkspaceInitialTab('sales');
     setCurrentView('workspace');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -82,8 +141,28 @@ const MainApp: React.FC = () => {
   const handleOnboardingComplete = (newProfile: FarmProfile) => {
     setFarmProfile(newProfile);
     setActiveLanguage(newProfile.farmer.language);
+    if (user?.id) {
+      persistCloudFarmProfile(user.id, newProfile, true);
+    }
     setCurrentView('workspace');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleUpdateCrop = (newCropName: string) => {
+    setFarmProfile((prev) => {
+      const base = prev || DEFAULT_FARM_PROFILE;
+      return applyPartialCropUpdate(base, { name: newCropName });
+    });
+    if (user?.id) {
+      persistPartialCropCloud(user.id, { name: newCropName });
+    }
+  };
+
+  const handleAfterLogout = () => {
+    clearProtectedFarmWorkMemory();
+    setFarmProfile(null);
+    setLatestCropObservation(null);
+    setCurrentView('landing');
   };
 
   // View: Onboarding Flow (Phase 2 Core Objective)
@@ -105,6 +184,7 @@ const MainApp: React.FC = () => {
     return (
       <MyFarmView
         profile={farmProfile || DEFAULT_FARM_PROFILE}
+        initialTab={workspaceInitialTab}
         onNavigateHome={() => {
           setCurrentView('landing');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -114,6 +194,7 @@ const MainApp: React.FC = () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onNavigateToStore={handleOpenStore}
+        onUpdateCrop={handleUpdateCrop}
       />
     );
   }
@@ -136,7 +217,8 @@ const MainApp: React.FC = () => {
         onStartFarm={handleStartFarm}
         onTalkClick={handleTalkClick}
         onMyFarmClick={handleOpenMyFarm}
-        onFarmStoreClick={handleOpenStore}
+        onFarmStoreClick={isStoreActive ? handleOpenMyStore : undefined}
+        onAuthClick={() => setIsAuthModalOpen(true)}
       />
 
       {/* Main Content Flow */}
@@ -186,7 +268,10 @@ const MainApp: React.FC = () => {
       {/* Voice-First Experience Modal (Phase 4 Reusable Central Experience) */}
       <VoiceCopilotModal
         isOpen={isVoiceModalOpen}
-        onClose={() => setIsVoiceModalOpen(false)}
+        onClose={() => {
+          setIsVoiceModalOpen(false);
+          setVoiceInitialPrompt('');
+        }}
         profile={farmProfile || DEFAULT_FARM_PROFILE}
         initialPrompt={voiceInitialPrompt}
         activeObservation={latestCropObservation}
@@ -207,14 +292,22 @@ const MainApp: React.FC = () => {
         }}
       />
 
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onAfterLogout={handleAfterLogout}
+      />
+
     </div>
   );
 };
 
 export const App: React.FC = () => {
   return (
-    <MarketplaceProvider>
-      <MainApp />
-    </MarketplaceProvider>
+    <AuthProvider>
+      <MarketplaceProvider>
+        <MainApp />
+      </MarketplaceProvider>
+    </AuthProvider>
   );
 };

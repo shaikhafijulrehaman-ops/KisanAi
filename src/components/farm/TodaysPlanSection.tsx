@@ -1,12 +1,18 @@
-import React from 'react';
-import { AlertTriangle, Clock, Eye, ArrowRight } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
 import { FarmProfile } from '../../types';
+import { getCropSpecificDecisions } from '../../services/ai/cropSpecificDecisions';
+import { ActionCategoryCard } from './ActionCategoryCard';
+import { CropSpecificAction, ActionCategoryType } from '../../types/cropIntelligence';
+import { FertilizerSuggestionCard } from '../fertilizer/FertilizerSuggestionCard';
+import { evaluateFertilizerSuggestion } from '../../services/fertilizer/fertilizerService';
+import { getLatestCachedWeather } from '../../services/weather/weatherService';
 
 interface TodaysPlanSectionProps {
   profile: FarmProfile;
   onViewCrop: () => void;
   onReviewDecision: () => void;
   onViewMarket: () => void;
+  onVoiceExplainCategory?: (action: CropSpecificAction) => void;
 }
 
 export const TodaysPlanSection: React.FC<TodaysPlanSectionProps> = ({
@@ -14,13 +20,108 @@ export const TodaysPlanSection: React.FC<TodaysPlanSectionProps> = ({
   onViewCrop,
   onReviewDecision,
   onViewMarket,
+  onVoiceExplainCategory,
 }) => {
-  const cropName = profile.crop.name || 'Tomato';
+  const language = profile.farmer.language || 'te';
+  const cropName = profile.crop.name || 'Groundnut';
+
+  const [activeCategoryFilter, setActiveCategoryFilter] = useState<'ALL' | ActionCategoryType>('ALL');
+
+  // Compute crop-specific decisions strictly for current crop + farm work + observations
+  const intelligence = useMemo(() => {
+    return getCropSpecificDecisions(profile, language);
+  }, [profile, language]);
+
+  const { doNowAction, categories } = intelligence;
+
+  // Context-based fertilizer suggestion evaluated strictly for current crop, stage & acreage
+  const liveWeather = getLatestCachedWeather();
+  const fertilizer = useMemo(() => {
+    return evaluateFertilizerSuggestion({
+      cropName: profile.crop.name,
+      stage: profile.crop.stage,
+      condition: profile.crop.variety || 'Vegetative Growth',
+      symptoms: [],
+      farmAcreage: parseFloat(profile.farm.area) || 1,
+      soilMoisture: profile.conditions.soilMoisture || 'Adequate',
+      weather: liveWeather?.isAvailable
+        ? {
+            isRaining: liveWeather.current.isRaining,
+            tomorrowRainProb: liveWeather.tomorrow.rainProbability,
+            rainSumMm: liveWeather.tomorrow.rainSumMm,
+          }
+        : undefined,
+      language,
+    });
+  }, [profile, language, liveWeather]);
+
+  const handleFertilizerExplain = (voiceText: string) => {
+    if (onVoiceExplainCategory) {
+      onVoiceExplainCategory({
+        id: 'action-fertilizer-explain',
+        crop: profile.crop.name,
+        category: 'HEALTH',
+        categoryLabel: language === 'te' ? 'ఎరువుల సలహా' : 'Fertilizer Advisory',
+        iconName: 'Sprout',
+        statusBadge: fertilizer.applicationStatus === 'WAIT' ? 'WAIT' : 'APPLY NOW',
+        badgeVariant: fertilizer.applicationStatus === 'WAIT' ? 'warning' : 'safe',
+        what: `${fertilizer.suggestedFertilizer} (${fertilizer.totalFarmAmountKg} kg)`,
+        why: voiceText || fertilizer.why,
+        next: `${fertilizer.applicationStatus}: ${fertilizer.totalFarmAmountKg} kg`,
+        fullExplanation: {
+          whatIsThis: fertilizer.suggestedFertilizer,
+          whyShown: fertilizer.problem,
+          whatItMeans: voiceText,
+          whyItMatters: fertilizer.reason,
+          whatFarmerShouldDo: `${fertilizer.applicationStatus} ${fertilizer.totalFarmAmountKg} kg (${fertilizer.details.method})`,
+        },
+      });
+    }
+  };
+
+  // Filter out any non-existent / empty category items
+  const availableCategoryList = useMemo(() => {
+    const list: { key: ActionCategoryType; action: CropSpecificAction }[] = [];
+    if (categories.health && categories.health.id !== doNowAction.id) {
+      list.push({ key: 'HEALTH', action: categories.health });
+    }
+    if (categories.water && categories.water.id !== doNowAction.id) {
+      list.push({ key: 'WATER', action: categories.water });
+    }
+    if (categories.pests) {
+      list.push({ key: 'PESTS', action: categories.pests });
+    }
+    if (categories.weather) {
+      list.push({ key: 'WEATHER', action: categories.weather });
+    }
+    if (categories.harvest) {
+      list.push({ key: 'HARVEST', action: categories.harvest });
+    }
+    return list;
+  }, [categories, doNowAction]);
+
+  const filteredCategories = useMemo(() => {
+    if (activeCategoryFilter === 'ALL') {
+      return availableCategoryList;
+    }
+    return availableCategoryList.filter((item) => item.key === activeCategoryFilter);
+  }, [availableCategoryList, activeCategoryFilter]);
+
+  const handleActionClick = (action: CropSpecificAction) => {
+    if (action.category === 'HEALTH' || action.category === 'PESTS') {
+      onViewCrop();
+    } else if (action.category === 'WATER') {
+      onReviewDecision();
+    } else if (action.category === 'HARVEST') {
+      onViewMarket();
+    } else {
+      onReviewDecision();
+    }
+  };
 
   return (
     <section className="space-y-6" aria-labelledby="todays-plan-title">
-      
-      {/* Section Header with AI Preview Tag */}
+      {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-border-subtle pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -28,146 +129,115 @@ export const TodaysPlanSection: React.FC<TodaysPlanSectionProps> = ({
               Daily Action Priorities
             </span>
             <span className="text-[10px] font-mono text-text-muted bg-surface-sunken px-2 py-0.5 rounded border border-border-subtle">
-              Demo Intelligence
+              {cropName} Intelligence
             </span>
           </div>
           <h2 id="todays-plan-title" className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-text-primary tracking-tight">
             Today's Farm Plan
           </h2>
           <p className="text-sm text-text-secondary font-ui leading-relaxed">
-            Here are your clear steps for today. Focus on what is most urgent first.
+            {language === 'te'
+              ? `${cropName} పంట కోసం నిర్దిష్ట ప్రాధాన్యతలు. అత్యవసరమైన పనిని ముందుగా పూర్తి చేయండి.`
+              : `Scoped exclusively to your active ${cropName} crop. Focus on what is most urgent first.`}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-text-muted">
+        {/* Priority legend */}
+        <div className="flex items-center gap-2 text-xs font-mono text-text-muted shrink-0">
           <span className="flex items-center gap-1.5 text-decision-doNow font-semibold">
-            <span className="w-2 h-2 rounded-full bg-rose-500" /> High Priority
+            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" /> High Priority
           </span>
           <span>&gt;</span>
-          <span className="flex items-center gap-1.5 text-decision-consider font-semibold">
-            <span className="w-2 h-2 rounded-full bg-amber-500" /> Medium
-          </span>
-          <span>&gt;</span>
-          <span className="flex items-center gap-1.5 text-decision-monitor font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Low
+          <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-amber-500" /> Secondary
           </span>
         </div>
       </div>
 
-      {/* 3 Priority Sections (Do Now visually strongest, Consider Later medium, Monitor calm) */}
-      <div className="space-y-4">
-        
-        {/* 1. DO NOW (STRONGEST) */}
-        <article className="p-5 md:p-6 rounded-2xl border-2 border-decision-doNow/60 bg-decision-doNowBg/20 shadow-md relative overflow-hidden transition-all duration-200 hover:border-decision-doNow">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-decision-doNow text-white shadow-sm">
-                  <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>DO NOW</span>
-                </span>
-                <span className="text-xs font-mono text-decision-doNow font-semibold">
-                  Attention Needed
-                </span>
-              </div>
+      {/* 1. DO NOW: One Clear Highest-Priority Action (Requirement 11 & 12) */}
+      <div className="space-y-2">
+        <div className="text-xs font-mono uppercase text-decision-doNow tracking-wider font-bold flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-decision-doNow" />
+          <span>DO NOW — Highest Priority Action</span>
+        </div>
 
-              <h3 className="font-ui text-lg sm:text-xl font-bold text-text-primary">
-                Inspect affected {cropName.toLowerCase()} plants (Rows 4–6)
-              </h3>
+        <ActionCategoryCard
+          action={doNowAction}
+          language={language}
+          isPrimaryDoNow={true}
+          onVoiceExplain={onVoiceExplainCategory}
+          onActionClick={handleActionClick}
+        />
+      </div>
 
-              <p className="text-xs sm:text-sm text-text-secondary max-w-2xl leading-relaxed font-ui">
-                <strong className="text-text-primary">Reason: </strong>
-                Crop stress risk appears moderate based on recent weather humidity and canopy stage. Check the lower stems before making today's watering decision.
-              </p>
-            </div>
+      {/* 2. CROP-SPECIFIC ACTION CATEGORIES (Requirement 1, 2 & 23) */}
+      <div className="space-y-4 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border-subtle pt-4">
+          <div>
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold text-text-primary">
+              {language === 'te' ? 'పంట కేటగిరీల వారీగా చర్యలు' : 'Crop-Specific Action Categories'}
+            </h3>
+            <p className="text-xs text-text-muted font-ui">
+              {language === 'te'
+                ? 'వ్యవసాయ పరిశీలనలకు అనుగుణంగా వర్గీకరించబడిన పనులు'
+                : 'Focused decisions organized by agronomic domain — no cluttered lists'}
+            </p>
+          </div>
 
+          {/* Quick Category Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 shrink-0">
             <button
               type="button"
-              onClick={onViewCrop}
-              className="shrink-0 px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-decision-doNow text-white hover:opacity-90 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-decision-doNow"
+              onClick={() => setActiveCategoryFilter('ALL')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-ui font-medium transition-all ${
+                activeCategoryFilter === 'ALL'
+                  ? 'bg-brand text-white shadow-sm font-semibold'
+                  : 'bg-surface-1 hover:bg-surface-2 text-text-secondary border border-border-subtle'
+              }`}
             >
-              <span>View Crop Health</span>
-              <ArrowRight className="w-4 h-4" />
+              All ({availableCategoryList.length})
             </button>
 
+            {availableCategoryList.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setActiveCategoryFilter(item.key)}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-ui font-medium transition-all flex items-center gap-1 shrink-0 ${
+                  activeCategoryFilter === item.key
+                    ? 'bg-brand text-white shadow-sm font-semibold'
+                    : 'bg-surface-1 hover:bg-surface-2 text-text-secondary border border-border-subtle'
+                }`}
+              >
+                <span>{item.action.categoryLabel}</span>
+              </button>
+            ))}
           </div>
-        </article>
+        </div>
 
-        {/* 2. CONSIDER LATER (MEDIUM) */}
-        <article className="p-5 md:p-6 rounded-2xl border border-decision-considerBorder bg-decision-considerBg/30 relative transition-all duration-200 hover:border-decision-consider">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-decision-consider text-white shadow-sm">
-                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>CONSIDER LATER</span>
-                </span>
-                <span className="text-xs font-mono text-decision-consider font-semibold">
-                  12h Decision Window
-                </span>
-              </div>
+        {/* Render Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filteredCategories.map((item) => (
+            <ActionCategoryCard
+              key={item.action.id}
+              action={item.action}
+              language={language}
+              isPrimaryDoNow={false}
+              onVoiceExplain={onVoiceExplainCategory}
+              onActionClick={handleActionClick}
+            />
+          ))}
+        </div>
 
-              <h3 className="font-ui text-base sm:text-lg font-bold text-text-primary">
-                Delay drip irrigation until 6:00 PM
-              </h3>
-
-              <p className="text-xs sm:text-sm text-text-secondary max-w-2xl leading-relaxed font-ui">
-                <strong className="text-text-primary">Reason: </strong>
-                Soil moisture is currently adequate based on your {profile.farm.irrigationSource} setup and recent rainfall probability in {profile.farmer.district}.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={onReviewDecision}
-              className="shrink-0 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider border border-border-strong bg-surface-1 text-text-primary hover:border-brand hover:text-brand transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            >
-              <span>Review Decision</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
+        {/* 3. CONTEXT-BASED FERTILIZER SUGGESTION (Only shown when verified need exists) */}
+        {fertilizer.isRelevant && (activeCategoryFilter === 'ALL' || activeCategoryFilter === 'HEALTH') && (
+          <div className="pt-2">
+            <FertilizerSuggestionCard
+              suggestion={fertilizer}
+              onExplain={handleFertilizerExplain}
+            />
           </div>
-        </article>
-
-        {/* 3. MONITOR (CALM) */}
-        <article className="p-5 md:p-6 rounded-2xl border border-border-subtle bg-surface-1 relative transition-all duration-200 hover:border-decision-monitor">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-decision-monitorBg text-decision-monitor border border-decision-monitorBorder">
-                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>MONITOR</span>
-                </span>
-                <span className="text-xs font-mono text-text-muted">
-                  Daily Observation
-                </span>
-              </div>
-
-              <h3 className="font-ui text-base sm:text-lg font-semibold text-text-primary">
-                Check {cropName} Wholesale Market prices
-              </h3>
-
-              <p className="text-xs sm:text-sm text-text-secondary max-w-2xl leading-relaxed font-ui">
-                <strong className="text-text-primary">Reason: </strong>
-                Current wholesale market conditions in your district are favorable. Track pricing before finalizing harvest picking.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={onViewMarket}
-              className="shrink-0 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-surface-2 border border-border-subtle transition-all flex items-center justify-center gap-2"
-            >
-              <span>View Market Trend</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-          </div>
-        </article>
-
+        )}
       </div>
     </section>
   );

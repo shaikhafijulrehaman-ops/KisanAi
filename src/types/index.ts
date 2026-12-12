@@ -1,4 +1,5 @@
 import { FarmerListing, CustomerOrder } from './marketplace';
+import { FertilizerSuggestion } from './fertilizer';
 
 export type Language = 'te' | 'hi' | 'en' | 'ta' | 'kn' | 'mr';
 
@@ -37,8 +38,14 @@ export interface SimulationOption {
 export interface FarmerInfo {
   name: string;
   village: string;
+  mandal?: string;
   district: string;
   state: string;
+  pincode?: string;
+  gramPanchayat?: string;
+  farmLocation?: string;
+  coordinates?: { lat: number; lng: number };
+  locationLabel?: string;
   language: Language;
 }
 
@@ -83,12 +90,19 @@ export type OnboardingStep =
 /* Phase 4 Voice-First Copilot Models */
 export type VoiceState =
   | 'IDLE'
+  | 'REQUESTING_PERMISSION'
   | 'LISTENING'
   | 'PROCESSING'
+  | 'ANSWERING'
   | 'RESPONDING'
   | 'SPEAKING'
   | 'ERROR'
-  | 'UNSUPPORTED';
+  | 'PERMISSION_DENIED'
+  | 'NO_MIC'
+  | 'UNSUPPORTED'
+  | 'TIMEOUT'
+  | 'NETWORK_ERROR'
+  | 'API_ERROR';
 
 export type AppIntent =
   | 'WHAT_TO_DO_NOW'
@@ -242,6 +256,22 @@ export interface CropObservation {
   requiresAdditionalAngle?: boolean;
   waterDecision?: WaterDecision;
   authoritativeGuidance?: AuthoritativeCitation;
+  modelBadge?: string;
+  inferenceMode?: string;
+  reasoningSource?: string;
+  fertilizerSuggestion?: FertilizerSuggestion;
+  plantIdentification?: {
+    status: string;
+    scientificName: string | null;
+    commonName: string | null;
+    family: string | null;
+    score: number;
+    predictedOrgan: string | null;
+    apiVersion: string | null;
+    remainingRequests: number | null;
+    headline: string;
+    message: string;
+  };
   annotationBox?: {
     x: number;
     y: number;

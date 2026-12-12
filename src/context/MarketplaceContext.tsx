@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { FarmerListing, CustomerOrder, CustomerUser, CartItem, FarmProfile } from '../types';
 
+export type StoreStatus = 'NOT_LISTED' | 'ACTIVE';
+
 interface MarketplaceContextType {
   farmerListing: FarmerListing;
   storeListings: FarmerListing[];
@@ -10,6 +12,8 @@ interface MarketplaceContextType {
   cart: CartItem[];
   cartCount: number;
   cartTotal: number;
+  storeStatus: StoreStatus;
+  isStoreActive: boolean;
   grantPermissionAndList: (customPrice?: number, customStock?: number) => void;
   pauseListing: () => void;
   resumeListing: () => void;
@@ -186,7 +190,33 @@ export const MarketplaceProvider: React.FC<{ children: ReactNode }> = ({ childre
     return [];
   });
 
+  const [storeStatus, setStoreStatus] = useState<StoreStatus>(() => {
+    const saved = localStorage.getItem('kisanai_store_status');
+    if (saved === 'ACTIVE' || saved === 'NOT_LISTED') {
+      return saved as StoreStatus;
+    }
+    const savedListing = localStorage.getItem('kisanai_farmer_listing');
+    if (savedListing) {
+      try {
+        const parsed = JSON.parse(savedListing);
+        if (parsed.farmerPermissionGranted && (parsed.status === 'LISTED' || parsed.status === 'PAUSED')) {
+          return 'ACTIVE';
+        }
+      } catch (e) { /* ignore */ }
+    }
+    return 'NOT_LISTED';
+  });
+
+  const isStoreActive =
+    storeStatus === 'ACTIVE' &&
+    Boolean(farmerListing.farmerPermissionGranted) &&
+    (farmerListing.status === 'LISTED' || farmerListing.status === 'PAUSED' || farmerListing.status === 'SOLD_OUT');
+
   const [latestSaleNotification, setLatestSaleNotification] = useState<string | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('kisanai_store_status', storeStatus);
+  }, [storeStatus]);
 
   // Sync to local storage
   useEffect(() => {
@@ -240,6 +270,8 @@ export const MarketplaceProvider: React.FC<{ children: ReactNode }> = ({ childre
 
   // Farmer Action: Explicit Permission & Publishing
   const grantPermissionAndList = (customPrice?: number, customStock?: number) => {
+    setStoreStatus('ACTIVE');
+    localStorage.setItem('kisanai_store_status', 'ACTIVE');
     setFarmerListing((prev) => ({
       ...prev,
       status: 'LISTED',
@@ -266,6 +298,8 @@ export const MarketplaceProvider: React.FC<{ children: ReactNode }> = ({ childre
   };
 
   const removeListing = () => {
+    setStoreStatus('NOT_LISTED');
+    localStorage.setItem('kisanai_store_status', 'NOT_LISTED');
     setFarmerListing((prev) => ({
       ...prev,
       status: 'REMOVED',
@@ -485,6 +519,8 @@ export const MarketplaceProvider: React.FC<{ children: ReactNode }> = ({ childre
         cart,
         cartCount,
         cartTotal,
+        storeStatus,
+        isStoreActive,
         grantPermissionAndList,
         pauseListing,
         resumeListing,

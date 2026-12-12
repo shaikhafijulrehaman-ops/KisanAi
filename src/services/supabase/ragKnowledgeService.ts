@@ -19,7 +19,7 @@ export async function searchAgriKnowledge(
   query: string,
   cropName?: string
 ): Promise<AgriKnowledgeItem[]> {
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseConfigured() || !supabase) {
     return [];
   }
 

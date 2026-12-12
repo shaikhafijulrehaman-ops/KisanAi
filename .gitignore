@@ -22,3 +22,7 @@ dist-ssr/
 .vscode/
 .idea/
 .DS_Store
+
+# Temp and Office lock files
+~$*
+supabase/.temp/

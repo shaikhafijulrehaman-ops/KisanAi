@@ -15,7 +15,14 @@ import { CropComparison } from './CropComparison';
 import { ObservationTimeline } from './ObservationTimeline';
 import { CropHealthErrorState } from './CropHealthErrorState';
 import { analyzeCropImage, CropVisionAnalysisResult } from '../../services/vision/cropVisionService';
+import { warmUpMobileNetSession } from '../../services/vision/onnxModelService';
 import { buildActiveFarmContext } from '../../services/context/activeFarmContext';
+import { useAuth } from '../../context/AuthContext';
+import {
+  uploadCropImageToStorage,
+  persistPlantIdentificationCloud,
+  persistCropObservationCloud,
+} from '../../services/supabase/farmPersistenceService';
 
 interface CropHealthModalProps {
   isOpen: boolean;
@@ -34,6 +41,7 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
   onOpenVoiceWithPrompt,
   onSaveObservation,
 }) => {
+  const { user } = useAuth();
   const cropName = profile.crop.name || 'Tomato';
 
   // Session observation memory (initialized with 1 earlier baseline observation)
@@ -54,6 +62,17 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
 
   const modalRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const activeAbortRef = useRef<AbortController | null>(null);
+
+  // Pre-warm MobileNetV3 ONNX session when modal opens so analysis runs with minimal latency
+  useEffect(() => {
+    if (isOpen) {
+      warmUpMobileNetSession().catch(() => {});
+    } else if (activeAbortRef.current) {
+      activeAbortRef.current.abort();
+      activeAbortRef.current = null;
+    }
+  }, [isOpen]);
 
   // Keyboard navigation: Escape to close
   useEffect(() => {
@@ -99,6 +118,24 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
       differentialCandidates: visionResult.differentialCandidates,
       uncertaintyPrompt: visionResult.uncertaintyPrompt,
       requiresAdditionalAngle: visionResult.requiresAdditionalAngle,
+      modelBadge: visionResult.modelBadge,
+      inferenceMode: visionResult.inferenceMode,
+      reasoningSource: visionResult.reasoningSource,
+      fertilizerSuggestion: visionResult.fertilizerSuggestion,
+      plantIdentification: visionResult.plantIdentification
+        ? {
+            status: visionResult.plantIdentification.status,
+            scientificName: visionResult.plantIdentification.bestMatchScientificName,
+            commonName: visionResult.plantIdentification.bestMatchCommonName,
+            family: visionResult.plantIdentification.plantFamily,
+            score: visionResult.plantIdentification.confidenceScore,
+            predictedOrgan: visionResult.plantIdentification.predictedOrgan,
+            apiVersion: visionResult.plantIdentification.apiVersion,
+            remainingRequests: visionResult.plantIdentification.remainingRequests,
+            headline: visionResult.plantIdentification.headline,
+            message: visionResult.plantIdentification.message,
+          }
+        : undefined,
       annotationBox: {
         x: 24,
         y: 28,
@@ -116,23 +153,61 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
     setPendingConflictResult(null);
     setViewState('result');
 
+    // Persist crop image to private Supabase Storage & DB records when authenticated
+    if (user?.id && selectedImageUrl && !selectedScenario) {
+      (async () => {
+        const storagePath = await uploadCropImageToStorage(user.id, selectedImageUrl, `${visionResult.detectedCrop}.jpg`);
+        const plantId = visionResult.plantIdentification
+          ? await persistPlantIdentificationCloud({
+              userId: user.id,
+              selectedCrop: visionResult.activeCrop,
+              identifiedSpecies: visionResult.plantIdentification.bestMatchScientificName,
+              commonName: visionResult.plantIdentification.bestMatchCommonName,
+              family: visionResult.plantIdentification.plantFamily,
+              confidenceScore: visionResult.plantIdentification.confidenceScore,
+              organ: visionResult.plantIdentification.predictedOrgan,
+              matchStatus: visionResult.plantIdentification.status,
+              apiVersion: visionResult.plantIdentification.apiVersion,
+              storagePath,
+              rawSummary: visionResult.plantIdentification,
+            })
+          : null;
+        await persistCropObservationCloud({
+          userId: user.id,
+          plantIdentificationId: plantId,
+          cropName: visionResult.detectedCrop,
+          predictedClass: visionResult.predictedClass,
+          conditionLabel: visionResult.visualStatusLabel,
+          confidenceScore: visionResult.confidenceScore,
+          confidenceBand: visionResult.confidenceBand,
+          reasoningSource: visionResult.reasoningSource,
+          storagePath,
+          payload: newObs as unknown as Record<string, any>,
+        });
+      })().catch(() => {});
+    }
+
     // Scroll to top of results
     if (scrollRef.current) {
       scrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  // Run analysis pipeline
+  // Run fast parallel analysis pipeline without artificial stalls
   const handleStartAnalysis = async () => {
+    if (activeAbortRef.current) {
+      activeAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    activeAbortRef.current = controller;
+
     setViewState('analyzing');
     setAnalysisStep(0);
     setErrorType(null);
     setPendingConflictResult(null);
 
-    // Progressive step animations for visual feedback
-    setTimeout(() => setAnalysisStep(1), 350);
-    setTimeout(() => setAnalysisStep(2), 700);
-    setTimeout(() => setAnalysisStep(3), 1100);
+    const t1 = window.setTimeout(() => setAnalysisStep(1), 160);
+    const t2 = window.setTimeout(() => setAnalysisStep(2), 450);
 
     try {
       const activeFarmCtx = buildActiveFarmContext(profile, { language: profile.farmer.language });
@@ -167,16 +242,51 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
         selectedImageUrl,
         activeFarmCtx,
         profile.farmer.language,
-        forcedPred
+        forcedPred,
+        {
+          signal: controller.signal,
+          onGeminiEnhanced: (enhanced) => {
+            if (controller.signal.aborted) return;
+            setCurrentObservation((prev) =>
+              prev && prev.crop === enhanced.detectedCrop
+                ? {
+                    ...prev,
+                    condition: enhanced.visualStatusLabel,
+                    visualStatusLabel: enhanced.visualStatusLabel,
+                    symptoms: enhanced.visibleSigns,
+                    whatItMayIndicate: enhanced.whatItMayIndicate,
+                    whatToCheck: enhanced.whatToCheck,
+                    nextStep: enhanced.safeNextStep,
+                    whyMatters: enhanced.whyMatters,
+                    uncertaintyPrompt: enhanced.uncertaintyPrompt,
+                    reasoningSource: enhanced.reasoningSource,
+                  }
+                : prev
+            );
+          },
+        }
       );
 
-      // Keep minimum animation time for UX polish
-      await new Promise((res) => setTimeout(res, 1300));
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      setAnalysisStep(3);
+
+      if (controller.signal.aborted) return;
 
       if (!visionResult.isValid) {
+        if (visionResult.requiresPlantConfirmation) {
+          setPendingConflictResult({
+            ...visionResult,
+            detectedCrop: activeFarmCtx.cropName || cropName,
+          });
+        }
         setErrorType(visionResult.errorKey || 'invalid-file');
-        setCustomErrorTitle('Photo Quality Notice');
-        setCustomErrorMessage(visionResult.errorReason || 'Please retake with clearer focus and illumination.');
+        setCustomErrorTitle(
+          visionResult.requiresPlantConfirmation ? 'Confirm Crop Photo' : 'Photo Quality Notice'
+        );
+        setCustomErrorMessage(
+          visionResult.errorReason || 'Please retake with clearer focus and illumination.'
+        );
         setViewState('upload');
         return;
       }
@@ -192,23 +302,47 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
       if (visionResult.hasCropConflict) {
         setPendingConflictResult(visionResult);
         setErrorType('crop-conflict');
-        setCustomErrorTitle('Crop Mismatch Detected');
+        setCustomErrorTitle(visionResult.plantIdentification?.headline || 'Crop Mismatch Detected');
         setCustomErrorMessage(
-          `This leaf appears to have characteristics of ${visionResult.detectedCrop}, but your active farm is configured for ${visionResult.activeCrop}. Would you like to inspect it as ${visionResult.detectedCrop}?`
+          visionResult.plantIdentification?.message ||
+            `You selected ${visionResult.activeCrop}, but this photograph appears to show ${visionResult.detectedCrop}. Please upload a ${visionResult.activeCrop} photograph or analyze it as ${visionResult.detectedCrop}.`
         );
+        setViewState('upload');
         return;
       }
 
       applyVisionResult(visionResult);
     } catch (err) {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
       console.error('Vision analysis error:', err);
       setErrorType('analysis-failed');
       setViewState('upload');
     }
   };
 
-  const handleProceedWithConflict = () => {
-    if (pendingConflictResult) {
+  const handleProceedWithConflict = async () => {
+    if (!pendingConflictResult) return;
+    setViewState('analyzing');
+    setErrorType(null);
+    try {
+      const activeFarmCtx = buildActiveFarmContext(profile, { language: profile.farmer.language });
+      const reanalyzed = await analyzeCropImage(
+        selectedImageUrl,
+        { ...activeFarmCtx, cropName: pendingConflictResult.detectedCrop },
+        profile.farmer.language,
+        undefined,
+        { bypassMismatchLock: true }
+      );
+      if (reanalyzed.isUnsupportedCrop) {
+        setErrorType('unsupported-crop');
+        setCustomErrorTitle(reanalyzed.visualStatusLabel);
+        setCustomErrorMessage(reanalyzed.safeNextStep);
+        setViewState('upload');
+        return;
+      }
+      applyVisionResult(reanalyzed);
+    } catch {
       applyVisionResult(pendingConflictResult);
     }
   };
@@ -232,9 +366,13 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
   };
 
   // Connect to Voice Copilot with pre-filled context
-  const handleAskVoice = () => {
+  const handleAskVoice = (promptOverride?: string) => {
     onClose();
     if (onOpenVoiceWithPrompt) {
+      if (promptOverride) {
+        onOpenVoiceWithPrompt(promptOverride);
+        return;
+      }
       const activeCropForQuery = currentObservation?.crop || cropName;
       let prompt = `Tell me what this ${activeCropForQuery} crop photo analysis shows and what I should check next.`;
       if (profile.farmer.language === 'te') {
@@ -276,9 +414,9 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
                 </span>
               </div>
               <div className="text-[11px] font-mono text-text-muted flex items-center gap-1">
-                <span>Visual analysis</span>
+                <span>KisanAI Vision v1.0</span>
                 <span className="text-border-strong">•</span>
-                <span>Uncertainty-aware AI preview</span>
+                <span>PlantVillage + Paddy Doctor</span>
               </div>
             </div>
           </div>
@@ -409,18 +547,24 @@ export const CropHealthModal: React.FC<CropHealthModalProps> = ({
               customTitle={customErrorTitle}
               customMessage={customErrorMessage}
               proceedLabel={
-                errorType === 'crop-conflict' && pendingConflictResult
-                  ? `Analyze as ${pendingConflictResult.detectedCrop}`
+                pendingConflictResult
+                  ? errorType === 'crop-conflict'
+                    ? `Analyze as ${pendingConflictResult.detectedCrop}`
+                    : `Confirm & Analyze as ${cropName}`
                   : 'Continue Anyway'
               }
               onProceedAnyway={
-                errorType === 'crop-conflict' && pendingConflictResult
+                pendingConflictResult && (errorType === 'crop-conflict' || errorType === 'low-plant-confidence')
                   ? handleProceedWithConflict
                   : undefined
               }
               onRetry={() => {
                 setErrorType(null);
-                setViewState('upload');
+                if (selectedImageUrl) {
+                  handleStartAnalysis();
+                } else {
+                  setViewState('upload');
+                }
               }}
               onChooseAnother={() => {
                 setErrorType(null);

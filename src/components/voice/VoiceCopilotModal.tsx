@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { X, Sparkles, Keyboard, RotateCcw, Clock, MessageSquare, Camera, Loader2, CheckCircle2, AlertTriangle, Droplets } from 'lucide-react';
 import { FarmProfile, VoiceState, VoiceInteraction, VoiceDecision, VoiceIntent, AppIntent, CropObservation } from '../../types';
 import { useSpeechRecognition } from '../../hooks/useSpeechRecognition';
@@ -27,8 +27,9 @@ import { VoiceErrorState } from './VoiceErrorState';
 import { TextFallbackInput } from './TextFallbackInput';
 
 interface InChatImageState {
-  status: 'IDLE' | 'UPLOADED' | 'RECEIVED' | 'ANALYZING' | 'OBSERVATION_READY' | 'UNSUPPORTED' | 'ERROR';
+  status: 'IDLE' | 'UPLOADED' | 'RECEIVED' | 'ANALYZING' | 'OBSERVATION_READY' | 'UNSUPPORTED' | 'CONFLICT' | 'ERROR';
   imageUrl?: string;
+  errorTitle?: string;
   errorReason?: string;
   analysisStep?: string;
   resultObservation?: CropObservation;
@@ -67,16 +68,22 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
   );
   const [inChatImage, setInChatImage] = useState<InChatImageState>({ status: 'IDLE' });
 
-  const activeFarmContext = buildActiveFarmContext(profile, {
-    currentListing: farmerListing,
-    availableStockKg: farmerListing.availableStockKg,
-    soldStockKg: farmerListing.soldStockKg,
-    recentOrders,
-    latestObservation: sessionObservation,
-    language: profile.farmer.language,
-  });
+  const activeFarmContext = useMemo(
+    () =>
+      buildActiveFarmContext(profile, {
+        currentListing: farmerListing,
+        availableStockKg: farmerListing.availableStockKg,
+        soldStockKg: farmerListing.soldStockKg,
+        recentOrders,
+        latestObservation: sessionObservation,
+        language: profile.farmer.language,
+      }),
+    [profile, farmerListing, recentOrders, sessionObservation]
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const lastAutoPromptRef = useRef<string | null>(null);
+  const wasOpenRef = useRef<boolean>(false);
 
   const langCode = LANGUAGE_LOCALE_MAP[profile.farmer.language] || 'en-IN';
   const langName = LANGUAGE_NATIVE_NAMES[profile.farmer.language] || 'English';
@@ -182,16 +189,19 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
     [activeFarmContext, profile, isTtsSupported, speak, langCode]
   );
 
-  // Speech Recognition hook
+  // Speech Recognition hook (Requirement 8 & 9)
   const {
     isSupported: isSttSupported,
     isListening,
+    micState,
     transcript,
     interimTranscript,
     error: sttError,
     startListening,
     stopListening,
     resetTranscript,
+    resetToIdle,
+    retry,
   } = useSpeechRecognition((finalText) => {
     // Automatically process when speech finishes recognition
     if (finalText && finalText.trim().length > 1) {
@@ -199,25 +209,41 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
     }
   });
 
-  // Synchronize internal voiceState with hook changes
+  // Synchronize internal voiceState with explicit state machine changes (no feedback loop on voiceState)
   useEffect(() => {
-    if (isListening) {
+    if (micState === 'LISTENING') {
       setVoiceState('LISTENING');
-    } else if (sttError) {
-      setVoiceState('ERROR');
-    } else if (!isSttSupported && inputMode === 'voice') {
+    } else if (micState === 'REQUESTING_PERMISSION') {
+      setVoiceState('REQUESTING_PERMISSION');
+    } else if (micState === 'PROCESSING') {
+      setVoiceState('PROCESSING');
+    } else if (micState === 'PERMISSION_DENIED' || micState === 'PERMISSION_ERROR') {
+      setVoiceState('PERMISSION_DENIED');
+    } else if (micState === 'NO_MIC') {
+      setVoiceState('NO_MIC');
+    } else if (micState === 'TIMEOUT') {
+      setVoiceState('TIMEOUT');
+    } else if (micState === 'NETWORK_ERROR') {
+      setVoiceState('NETWORK_ERROR');
+    } else if (micState === 'API_ERROR') {
+      setVoiceState('API_ERROR');
+    } else if (micState === 'UNSUPPORTED') {
       setVoiceState('UNSUPPORTED');
+    } else if (micState === 'IDLE') {
+      setVoiceState((prev) =>
+        prev === 'LISTENING' || prev === 'REQUESTING_PERMISSION' ? 'IDLE' : prev
+      );
     }
-  }, [isListening, sttError, isSttSupported, inputMode]);
+  }, [micState]);
 
   // Synchronize speaking state
   useEffect(() => {
     if (isSpeaking) {
       setVoiceState('SPEAKING');
-    } else if (voiceState === 'SPEAKING' && !isSpeaking) {
-      setVoiceState('RESPONDING');
+    } else {
+      setVoiceState((prev) => (prev === 'SPEAKING' ? 'RESPONDING' : prev));
     }
-  }, [isSpeaking, voiceState]);
+  }, [isSpeaking]);
 
   // Load recent voice interactions from Supabase on modal open
   useEffect(() => {
@@ -240,21 +266,29 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
     }
   }, [isOpen]);
 
-  // Auto-process initial prompt if passed from photo analysis or external triggers
-  useEffect(() => {
-    if (isOpen && initialPrompt) {
-      handleProcessQuery(initialPrompt);
-    }
-  }, [isOpen, initialPrompt, handleProcessQuery]);
+  const handleProcessQueryRef = useRef(handleProcessQuery);
+  handleProcessQueryRef.current = handleProcessQuery;
 
-  // Reset or initialize on open/close
+  // Auto-process initial prompt ONCE per open session (prevents infinite useEffect re-runs)
   useEffect(() => {
+    if (isOpen && initialPrompt && lastAutoPromptRef.current !== initialPrompt) {
+      lastAutoPromptRef.current = initialPrompt;
+      handleProcessQueryRef.current(initialPrompt);
+    }
     if (!isOpen) {
+      lastAutoPromptRef.current = null;
+    }
+  }, [isOpen, initialPrompt]);
+
+  // Cleanup ONLY when transitioning from open -> closed
+  useEffect(() => {
+    if (wasOpenRef.current && !isOpen) {
       stopListening();
       stopSpeech();
       setVoiceState('IDLE');
       resetTranscript();
     }
+    wasOpenRef.current = isOpen;
   }, [isOpen, stopListening, stopSpeech, resetTranscript]);
 
   // Keyboard navigation: ESC to close
@@ -270,18 +304,22 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Toggle Voice Recording
+  // Toggle Voice Recording (Requirements 8, 9, 10)
   const handleOrbClick = () => {
-    if (voiceState === 'LISTENING') {
+    if (voiceState === 'LISTENING' || voiceState === 'REQUESTING_PERMISSION') {
       stopListening();
       if (transcript.trim()) {
         handleProcessQuery(transcript);
       } else {
+        resetToIdle();
         setVoiceState('IDLE');
       }
     } else if (voiceState === 'SPEAKING') {
       stopSpeech();
       setVoiceState('RESPONDING');
+    } else if (voiceState === 'PROCESSING') {
+      // Double-click protection: ignore press during AI reasoning
+      return;
     } else {
       stopSpeech();
       resetTranscript();
@@ -293,7 +331,7 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
   const handleResetToNewQuestion = () => {
     stopListening();
     stopSpeech();
-    resetTranscript();
+    resetToIdle();
     setCurrentQuery('');
     setCurrentIntent(null);
     setCurrentDecision(null);
@@ -331,13 +369,22 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
     }, 550);
 
     try {
-      const res = await analyzeCropImage(file, activeFarmContext, profile.farmer.language);
+      const res = await analyzeCropImage(file, activeFarmContext, profile.farmer.language, undefined, {
+        geminiAwaitMs: 1200,
+      });
 
-      if (!res.isValid || res.isUnsupportedCrop) {
+      if (!res.isValid || res.isUnsupportedCrop || res.hasCropConflict) {
         setInChatImage((prev) => ({
           ...prev,
-          status: res.isUnsupportedCrop ? 'UNSUPPORTED' : 'ERROR',
-          errorReason: res.errorReason || res.safeNextStep,
+          status: res.hasCropConflict ? 'CONFLICT' : res.isUnsupportedCrop ? 'UNSUPPORTED' : 'ERROR',
+          errorTitle: res.hasCropConflict
+            ? `Crop Mismatch Detected (${res.conflictingCropName || res.detectedCrop})`
+            : res.isUnsupportedCrop
+            ? `Plant Recognized — Disease Model Not Trained (${res.detectedCrop})`
+            : undefined,
+          errorReason: res.hasCropConflict
+            ? res.safeNextStep || res.whatItMayIndicate
+            : res.errorReason || res.safeNextStep,
         }));
         if (isTtsSupported) {
           speak(res.safeNextStep, langCode);
@@ -365,6 +412,24 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
         differentialCandidates: res.differentialCandidates,
         requiresAdditionalAngle: res.requiresAdditionalAngle,
         uncertaintyPrompt: res.uncertaintyPrompt,
+        modelBadge: res.modelBadge,
+        inferenceMode: res.inferenceMode,
+        reasoningSource: res.reasoningSource,
+        fertilizerSuggestion: res.fertilizerSuggestion,
+        plantIdentification: res.plantIdentification
+          ? {
+              status: res.plantIdentification.status,
+              scientificName: res.plantIdentification.bestMatchScientificName,
+              commonName: res.plantIdentification.bestMatchCommonName,
+              family: res.plantIdentification.plantFamily,
+              score: res.plantIdentification.confidenceScore,
+              predictedOrgan: res.plantIdentification.predictedOrgan,
+              apiVersion: res.plantIdentification.apiVersion,
+              remainingRequests: res.plantIdentification.remainingRequests,
+              headline: res.plantIdentification.headline,
+              message: res.plantIdentification.message,
+            }
+          : undefined,
         waterDecision: {
           state: 'MONITOR',
           urgency: 'MONITOR',
@@ -532,12 +597,19 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
                 </div>
               )}
 
-              {/* KISANAI -> UNSUPPORTED / ERROR */}
-              {(inChatImage.status === 'UNSUPPORTED' || inChatImage.status === 'ERROR') && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-ui text-amber-600 dark:text-amber-400 space-y-1">
+              {/* KISANAI -> UNSUPPORTED / CONFLICT / ERROR */}
+              {(inChatImage.status === 'UNSUPPORTED' || inChatImage.status === 'CONFLICT' || inChatImage.status === 'ERROR') && (
+                <div className={`p-3 rounded-xl border text-xs font-ui space-y-1 ${
+                  inChatImage.status === 'CONFLICT'
+                    ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-400'
+                    : 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                }`}>
                   <div className="flex items-center gap-1.5 font-bold">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>{inChatImage.status === 'UNSUPPORTED' ? 'Limited Crop Model Support' : 'Analysis Error'}</span>
+                    <span>
+                      {inChatImage.errorTitle ||
+                        (inChatImage.status === 'UNSUPPORTED' ? 'Limited Crop Model Support' : 'Analysis Error')}
+                    </span>
                   </div>
                   <p className="text-[11px] leading-relaxed">{inChatImage.errorReason}</p>
                 </div>
@@ -594,13 +666,21 @@ export const VoiceCopilotModal: React.FC<VoiceCopilotModalProps> = ({
             </div>
           )}
 
-          {/* Error / Unsupported Notifications */}
-          {(voiceState === 'ERROR' || voiceState === 'UNSUPPORTED') && (
+          {/* Error / Unsupported Notifications (Requirements 8, 9, 11) */}
+          {(voiceState === 'ERROR' ||
+            voiceState === 'PERMISSION_DENIED' ||
+            voiceState === 'NO_MIC' ||
+            voiceState === 'TIMEOUT' ||
+            voiceState === 'NETWORK_ERROR' ||
+            voiceState === 'API_ERROR' ||
+            voiceState === 'UNSUPPORTED' ||
+            Boolean(sttError)) && (
             <VoiceErrorState
-              errorCode={sttError || (voiceState === 'UNSUPPORTED' ? 'unsupported' : null)}
+              errorCode={sttError?.state || voiceState}
+              errorMessage={sttError?.message}
               onRetry={() => {
-                resetTranscript();
-                startListening(langCode);
+                resetToIdle();
+                retry(langCode);
               }}
               onUseText={() => setInputMode('text')}
             />

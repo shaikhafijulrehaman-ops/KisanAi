@@ -19,7 +19,7 @@ export interface SavedVoiceInteraction {
 export async function logVoiceInteractionToSupabase(
   interaction: SavedVoiceInteraction
 ): Promise<boolean> {
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseConfigured() || !supabase) {
     return false;
   }
 
@@ -50,7 +50,7 @@ export async function logVoiceInteractionToSupabase(
  * Fetches recent voice interactions for the farmer
  */
 export async function fetchRecentVoiceHistory(limit = 10): Promise<SavedVoiceInteraction[]> {
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseConfigured() || !supabase) {
     return [];
   }
 

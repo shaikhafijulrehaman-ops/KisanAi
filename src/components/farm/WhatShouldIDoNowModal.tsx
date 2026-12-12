@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Loader2 } from 'lucide-react';
+import { X, Sparkles, Loader2, AlertTriangle, Droplets, Bug, CloudSun, TrendingUp } from 'lucide-react';
 import { FarmProfile, CropObservation, CropComparisonResult } from '../../types';
 import { evaluateDecision } from '../decision/decisionEngine';
 import { DecisionEngineCard } from '../decision/DecisionEngineCard';
+import { getCropSpecificDecisions } from '../../services/ai/cropSpecificDecisions';
 
 interface WhatShouldIDoNowModalProps {
   isOpen: boolean;
@@ -44,6 +45,9 @@ export const WhatShouldIDoNowModal: React.FC<WhatShouldIDoNowModalProps> = ({
     question: 'What should I do right now?',
     topic: latestObservation ? 'crop_health' : 'irrigation',
   });
+
+  const language = profile.farmer?.language || 'te';
+  const cropDecisions = getCropSpecificDecisions(profile, language);
 
   return (
     <div
@@ -95,18 +99,111 @@ export const WhatShouldIDoNowModal: React.FC<WhatShouldIDoNowModalProps> = ({
               </div>
             </div>
           ) : (
-            <DecisionEngineCard
-              decision={decision}
-              onExecuteAction={onClose}
-              onAddContext={() => {
-                onClose();
-                if (onEditProfile) onEditProfile();
-              }}
-              onSimulate={() => {
-                onClose();
-                if (onSimulate) onSimulate();
-              }}
-            />
+            <div className="space-y-6">
+              {/* Dominant Decision + Secondary Statuses (Requirement 5) */}
+              <div className="p-4 sm:p-5 rounded-2xl border-2 border-red-500/30 bg-red-500/5 backdrop-blur-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="text-xs font-mono font-bold text-red-500 uppercase tracking-wider">
+                      DOMINANT VERDICT
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-mono text-text-muted px-2 py-0.5 rounded-md bg-surface-2 border border-border-subtle">
+                    {profile.crop.name} • {profile.crop.stage}
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-xs font-mono uppercase text-red-600 dark:text-red-400 font-semibold flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    <span>DO NOW</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold font-ui text-text-primary leading-tight">
+                    {cropDecisions.doNowAction.what}
+                  </h3>
+                  <p className="text-xs text-text-secondary leading-relaxed">
+                    {cropDecisions.doNowAction.why}
+                  </p>
+                </div>
+
+                {/* Secondary Status Row */}
+                <div className="pt-3 border-t border-border-subtle grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="p-2.5 rounded-xl bg-surface-1 border border-border-subtle space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-text-muted uppercase flex items-center gap-1">
+                        <Droplets className="w-3 h-3 text-emerald-500" />
+                        Water
+                      </span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                        {cropDecisions.categories.water?.statusBadge || 'Wait'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-ui text-text-primary line-clamp-1">
+                      {cropDecisions.categories.water?.what || 'Moisture adequate'}
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-surface-1 border border-border-subtle space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-text-muted uppercase flex items-center gap-1">
+                        <Bug className="w-3 h-3 text-amber-500" />
+                        Pests
+                      </span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                        {cropDecisions.categories.pests?.statusBadge || 'Monitor'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-ui text-text-primary line-clamp-1">
+                      {cropDecisions.categories.pests?.what || 'Traps monitored'}
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-surface-1 border border-border-subtle space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-text-muted uppercase flex items-center gap-1">
+                        <CloudSun className="w-3 h-3 text-sky-500" />
+                        Weather
+                      </span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                        {cropDecisions.categories.weather?.statusBadge || 'Favorable'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-ui text-text-primary line-clamp-1">
+                      {cropDecisions.categories.weather?.what || 'No rain 48h'}
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-surface-1 border border-border-subtle space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-text-muted uppercase flex items-center gap-1">
+                        <TrendingUp className="w-3 h-3 text-purple-500" />
+                        Market
+                      </span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                        {cropDecisions.categories.harvest?.statusBadge || 'Monitor'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-ui text-text-primary line-clamp-1">
+                      {cropDecisions.categories.harvest?.what || 'Mandi steady'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <DecisionEngineCard
+                decision={decision}
+                onExecuteAction={onClose}
+                onAddContext={() => {
+                  onClose();
+                  if (onEditProfile) onEditProfile();
+                }}
+                onSimulate={() => {
+                  onClose();
+                  if (onSimulate) onSimulate();
+                }}
+              />
+            </div>
           )}
         </div>
 
